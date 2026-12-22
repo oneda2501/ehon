@@ -1,0 +1,17 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff6e0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;color:#4a3320}
+body{display:flex;flex-direction:column;height:100dvh}
+#book{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 12px 0}
+#art{flex:1;min-height:0;display:flex;justify-content:center}
+#art svg{height:100%;max-width:100%;border-radius:16px;box-shadow:0 2px 8px #0003;background:#fff}
+#text{margin:10px 0;text-align:center;font-size:clamp(24px,5vw,40px);line-height:1.6;font-weight:700;min-height:3.4em;white-space:pre-line}
+#controls{display:flex;gap:12px;padding:8px 12px 12px}
+#controls button{flex:1;min-height:64px;font-size:clamp(20px,4vw,30px);font-family:inherit;font-weight:700;border:0;border-radius:20px;background:#ff9fb0;color:#fff;box-shadow:0 4px #d9708a}
+#controls button:active{transform:translateY(3px);box-shadow:0 1px #d9708a}
+#controls button:disabled{opacity:.35}
+#read{background:#6cc3a0;box-shadow:0 4px #46987a}
+#pageNo{position:fixed;top:6px;right:12px;font-size:16px;opacity:.6}
+.tap{cursor:pointer}
+@keyframes pop{50%{transform:scale(1.15)}}
+.pop{animation:pop .5s;transform-box:fill-box;transform-origin:center}
+@media (orientation:landscape) and (max-height:500px){#text{font-size:22px;margin:4px 0;min-height:2.8em}#controls button{min-height:48px}}
