@@ -26,7 +26,7 @@
 
     // 1 空（ゆうやけ）
     g += K.sky({ evening: true });
-    g += '<circle cx="640" cy="470" r="420" fill="url(#k-glow)" opacity="0.9"/>';
+    g += '<g class="x-sunglow" style="transform-origin:640px 470px"><circle cx="640" cy="470" r="420" fill="url(#k-glow)" opacity="0.9"/></g>';
     g += K.sun(640, 470, 0.7);
     g += '<g opacity="0.85">' + K.cloud(1080, 150, 0.45) + '</g>';
     // かえる とりたち
@@ -87,7 +87,7 @@
     var F = K.rng(52);
     for (var j = 0; j < 5; j++) {
       var fx = Math.round(40 + F() * 1520), fy = Math.round(860 + F() * 160);
-      g += '<circle cx="' + fx + '" cy="' + fy + '" r="16" fill="url(#k-glow)"/><circle cx="' + fx + '" cy="' + fy + '" r="4" fill="#fff6b0"/>';
+      g += '<g class="x-fly" style="transform-origin:' + fx + 'px ' + fy + 'px"><circle cx="' + fx + '" cy="' + fy + '" r="16" fill="url(#k-glow)"/><circle cx="' + fx + '" cy="' + fy + '" r="4" fill="#fff6b0"/></g>';
     }
 
     // 6 前景

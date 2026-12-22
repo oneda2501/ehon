@@ -79,7 +79,7 @@ if (mode === 'page') {
   const svg = fn();
   const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
   const w = args.includes('--tablet') ? 1280 : 915, h = args.includes('--tablet') ? 800 : 412;
-  const body = `<main id="book"><div id="art">${svg}</div><p id="text">（ぶんしょう）</p></main>
+  const body = `<main id="book"><div id="art"><div class="stage">${svg}</div></div><p id="text">（ぶんしょう）</p></main>
 <nav id="controls"><button>◀ まえ</button><button id="read">🔊 よんで</button><button>つぎ ▶</button></nav>`;
   shoot('app' + String(n).padStart(2, '0'), svg, w, h, `<style>${css}</style>`, body);
 } else {

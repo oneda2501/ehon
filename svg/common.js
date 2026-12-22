@@ -64,8 +64,8 @@
     o = o || {};
     var t = 'translate(' + n(x) + ' ' + n(y) + ') scale(' + (o.flip ? -s : s) + ' ' + s + ')';
     if (o.rotate) t += ' rotate(' + o.rotate + ')';
-    var body = o.tap ? '<g class="tap">' + inner + '</g>' : inner;
-    return '<g transform="' + t + '"' + (extra || '') + '>' + body + '</g>';
+    var body = '<g class="in">' + (o.tap ? '<g class="tap">' + inner + '</g>' : inner) + '</g>';
+    return '<g' + (o.cls ? ' class="' + o.cls + '"' : '') + ' transform="' + t + '"' + (extra || '') + '>' + body + '</g>';
   }
   var LINE = ' stroke="' + C.ol + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
   function chr(x, y, s, o, inner) { return place(x, y, s, o, inner, LINE); }
@@ -212,7 +212,8 @@
     if (e === 'grumpy') { // ほっぺをぷくっと
       s += E(-f.cx, f.cy, f.crx * 1.25, f.cry * 1.3, G('cheek'), NS) + E(f.cx, f.cy, f.crx * 1.25, f.cry * 1.3, G('cheek'), NS);
     }
-    // 目
+    // 目（まばたき用に まとめる）
+    var sPre = s; s = '';
     if (e === 'happy' || e === 'gentle' || e === 'joytears') {
       s += arcEye(-ex, ey, erx * 1.1, lw + 1) + arcEye(ex, ey, erx * 1.1, lw + 1);
     } else if (e === 'grumpy') {
@@ -222,6 +223,7 @@
       var dy = e === 'sorry' ? ery * 0.15 : 0;
       s += eye(-ex + lk, ey + dy, erx * k, ery * k) + eye(ex + lk, ey + dy, erx * k, ery * k);
     }
+    s = sPre + '<g class="p-eyes" style="transform-origin:0px ' + n(ey) + 'px">' + s + '</g>';
     // まゆ
     var bc = f.browColor || C.ink, by = f.by, bw = f.bw || erx * 1.1;
     if (by !== undefined) {
@@ -263,7 +265,7 @@
 
   // うで（肩を原点に下へ伸びる。angle 0=真下、+で画面左へ振れる）
   function arm(sx, sy, angle, sleeve, hand) {
-    return '<g transform="translate(' + n(sx) + ' ' + n(sy) + ') rotate(' + angle + ')">' + hand + sleeve + '</g>';
+    return '<g transform="translate(' + n(sx) + ' ' + n(sy) + ') rotate(' + angle + ')"><g class="p-arm ' + (sx < 0 ? 'p-armL' : 'p-armR') + '">' + hand + sleeve + '</g></g>';
   }
   /* きものの うで。L=そでの長さ W=そでの半はば。|angle|>100 で「うでを あげた」形（そでが さがり、うでが見える） */
   function kArm(sx, sy, angle, L, W, fill, cuff, deco, hand) {
@@ -276,7 +278,7 @@
     g += P(d, fill);
     if (cuff) g += P('M' + n(-W * 1.12) + ' ' + n(l - W * 0.42) + 'Q0 ' + n(l) + ' ' + n(W * 1.12) + ' ' + n(l - W * 0.42) + 'L' + n(W * 1.1) + ' ' + n(l) + 'Q0 ' + n(l + W * 0.42) + ' ' + n(-W * 1.1) + ' ' + n(l) + 'Z', cuff, SW(4.5));
     g += deco || '';
-    return '<g transform="translate(' + n(sx) + ' ' + n(sy) + ') rotate(' + angle + ')">' + g + '</g>';
+    return '<g transform="translate(' + n(sx) + ' ' + n(sy) + ') rotate(' + angle + ')"><g class="p-arm ' + (sx < 0 ? 'p-armL' : 'p-armR') + '">' + g + '</g></g>';
   }
   function shadow(rx) { return E(0, 0, rx, rx * 0.16, G('shadow'), NS); }
 
@@ -345,15 +347,15 @@
     g += shadow(86);
     if (o.flag) {
       g += P('M-60 -40 L-60 -470', 'none', SW(14)) + P('M-60 -40 L-60 -470', 'none', SW(7, '#c99063'));
-      g += P('M-56 -456 L-150 -456 Q-146 -380 -152 -300 L-56 -300Z', G('white'), SW(5)) +
-        O(-104, -380, 26, G('red'), SW(4)) + P('M-56 -462 L-156 -462', 'none', SW(8, C.red));
+      g += '<g class="p-flag" style="transform-origin:-56px -380px">' + P('M-56 -456 L-150 -456 Q-146 -380 -152 -300 L-56 -300Z', G('white'), SW(5)) +
+        O(-104, -380, 26, G('red'), SW(4)) + P('M-56 -462 L-156 -462', 'none', SW(8, C.red)) + '</g>';
     }
     // あし
     var lift = pose === 'walk' ? -12 : 0;
-    g += '<rect x="-40" y="-72" width="25" height="64" rx="12" fill="url(#k-skinV)"/>' +
-      '<rect x="15" y="' + (-72 + lift) + '" width="25" height="64" rx="12" fill="url(#k-skinV)"/>';
-    g += E(-28, -8, 24, 9, C.straw, SW(5)) + E(28, -8 + lift, 24, 9, C.straw, SW(5)) +
-      P('M-34 -16 L-28 -8 L-22 -16 M22 ' + (-16 + lift) + ' L28 ' + (-8 + lift) + ' L34 ' + (-16 + lift), 'none', SW(4, C.red));
+    g += '<g class="p-legA" style="transform-origin:-28px -72px"><rect x="-40" y="-72" width="25" height="64" rx="12" fill="url(#k-skinV)"/>' +
+      E(-28, -8, 24, 9, C.straw, SW(5)) + P('M-34 -16 L-28 -8 L-22 -16', 'none', SW(4, C.red)) + '</g>';
+    g += '<g class="p-legB" style="transform-origin:28px -72px"><rect x="15" y="' + (-72 + lift) + '" width="25" height="64" rx="12" fill="url(#k-skinV)"/>' +
+      E(28, -8 + lift, 24, 9, C.straw, SW(5)) + P('M22 ' + (-16 + lift) + ' L28 ' + (-8 + lift) + ' L34 ' + (-16 + lift), 'none', SW(4, C.red)) + '</g>';
     // そで（うしろ側＝体より先に描く）
     var fold = P('M-6 18 Q-10 40 -4 60', 'none', SW(3, '#dccfbb'));
     var handL = O(0, 0, 19, G('skin'));
@@ -378,7 +380,7 @@
     g += P('M44 -88 Q56 -66 50 -46 L64 -48 Q68 -70 58 -90Z', G('red'), SW(4.5));
     if (o.bag) g += '<g transform="translate(-48 -58) scale(0.72)">' + bagShape() + '</g>';
     // あたま
-    g += momoHead(expr, o.look || 0, 1);
+    g += '<g class="p-head" style="transform-origin:0px -190px">' + momoHead(expr, o.look || 0, 1) + '</g>';
     return chr(x, y, s, o, g);
   }
   // あかちゃん（p.5）高さ ≈ 260
@@ -393,13 +395,13 @@
     g += arm(-50, -100, 150, P('M-14 0 C-18 30 -16 50 -12 64 L12 64 C16 50 18 30 14 0Z', G('skinV')), O(0, 70, 17, G('skin')));
     g += arm(50, -100, -150, P('M-14 0 C-18 30 -16 50 -12 64 L12 64 C16 50 18 30 14 0Z', G('skinV')), O(0, 70, 17, G('skin')));
     // あたま
-    g += '<g transform="translate(0 -168)">' +
+    g += '<g transform="translate(0 -168)"><g class="p-head" style="transform-origin:0px 70px">' +
       O(-74, 0, 15, G('skin')) + O(74, 0, 15, G('skin')) +
       E(0, 0, 78, 72, G('skin')) +
       P('M-60 -42 C-40 -78 40 -78 60 -42 Q40 -58 22 -52 Q12 -64 0 -58 Q-14 -66 -24 -52 Q-42 -58 -60 -42Z', G('hairB')) +
       P('M-4 -70 C-14 -96 10 -100 6 -84', 'none', SW(6, C.hairBlack)) +
       face({ ex: 28, ey: 4, erx: 11, ery: 13, my: 28, mw: 14, cx: 46, cy: 28, crx: 16, cry: 10, by: -16, bw: 9, lw: 4.5, expr: (o && o.expr) || 'happy' }) +
-      '</g>';
+      '</g></g>';
     return chr(x, y, s, o, g);
   }
 
@@ -463,7 +465,7 @@
     hd += P('M-4 28 C-20 18 -44 22 -50 38 C-34 40 -18 40 -4 34 M4 28 C20 18 44 22 50 38 C34 40 18 40 4 34Z', '#fff', SW(4.5));
     // はな
     hd += O(0, 12, 13, '#ffd0b4', SW(4.5));
-    g += '<g transform="translate(0 -332)">' + hd + '</g>';
+    g += '<g transform="translate(0 -332)"><g class="p-head" style="transform-origin:0px 76px">' + hd + '</g></g>';
     return chr(x, y, s, o, g);
   }
 
@@ -525,7 +527,7 @@
     hd += P('M-40 -64 Q-16 -76 -2 -66 M40 -64 Q16 -76 2 -66', 'none', SW(3, C.hairWhiteShade));
     hd += face({ ex: 30, ey: 2, erx: 11, ery: 13, my: 34, mw: 13, cx: 50, cy: 28, crx: 17, cry: 10, by: -22, bw: 11, lw: 4.5, browColor: '#b8ab98', expr: ex, look: o.look || 0 });
     hd += P('M-3 18 q3 3 6 0', 'none', SW(3.5, C.olSoft));
-    g += '<g transform="translate(0 ' + (-320 + dy) + ')">' + hd + '</g>';
+    g += '<g transform="translate(0 ' + (-320 + dy) + ')"><g class="p-head" style="transform-origin:0px 70px">' + hd + '</g></g>';
     return chr(x, y, s, o, g);
   }
 
@@ -569,7 +571,7 @@
       g += shadow(86);
       // しっぽ（くるん）
       var tail = 'M50 -40 C96 -44 112 -96 86 -118 C70 -130 54 -114 66 -100';
-      g += P(tail, 'none', SW(30)) + P(tail, 'none', SW(19, C.inu));
+      g += '<g class="p-tail" style="transform-origin:50px -40px">' + P(tail, 'none', SW(30)) + P(tail, 'none', SW(19, C.inu)) + '</g>';
       // うしろあし
       g += E(-56, -24, 30, 22, G('inu')) + E(56, -24, 30, 22, G('inu'));
       // からだ
@@ -580,16 +582,16 @@
       g += E(-34, -12, 25, 15, G('inu')) + E(34, -12, 25, 15, G('inu')) +
         P('M-40 -14 l0 6 M-28 -14 l0 6 M28 -14 l0 6 M40 -14 l0 6', 'none', SW(3, C.olSoft));
       g += '<g transform="translate(0 -122)">' + scarf(C.red, 50) + '</g>';
-      g += '<g transform="translate(0 -170)">' + inuHead(ex, o.look || 0) + '</g>';
+      g += '<g transform="translate(0 -170)"><g class="p-head" style="transform-origin:0px 50px">' + inuHead(ex, o.look || 0) + '</g></g>';
     } else {
       // 右向き 4本あし
       var walk = pose === 'walk';
       g += shadow(120);
       var tail2 = 'M-86 -96 C-120 -110 -126 -160 -100 -172 C-84 -178 -74 -164 -84 -152';
-      g += P(tail2, 'none', SW(30)) + P(tail2, 'none', SW(19, C.inu));
+      g += '<g class="p-tail" style="transform-origin:-86px -96px">' + P(tail2, 'none', SW(30)) + P(tail2, 'none', SW(19, C.inu)) + '</g>';
       var leg = function (lx, a, far) {
         var c = far ? C.inuDeep : C.inu;
-        return '<g transform="translate(' + lx + ' -76) rotate(' + a + ')">' + P('M0 0 L0 62', 'none', SW(40)) + P('M0 0 L0 62', 'none', SW(29, c)) + E(4, 66, 22, 12, c, SW(5)) + '</g>';
+        return '<g transform="translate(' + lx + ' -76) rotate(' + a + ')"><g class="p-leg ' + ((lx === -50 || lx === 30) ? 'p-legA' : 'p-legB') + '">' + P('M0 0 L0 62', 'none', SW(40)) + P('M0 0 L0 62', 'none', SW(29, c)) + E(4, 66, 22, 12, c, SW(5)) + '</g></g>';
       };
       g += leg(-50, walk ? 14 : 0, true) + leg(50, walk ? -14 : 0, true);
       g += E(-6, -96, 96, 52, G('inu'));
@@ -597,7 +599,7 @@
       g += E(-40, -112, 26, 18, '#e9c48a', NS + ' opacity="0.8"'); // せなかの ぶち
       g += leg(-70, walk ? -14 : 0, false) + leg(30, walk ? 14 : 0, false);
       g += '<g transform="translate(66 -128) rotate(-18)">' + scarf(C.red, 46) + '</g>';
-      g += '<g transform="translate(86 -182) scale(0.92)">' + inuHead(ex, o.look === undefined ? 4 : o.look) + '</g>';
+      g += '<g transform="translate(86 -182) scale(0.92)"><g class="p-head" style="transform-origin:0px 50px">' + inuHead(ex, o.look === undefined ? 4 : o.look) + '</g></g>';
     }
     return chr(x, y, s, o, g);
   }
@@ -614,7 +616,7 @@
     var A = SARU_ARMS[o.pose || 'stand'] || SARU_ARMS.stand, ex = o.expr || 'smile', g = '';
     g += shadow(80);
     var tail = 'M36 -44 C112 -40 146 -86 128 -124 C114 -152 84 -146 86 -124 C88 -110 104 -110 106 -122';
-    g += P(tail, 'none', SW(24)) + P(tail, 'none', SW(13, C.saru));
+    g += '<g class="p-tail" style="transform-origin:36px -44px">' + P(tail, 'none', SW(24)) + P(tail, 'none', SW(13, C.saru)) + '</g>';
     // あし
     g += P('M-26 -50 Q-40 -26 -30 -8 M26 -50 Q40 -26 30 -8', 'none', SW(30)) + P('M-26 -50 Q-40 -26 -30 -8 M26 -50 Q40 -26 30 -8', 'none', SW(19, C.saru));
     g += E(-34, -8, 24, 10, '#f4c99a', SW(5)) + E(34, -8, 24, 10, '#f4c99a', SW(5));
@@ -637,7 +639,7 @@
     hd += P('M0 -18 C-14 -40 -52 -40 -52 -6 C-52 22 -34 44 0 48 C34 44 52 22 52 -6 C52 -40 14 -40 0 -18Z', G('saruFace'), SW(4.5));
     hd += face({ ex: 22, ey: -4, erx: 9.5, ery: 12, my: 26, mw: 14, cx: 38, cy: 18, crx: 12, cry: 8, lw: 4.5, expr: ex, look: o.look || 0 });
     hd += O(-4, 12, 2.8, C.ol, NS) + O(4, 12, 2.8, C.ol, NS);
-    g += '<g transform="translate(0 -178)">' + hd + '</g>';
+    g += '<g transform="translate(0 -178)"><g class="p-head" style="transform-origin:0px 50px">' + hd + '</g></g>';
     return chr(x, y, s, o, g);
   }
 
@@ -660,12 +662,12 @@
     var fly = o.pose === 'fly', ex = o.expr || 'smile', g = '';
     if (!fly) g += shadow(80);
     // しっぽ（2まい。ゆるく上へ カーブ、しまもよう）
-    g += '<g transform="translate(-50 -90) scale(0.84) translate(50 90)">';
+    g += '<g class="p-tail" style="transform-origin:-50px -90px"><g transform="translate(-50 -90) scale(0.84) translate(50 90)">';
     g += P('M-52 -90 C-104 -100 -150 -106 -190 -118 C-208 -124 -214 -104 -198 -98 C-152 -80 -106 -68 -56 -62Z', '#d8a648');
     g += P('M-50 -106 C-100 -130 -150 -152 -196 -182 C-214 -194 -228 -176 -214 -164 C-170 -126 -116 -92 -56 -74Z', G('gold'));
     g += P('M-96 -136 l12 22 M-130 -153 l13 21 M-166 -170 l13 19 M-104 -101 l4 18 M-144 -108 l4 17', 'none', SW(4, '#a8702e'));
-    g += '</g>';
-    if (fly) g += '<g transform="translate(26 4) scale(0.82)">' + kijiWing(true) + '</g>';
+    g += '</g></g>';
+    if (fly) g += '<g transform="translate(26 4) scale(0.82)"><g class="p-wing p-wingB" style="transform-origin:-20px -100px">' + kijiWing(true) + '</g></g>';
     // あし
     if (!fly) {
       g += P('M-12 -36 L-16 -6 M18 -36 L22 -6', 'none', SW(7, '#e39a3a'));
@@ -692,7 +694,7 @@
     g += '<g transform="translate(40 -108) rotate(-22)">' + P('M-34 -6 Q0 10 34 -6 L32 10 Q0 26 -32 10Z', C.blue, SW(5)) +
       P('M-30 8 C-50 14 -64 30 -74 26 C-66 16 -58 6 -40 0Z', C.blue, SW(5)) + O(-8, 8, 3.5, '#fff', NS) + O(14, 6, 3.5, '#fff', NS) + '</g>';
     // つばさ（てまえ）
-    g += fly ? kijiWing(true) : kijiWing(false);
+    g += '<g class="p-wing p-wingF" style="transform-origin:' + (fly ? '-20px -100px' : '-10px -80px') + '">' + (fly ? kijiWing(true) : kijiWing(false)) + '</g>';
     return chr(x, y, s, o, g);
   }
 
@@ -744,7 +746,7 @@
     // ちいさな きば（かわいい）
     if (ex === 'smile' || ex === 'grumpy' || ex === 'sorry') hd += P('M-16 ' + (ex === 'smile' ? 58 : 56) + ' l6 -14 l6 14Z', '#fffbea', SW(3.5));
     var bow = pose === 'bow';
-    g += '<g transform="translate(0 ' + (-262 + (bow ? 26 : 0)) + ')' + (bow ? ' rotate(8)' : '') + '">' + hd + '</g>';
+    g += '<g transform="translate(0 ' + (-262 + (bow ? 26 : 0)) + ')' + (bow ? ' rotate(8)' : '') + '"><g class="p-head" style="transform-origin:0px 90px">' + hd + '</g></g>';
     if (bow && o.tap) { /* nothing */ }
     return chr(x, y, s, o, g);
   }
@@ -765,7 +767,7 @@
   function bigPeach(x, y, s, o) {
     o = o || {};
     var g = '';
-    if (o.glow) g += O(0, -170, 310, G('glow'), NS);
+    if (o.glow) g += '<g class="p-glow" style="transform-origin:0px -170px">' + O(0, -170, 310, G('glow'), NS) + '</g>';
     if (!o.noShadow) g += shadow(150);
     g += P(PEACH_D, G('peach'));
     g += E(70, -230, 84, 76, G('peachBlush'), NS); // ほんのり あかい ほっぺ
@@ -791,22 +793,22 @@
     g += P('M26 -352 C-40 -270 -60 -90 -8 -4 C50 -80 74 -260 26 -352Z', G('peachIn'));
     g += E(2, -166, 20, 56, '#f3c27e', NS + ' opacity="0.5"');
     if (o.side !== 'right') g += peachLeaves();
-    var fo = { flip: o.side === 'right' ? !o.flip : !!o.flip, tap: o.tap, rotate: o.rotate };
+    var fo = { flip: o.side === 'right' ? !o.flip : !!o.flip, tap: o.tap, rotate: o.rotate, cls: 'p-half p-half-' + (o.side === 'right' ? 'R' : 'L') };
     return chr(x, y, s, fo, g);
   }
   /* peachOpen(x, y, s, {gap, tap})  ぱかーん と ひらいた もも（左右）。中央に あかちゃんを置く */
   function peachOpen(x, y, s, o) {
     o = o || {};
     var gap = o.gap === undefined ? 150 : o.gap;
-    return place(x, y, s, { tap: o.tap }, O(0, -170, 260, G('glow'), NS) + shadowAt(0, 0, 260) +
+    return place(x, y, s, { tap: o.tap }, '<g class="p-glow" style="transform-origin:0px -170px">' + O(0, -170, 260, G('glow'), NS) + '</g>' + shadowAt(0, 0, 260) +
       peachHalf(-gap, 0, 1, { side: 'left', rotate: -16 }) + peachHalf(gap, 0, 1, { side: 'right', rotate: 16 }));
   }
   function shadowAt(cx, cy, rx) { return E(cx, cy, rx, rx * 0.14, G('shadow'), NS); }
 
   // ---------------------------------------------------------------- nature
   function sparkleShape(x, y, r, c) {
-    return P('M' + n(x) + ' ' + n(y - r) + 'Q' + n(x + r * 0.18) + ' ' + n(y - r * 0.18) + ' ' + n(x + r) + ' ' + n(y) + 'Q' + n(x + r * 0.18) + ' ' + n(y + r * 0.18) + ' ' + n(x) + ' ' + n(y + r) +
-      'Q' + n(x - r * 0.18) + ' ' + n(y + r * 0.18) + ' ' + n(x - r) + ' ' + n(y) + 'Q' + n(x - r * 0.18) + ' ' + n(y - r * 0.18) + ' ' + n(x) + ' ' + n(y - r) + 'Z', c || '#fff4a8', SW(Math.max(2, r * 0.14), '#e8b84a') + ' stroke-linejoin="round"');
+    return '<g class="spk" style="transform-origin:' + n(x) + 'px ' + n(y) + 'px">' + P('M' + n(x) + ' ' + n(y - r) + 'Q' + n(x + r * 0.18) + ' ' + n(y - r * 0.18) + ' ' + n(x + r) + ' ' + n(y) + 'Q' + n(x + r * 0.18) + ' ' + n(y + r * 0.18) + ' ' + n(x) + ' ' + n(y + r) +
+      'Q' + n(x - r * 0.18) + ' ' + n(y + r * 0.18) + ' ' + n(x - r) + ' ' + n(y) + 'Q' + n(x - r * 0.18) + ' ' + n(y - r * 0.18) + ' ' + n(x) + ' ' + n(y - r) + 'Z', c || '#fff4a8', SW(Math.max(2, r * 0.14), '#e8b84a') + ' stroke-linejoin="round"') + '</g>';
   }
   /* sparkles(x, y, s, {n, seed, w, h}) きらきらを はんいに ちらす（中心基準） */
   function sparkles(x, y, s, o) {
@@ -822,11 +824,11 @@
   /* sun(x, y, s, {face}) 中心基準 半径 ≈ 90 */
   function sun(x, y, s, o) {
     o = o || {};
-    var g = O(0, 0, 150, G('glow'), NS);
+    var g = '<g class="p-glow">' + O(0, 0, 150, G('glow'), NS) + '</g><g class="p-rays">';
     for (var i = 0; i < 12; i++) {
       g += '<path transform="rotate(' + (i * 30) + ')" d="M-12 -104 Q0 -140 12 -104Z" fill="' + C.sun + '" stroke="' + C.sunDeep + '" stroke-width="4" stroke-linejoin="round"/>';
     }
-    g += O(0, 0, 90, G('sun'), SW(5, C.sunDeep));
+    g += '</g>' + O(0, 0, 90, G('sun'), SW(5, C.sunDeep));
     if (o.face !== false) {
       g += arcEye(-30, -6, 12, 5) + arcEye(30, -6, 12, 5) + E(-50, 20, 14, 8, G('cheek'), NS) + E(50, 20, 14, 8, G('cheek'), NS) +
         P('M-16 22 Q0 38 16 22', 'none', SW(5, '#d88a2a'));
@@ -905,7 +907,7 @@
     return place(x, y, s, o, g);
   }
   function petalShape(x, y, r, a) {
-    return '<path transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + n(a) + ')" d="M0 ' + n(r) + 'C' + n(-r * 1.2) + ' ' + n(r * 0.2) + ' ' + n(-r * 0.7) + ' ' + n(-r) + ' ' + n(-r * 0.15) + ' ' + n(-r * 0.75) + 'L0 ' + n(-r * 0.45) + 'L' + n(r * 0.15) + ' ' + n(-r * 0.75) + 'C' + n(r * 0.7) + ' ' + n(-r) + ' ' + n(r * 1.2) + ' ' + n(r * 0.2) + ' 0 ' + n(r) + 'Z" fill="#ffd0dc" stroke="#ef9fb4" stroke-width="2.5" stroke-linejoin="round"/>';
+    return '<g class="pet" style="transform-origin:' + n(x) + 'px ' + n(y) + 'px"><path transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + n(a) + ')" d="M0 ' + n(r) + 'C' + n(-r * 1.2) + ' ' + n(r * 0.2) + ' ' + n(-r * 0.7) + ' ' + n(-r) + ' ' + n(-r * 0.15) + ' ' + n(-r * 0.75) + 'L0 ' + n(-r * 0.45) + 'L' + n(r * 0.15) + ' ' + n(-r * 0.75) + 'C' + n(r * 0.7) + ' ' + n(-r) + ' ' + n(r * 1.2) + ' ' + n(r * 0.2) + ' 0 ' + n(r) + 'Z" fill="#ffd0dc" stroke="#ef9fb4" stroke-width="2.5" stroke-linejoin="round"/></g>';
   }
   /* petals({seed, n, x, y, w, h})  さくらの はなびら を はんいに ちらす */
   function petals(o) {
@@ -924,7 +926,7 @@
     var R = rng(o.seed || 9);
     for (var i = 0; i < (o.ripples || 16); i++) {
       var rx = R() * 1600, ry = y + 30 + R() * (h - 50), w = 30 + R() * 50;
-      g += P('M' + n(rx - w) + ' ' + n(ry) + 'q' + n(w / 2) + ' -12 ' + n(w) + ' 0 t' + n(w) + ' 0', 'none', SW(5, '#ffffff') + ' stroke-linecap="round" opacity="0.75"');
+      g += '<g class="wv">' + P('M' + n(rx - w) + ' ' + n(ry) + 'q' + n(w / 2) + ' -12 ' + n(w) + ' 0 t' + n(w) + ' 0', 'none', SW(5, '#ffffff') + ' stroke-linecap="round" opacity="0.75"') + '</g>';
     }
     return g;
   }
@@ -942,7 +944,7 @@
     var R = rng(o.seed || 4);
     for (var i = 0; i < 22; i++) {
       var wx = R() * 1600, wy = y + 20 + R() * (1200 - y - 30), w = 20 + (wy - y) * 0.12;
-      g += P('M' + n(wx - w) + ' ' + n(wy) + 'q' + n(w / 2) + ' -12 ' + n(w) + ' 0 t' + n(w) + ' 0', 'none', SW(5, '#fff') + ' stroke-linecap="round" opacity="0.8"');
+      g += '<g class="wv">' + P('M' + n(wx - w) + ' ' + n(wy) + 'q' + n(w / 2) + ' -12 ' + n(w) + ' 0 t' + n(w) + ' 0', 'none', SW(5, '#fff') + ' stroke-linecap="round" opacity="0.8"') + '</g>';
     }
     return g;
   }
@@ -995,7 +997,7 @@
     g += P(t, 'none', SW(3.5, '#b8873e'));
     g += P('M-196 -440 Q0 -480 196 -440 L178 -462 Q0 -500 -178 -462Z', '#8b6a3e');
     g += P('M-120 -470 L-110 -492 M-40 -480 L-36 -504 M40 -480 L36 -504 M120 -470 L110 -492', 'none', SW(8, '#6f5230'));
-    if (o.smoke) g += P('M150 -470 C130 -520 190 -540 160 -590 C140 -620 190 -650 170 -690', 'none', SW(14, '#fff') + ' opacity="0.7"');
+    if (o.smoke) g += '<g class="p-smoke">' + P('M150 -470 C130 -520 190 -540 160 -590 C140 -620 190 -650 170 -690', 'none', SW(14, '#fff') + ' opacity="0.7"') + '</g>';
     return chr(x, y, s, o, g);
   }
   /* path(x0,y0,x1,y1,{w0,w1}) ほそみち（てまえ w0 → おく w1） */
@@ -1054,7 +1056,7 @@
     if (o.treasure !== false) g += '<g transform="translate(0 -120)">' + treasure(0, 0, 1) + '</g>';
     g += '<rect x="-180" y="-130" width="360" height="40" rx="8" fill="' + G('wood') + '"/>';
     g += P('M180 -110 L300 -150', 'none', SW(10, C.woodDeep));
-    [-110, 110].forEach(function (wx) { g += O(wx, -50, 50, '#d9a372') + O(wx, -50, 12, C.woodDeep) + P('M' + (wx - 46) + ' -50 L' + (wx + 46) + ' -50 M' + wx + ' -96 L' + wx + ' -4', 'none', SW(5)); });
+    [-110, 110].forEach(function (wx) { g += '<g class="p-wheel" style="transform-origin:' + wx + 'px -50px">' + O(wx, -50, 50, '#d9a372') + O(wx, -50, 12, C.woodDeep) + P('M' + (wx - 46) + ' -50 L' + (wx + 46) + ' -50 M' + wx + ' -96 L' + wx + ' -4', 'none', SW(5)) + '</g>'; });
     return chr(x, y, s, o, g);
   }
   /* interior({}) いえの なか（ぜんめん はいけい：かべ・まど・たたみ） */
@@ -1120,19 +1122,30 @@
     return svg(g, { paper: false });
   }
 
+  // 動きの目印：どの部品にも class="e e-なまえ" を付ける（anim.js が つかう）
+  function tag(name, fn) {
+    var c = 'e e-' + name;
+    return function () {
+      var h = fn.apply(null, arguments);
+      if (h.indexOf('<g class="') === 0) return h.replace('<g class="', '<g class="' + c + ' ');
+      if (h.indexOf('<g ') === 0) return h.replace('<g ', '<g class="' + c + '" ');
+      return '<g class="' + c + '">' + h + '</g>';
+    };
+  }
+
   window.SVGKit = {
     C: C, palette: C, defs: defs, svg: svg, paper: paper,
     set lite(v) { LITE = !!v; }, get lite() { return LITE; },
     // characters
-    momotaro: momotaro, ojiisan: ojiisan, obaasan: obaasan, inu: inu, saru: saru, kiji: kiji,
-    oni: oni, oniRed: oniRed, oniBlue: oniBlue,
+    momotaro: tag('momotaro', momotaro), ojiisan: tag('ojiisan', ojiisan), obaasan: tag('obaasan', obaasan), inu: tag('inu', inu), saru: tag('saru', saru), kiji: tag('kiji', kiji),
+    oni: tag('oni', oni), oniRed: tag('oniRed', oniRed), oniBlue: tag('oniBlue', oniBlue),
     // peach & props
-    bigPeach: bigPeach, peachHalf: peachHalf, peachOpen: peachOpen, kibidango: kibidango, dangoBag: dangoBag,
-    tub: tub, rock: rock, treasure: treasure, cart: cart, boat: boat, table: table, kettle: kettle, bowl: bowl, gate: gate,
+    bigPeach: tag('bigPeach', bigPeach), peachHalf: tag('peachHalf', peachHalf), peachOpen: tag('peachOpen', peachOpen), kibidango: tag('kibidango', kibidango), dangoBag: tag('dangoBag', dangoBag),
+    tub: tag('tub', tub), rock: tag('rock', rock), treasure: tag('treasure', treasure), cart: tag('cart', cart), boat: tag('boat', boat), table: tag('table', table), kettle: tag('kettle', kettle), bowl: tag('bowl', bowl), gate: tag('gate', gate),
     // scenery
-    sky: sky, sun: sun, cloud: cloud, hills: hills, mountain: mountain, tree: tree, house: house, pathway: pathway,
-    river: river, ripples: ripples, sea: sea, oniIsland: oniIsland, rainbow: rainbow, interior: interior,
-    flower: flower, grass: grass, petals: petals, sparkles: sparkles, sparkle: function (x, y, r) { return sparkleShape(x, y, r); },
+    sky: sky, sun: tag('sun', sun), cloud: tag('cloud', cloud), hills: hills, mountain: mountain, tree: tag('tree', tree), house: tag('house', house), pathway: pathway,
+    river: tag('river', river), ripples: tag('ripples', ripples), sea: tag('sea', sea), oniIsland: tag('oniIsland', oniIsland), rainbow: tag('rainbow', rainbow), interior: interior,
+    flower: tag('flower', flower), grass: tag('grass', grass), petals: tag('petals', petals), sparkles: tag('sparkles', sparkles), sparkle: function (x, y, r) { return sparkleShape(x, y, r); },
     shadow: function (x, y, rx) { return shadowAt(x, y, rx); },
     // low-level
     place: place, rng: rng, smooth: smooth, grad: G,

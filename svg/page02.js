@@ -10,7 +10,7 @@
         '<path d="M-6 0 L-4 -40 L4 -40 L6 0Z" fill="#b77b4b"/><path d="M-44 -50 C-56 -84 -30 -112 0 -112 C30 -112 56 -84 44 -50 C34 -34 -34 -34 -44 -50Z" fill="' + c + '"/>' +
         '<ellipse cx="-14" cy="-86" rx="14" ry="8" fill="#fff" stroke="none" opacity="0.35"/></g>';
     };
-    var bird = function (x, y, s) { return line('M' + (x - 18 * s) + ' ' + y + 'q' + (9 * s) + ' ' + (-10 * s) + ' ' + (18 * s) + ' 0q' + (9 * s) + ' ' + (-10 * s) + ' ' + (18 * s) + ' 0', '#7f9fb4', 4); };
+    var bird = function (x, y, s) { return '<g class="x-bird" style="transform-origin:' + x + 'px ' + y + 'px">' + line('M' + (x - 18 * s) + ' ' + y + 'q' + (9 * s) + ' ' + (-10 * s) + ' ' + (18 * s) + ' 0q' + (9 * s) + ' ' + (-10 * s) + ' ' + (18 * s) + ' 0', '#7f9fb4', 4) + '</g>'; };
     // 1 空（あさ：ひだり うえに やわらかい ひかり）
     g += K.sky();
     g += '<circle cx="1380" cy="190" r="420" fill="url(#k-glow)" opacity="0.55"/>';
@@ -22,7 +22,7 @@
     g += K.hills(620, { amp: 16, phase: 0.4, fill: K.grad('hill1'), lw: 4 });
     // とおくの かわ（おかの あいだを ゆったり ながれる）
     g += '<path d="M1700 652 C1500 640 1360 668 1220 690 C1080 712 980 700 860 716 C760 730 700 760 640 790 L740 790 C800 768 880 752 980 744 C1120 732 1240 730 1380 708 C1500 690 1600 690 1700 690Z" fill="url(#k-river)" stroke="#6aa9c9" stroke-width="4" stroke-linejoin="round"/>';
-    g += line('M1480 668 q14 -5 28 0 M1240 700 q16 -5 32 0 M1020 724 q16 -5 32 0 M820 748 q14 -5 28 0', '#fff', 3.5, ' opacity="0.85"');
+    g += '<g class="wv">' + line('M1480 668 q14 -5 28 0 M1240 700 q16 -5 32 0 M1020 724 q16 -5 32 0 M820 748 q14 -5 28 0', '#fff', 3.5, ' opacity="0.85"') + '</g>';
     g += farTree(1290, 664, 0.9, '#9fd18a') + farTree(1350, 672, 0.75, '#ffc9d6') + farTree(1530, 656, 0.85, '#9fd18a') + farTree(560, 660, 0.7, '#9fd18a') + farTree(610, 668, 0.55, '#ffc9d6');
     // 3 中景：いえの おか
     g += K.hills(730, { amp: 26, phase: 2.6, fill: K.grad('hill2') });

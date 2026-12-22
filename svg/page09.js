@@ -75,7 +75,7 @@
     g += tallT(40, 980, 0.95);
     // 木もれ日（しろい はんとうめいの おび）
     LD += '<linearGradient id="p9-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity="0.55"/><stop offset="0.7" stop-color="#fffbe6" stop-opacity="0.25"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>';
-    g += '<g fill="url(#p9-beam)"><path d="M1140 0 L1260 0 L900 1100 L700 1100Z"/><path d="M1340 0 L1400 0 L1120 1000 L1020 1000Z"/><path d="M880 0 L940 0 L520 980 L420 980Z" opacity="0.6"/></g>';
+    g += '<g class="x-beam" fill="url(#p9-beam)"><path d="M1140 0 L1260 0 L900 1100 L700 1100Z"/><path d="M1340 0 L1400 0 L1120 1000 L1020 1000Z"/><path d="M880 0 L940 0 L520 980 L420 980Z" opacity="0.6"/></g>';
     // 5 キャラクター
     g += K.tree(1300, 1060, 1.1, { seed: 6 });
     // 木の えだから たれる つる

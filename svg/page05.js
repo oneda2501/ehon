@@ -51,9 +51,8 @@
       var a = (i / 14) * Math.PI * 2 + 0.1, a1 = a - 0.09, a2 = a + 0.09, R = 900, cx = 800, cy = 820;
       rays += 'M' + cx + ' ' + cy + 'L' + Math.round(cx + Math.cos(a1) * R) + ' ' + Math.round(cy + Math.sin(a1) * R) + 'L' + Math.round(cx + Math.cos(a2) * R) + ' ' + Math.round(cy + Math.sin(a2) * R) + 'Z';
     }
-    g += '<path d="' + rays + '" fill="#fff6c4" opacity="0.26"/>';
-    g += '<circle cx="800" cy="820" r="520" fill="url(#k-glow)"/>';
-    g += '<circle cx="800" cy="860" r="320" fill="url(#k-glow)"/>';
+    g += '<g class="x-rays" style="transform-origin:800px 820px"><path d="' + rays + '" fill="#fff6c4" opacity="0.26"/></g>';
+    g += '<g class="x-glow" style="transform-origin:800px 820px"><circle cx="800" cy="820" r="520" fill="url(#k-glow)"/><circle cx="800" cy="860" r="320" fill="url(#k-glow)"/></g>';
     // 3 われた もも と あかちゃん
     g += K.peachOpen(800, 1080, 0.95);
     g += K.momotaro(800, 1000, 1.1, { pose: 'baby', expr: 'happy', tap: true });

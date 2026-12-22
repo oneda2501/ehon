@@ -3,7 +3,14 @@ html,body{margin:0;height:100%;background:#fff6e0;font-family:"Zen Maru Gothic",
 body{display:flex;flex-direction:column;height:100dvh}
 #book{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 12px 0}
 #art{flex:1;min-height:0;display:flex;justify-content:center}
-#art svg,#art img{height:100%;max-width:100%;border-radius:16px;box-shadow:0 2px 8px #0003;background:#fff}
+#art{overflow:hidden}
+#art .stage,#art .imgwrap{position:relative;height:100%;max-width:100%;border-radius:16px;box-shadow:0 2px 8px #0003;background:#fff;overflow:hidden}
+#art .stage{aspect-ratio:4/3}
+#art .imgwrap{display:flex}
+#art .stage>svg{display:block;width:100%;height:100%}
+#art .stage>svg.paper{position:absolute;inset:0;pointer-events:none;will-change:transform}
+#art .imgwrap img{display:block;height:100%;width:auto;max-width:100%;transform-origin:50% 50%}
+#art svg{touch-action:manipulation}
 #text{margin:10px 0;text-align:center;font-size:clamp(24px,5vw,40px);line-height:1.6;font-weight:700;min-height:3.4em;white-space:pre-line}
 #controls{display:flex;gap:12px;padding:8px 12px 12px}
 #controls button{flex:1;min-height:64px;font-size:clamp(20px,4vw,30px);font-family:inherit;font-weight:700;border:0;border-radius:20px;background:#ff9fb0;color:#fff;box-shadow:0 4px #d9708a}
@@ -11,6 +18,7 @@ body{display:flex;flex-direction:column;height:100dvh}
 #controls button:disabled{opacity:.35}
 #controls #mode{background:#9bb7e8;box-shadow:0 4px #6f8fc4}
 #controls #read{background:#6cc3a0;box-shadow:0 4px #46987a}
+#controls #read[aria-pressed=true]{background:#f0a65a;box-shadow:0 4px #c07d34}
 #pageNo{position:fixed;top:6px;right:12px;font-size:16px;opacity:.6}
 .tap{cursor:pointer}
 @keyframes pop{50%{transform:scale(1.15)}}
