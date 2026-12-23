@@ -14,7 +14,7 @@
   if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
 
   // ---------------------------------------------------------------- よみあげ と じどうで つぎのページへ
-  // 「🔊 よんで」を おすと、このページを よみあげ、よみおわったら じどうで つぎの ページへ すすむ。
+  // 「🔊 さいせい」を おすと、このページを よみあげ、よみおわったら じどうで つぎの ページへ すすむ。
   // さいごの ページを よみおわると とまる。「⏸ とめる」で いつでも とまる。
   const RATE=0.8;             // よむ はやさ（ゆっくり）
   const GAP_MS=1600;          // よみおわってから つぎへ いくまでの ま
@@ -27,9 +27,9 @@
   function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
   function stopSpeech(){token++;clearTimers();if(synth)synth.cancel();}
   function setReadLabel(){
-    read.textContent=auto?'⏸ とめる':'🔊 よんで';
+    read.textContent=auto?'⏸ とめる':'🔊 さいせい';
     read.setAttribute('aria-pressed',auto?'true':'false');
-    read.setAttribute('aria-label',auto?'よみあげを とめる':'よみあげ（じどうで つぎへ）');
+    read.setAttribute('aria-label',auto?'よみあげを とめる':'さいせい（じどうで つぎへ）');
   }
   function stopAuto(){auto=false;stopSpeech();setReadLabel();}
   // よみおわり、または よみあげが できない ときの かわりの じかん
@@ -76,6 +76,12 @@
     auto=true;setReadLabel();
     speakPage();
   };
+  // えを タップ → さいせい を はじめる（さいせい中の タップでは とめない。とめるのは「とめる」ボタンだけ）
+  art.addEventListener('click',()=>{
+    if(auto)return;
+    auto=true;setReadLabel();
+    speakPage();
+  });
   if(!synth)read.title='こえは でませんが、じどうで ページが すすみます';
   // がめんが みえなく なったら とめる
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)stopAuto();});
