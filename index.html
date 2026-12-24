@@ -3,37 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ももたろう</title>
-<link rel="stylesheet" href="style.css">
+<title>えほんの ほんだな</title>
+<link rel="stylesheet" href="shelf.css">
 </head>
 <body>
-<main id="book" aria-live="polite">
-  <div id="art"></div>
-  <p id="text"></p>
-</main>
-<nav id="controls">
-  <button id="prev" aria-label="まえ">◀ まえ</button>
-  <button id="mode" aria-label="えの しゅるい">🎨 SVG</button>
-  <button id="read" aria-label="さいせい">🔊 さいせい</button>
-  <button id="next" aria-label="つぎ">つぎ ▶</button>
-</nav>
-<div id="pageNo"></div>
-<script src="story.js"></script>
-<script src="svg/common.js"></script>
-<script src="svg/page01.js"></script>
-<script src="svg/page02.js"></script>
-<script src="svg/page03.js"></script>
-<script src="svg/page04.js"></script>
-<script src="svg/page05.js"></script>
-<script src="svg/page06.js"></script>
-<script src="svg/page07.js"></script>
-<script src="svg/page08.js"></script>
-<script src="svg/page09.js"></script>
-<script src="svg/page10.js"></script>
-<script src="svg/page11.js"></script>
-<script src="svg/page12.js"></script>
-<script src="svg/page13.js"></script>
-<script src="anim.js"></script>
-<script src="app.js"></script>
+<header><h1>📚 えほんの ほんだな</h1><p>よみたい えほんを タッチしてね</p></header>
+<main id="shelf" aria-label="えほんの ほんだな"></main>
+<script src="books/registry.js"></script>
+<script src="shelf.js"></script>
 </body>
 </html>

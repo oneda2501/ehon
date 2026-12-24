@@ -94,13 +94,16 @@
   const ql=params.get('lite');
   let lite=ql==='1'?true:ql==='0'?false:localStorage.getItem('ehon-lite')==='1';
   function applyLite(){
+    window.EHON_LITE=lite;
     if(window.SVGKit)SVGKit.lite=lite;
     if(window.Anim)Anim.low=lite;
   }
   applyLite();
   function svgFor(n){
     const f=window.SVG_PAGES&&window.SVG_PAGES[n+1];
-    return f?f():PAGES[n].svg;
+    if(f)return f();
+    const v=PAGES[n].svg;
+    return typeof v==='function'?v():v;
   }
   const NS='http://www.w3.org/2000/svg';
   // SVG を ならべる。「かみの ざらざら」(フィルター) は うごかない うわがけ(別レイヤー)に して、
@@ -126,7 +129,7 @@
       im.alt='';
       im.onerror=()=>{if(i===n&&mode==='image'){mountSvg(n);}};
       im.onload=()=>{if(i===n&&window.Anim)Anim.kenburns(im);};
-      im.src='images/page'+String(n+1).padStart(2,'0')+'.png';
+      im.src=(window.BOOK&&window.BOOK.imgDir||'images/')+'page'+String(n+1).padStart(2,'0')+'.png';
       art.innerHTML='<div class="imgwrap"></div>';art.firstChild.appendChild(im);
     }else{
       mountSvg(n);

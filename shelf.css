@@ -1,0 +1,36 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;color:#4a3320;
+  background:
+    repeating-linear-gradient(90deg,#0000 0 118px,#00000008 118px 120px),
+    linear-gradient(#f6e6c4,#efd8a8);
+  min-height:100dvh}
+header{text-align:center;padding:14px 12px 4px}
+h1{margin:0;font-size:clamp(26px,5vw,44px);letter-spacing:.06em}
+header p{margin:4px 0 0;font-size:clamp(16px,2.6vw,22px);opacity:.7}
+#shelf{max-width:1100px;margin:0 auto;padding:12px 16px 40px;display:flex;flex-direction:column;gap:0}
+/* だな 1だん = ほん 3さつ + いた */
+.row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px);align-items:end;
+  padding:18px clamp(10px,3vw,36px) 0;margin-top:18px;
+  background:linear-gradient(#0000 60%,#0000000d);}
+.row::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-22px;height:22px;border-radius:4px;
+  background:linear-gradient(#c58d52,#a8733c 55%,#8a5a2c);
+  box-shadow:0 10px 14px #0000004d,inset 0 2px 0 #e2b782}
+.row::before{content:"";position:absolute;inset:0 -8px 0;z-index:-1;background:linear-gradient(90deg,#00000022,#0000 6%,#0000 94%,#00000022)}
+.book{position:relative;display:block;text-decoration:none;color:inherit;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;
+  overflow:hidden;background:var(--c,#ddd);box-shadow:0 6px 10px #0000005c,0 1px 0 #fff6 inset;
+  transform-origin:50% 100%;transition:transform .18s;min-height:120px}
+.book:nth-child(3n+1){transform:rotate(-1.2deg)}
+.book:nth-child(3n+2){transform:rotate(.6deg)}
+.book:nth-child(3n){transform:rotate(-.4deg)}
+.book:active,.book:focus-visible{transform:translateY(-6px) scale(1.04);outline:none}
+.book .art{position:absolute;inset:0}
+.book .art svg{display:block;width:100%;height:100%}
+/* ほんの せ（とじぶぶん）の かげ */
+.book::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,#0000004d 0,#ffffff40 3%,#0000001a 6%,#0000 14%),linear-gradient(#fff3,#0000 18%,#0000 80%,#00000026)}
+.book .title{position:absolute;left:8%;right:5%;top:5%;z-index:2;text-align:center;font-weight:900;
+  font-size:clamp(15px,3.4vw,30px);line-height:1.25;color:#fff8e8;letter-spacing:.04em;
+  text-shadow:0 0 6px #3a2410cc,0 0 2px #3a2410,0 2px 3px #3a2410aa;padding:.2em .3em;
+  background:linear-gradient(#3a241033,#3a241000)}
+@media (orientation:landscape) and (max-height:520px){.row{grid-template-columns:repeat(5,1fr)}}

@@ -1,8 +1,12 @@
 # ehon
 
-ももたろう のHTMLえほん。`index.html` をひらくだけで つかえます。
+3さいむけの HTMLえほん。トップページ `index.html` は えほんの ほんだな（ひょうしが みえる）です。
 
+- ほんだな: `index.html` / `shelf.js` / `shelf.css`。えほんの いちらんは `books/registry.js`
+- えほんを ひらく: `book.html?b=<id>`（よみこみ・さいせい・ページおくりは `app.js`）
+- えほん: ももたろう / うらしまたろう / かぐやひめ / つるのおんがえし / かさじぞう / はなさかじいさん / さるかにがっせん / きんたろう / おむすびころりん
+  - ももたろう: `story.js`, `svg/`, `anim.js`（しくみは `docs/svg-design.md`）
+  - ほかの ほん: `books/<id>/cover.js`（ひょうし）と `books/<id>/book.js`（ぜんぶの ページ）
 - よみあげ: ブラウザの音声合成(日本語)。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）
-- アニメーション: SVGのさしえが おはなしに あわせて うごきます（`anim.js`）。しくみは `docs/svg-design.md` の 10・11
 - ひらがなのみ / 3さいむけ / Android(Chrome)
-- さしえ: いまはSVG。AI生成画像は `story.js` の `svg` を `<img>` に差し替え
+- あたらしい ほんを ふやす: `books/registry.js` に 1行 たして、`books/<id>/` に `cover.js` と `book.js` を おく

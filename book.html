@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えほん</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a id="home" href="index.html" aria-label="ほんだなへ">📚</a>
+<main id="book" aria-live="polite">
+  <div id="art"></div>
+  <p id="text"></p>
+</main>
+<nav id="controls">
+  <button id="prev" aria-label="まえ">◀ まえ</button>
+  <button id="mode" aria-label="えの しゅるい">🎨 SVG</button>
+  <button id="read" aria-label="さいせい">🔊 さいせい</button>
+  <button id="next" aria-label="つぎ">つぎ ▶</button>
+</nav>
+<div id="pageNo"></div>
+<script src="books/registry.js"></script>
+<script>
+(function(){
+  var id=new URLSearchParams(location.search).get('b')||'momotaro';
+  var b=(window.BOOKS||[]).filter(function(x){return x.id===id;})[0];
+  if(!b){location.replace('index.html');return;}
+  window.BOOK=b;document.title=b.title;
+  var i=0,list=b.bookScripts.concat(['app.js']);
+  function next(){
+    if(i>=list.length)return;
+    var s=document.createElement('script');s.src=list[i++];
+    s.onload=next;
+    s.onerror=function(){document.getElementById('text').textContent='よみこめませんでした';};
+    document.body.appendChild(s);
+  }
+  next();
+})();
+</script>
+</body>
+</html>
