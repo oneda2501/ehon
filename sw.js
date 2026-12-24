@@ -1,6 +1,6 @@
 // オフラインでも読めるようにするサービスワーカー
 // ファイルを更新したら VERSION を上げてください。
-const VERSION = 'ehon-v1';
+const VERSION = 'ehon-v2';
 // 絵本の一覧は books/registry.js を共有する(window を参照しているので self を割り当てる)。
 // 絵本を追加すると、キャッシュ対象にも自動で加わる。
 self.window = self;
@@ -14,7 +14,10 @@ const CORE = [...new Set([
 ])];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' で HTTP キャッシュを通さずに取得する。
+  // 通すと、更新直後に古い app.js などが混ざったまま保存され、絵本が開けなくなる。
+  const requests = CORE.map(url => new Request(url, { cache: 'reload' }));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
