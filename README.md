@@ -9,4 +9,6 @@
   - ほかの ほん: `books/<id>/cover.js`（ひょうし）と `books/<id>/book.js`（ぜんぶの ページ）
 - よみあげ: ブラウザの音声合成(日本語)。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）
 - ひらがなのみ / 3さいむけ / Android(Chrome)
+- オフライン: いちど ひらくと `sw.js` が ぜんぶの えほんを ほぞんするので、つうしんが なくても よめます。ファイルを かえたら `sw.js` の `VERSION` を あげてください
+- ホームがめんに ついか: `manifest.webmanifest` と `icons/`（アイコンは `node tools/make-icons.js` で つくる）
 - あたらしい ほんを ふやす: `books/registry.js` に 1行 たして、`books/<id>/` に `cover.js` と `book.js` を おく
