@@ -1,7 +1,8 @@
 // ほんだなに ならぶ えほんの いちらん。
-// coverScripts: ひょうしの えを つくる スクリプト（ほんだなで よむ。かるく）
+// coverImage  : ほんだなに ならべる ひょうしの がぞう（JPG。tools/make-covers.js で つくる）
 // bookScripts : ほんを ひらいた ときに よむ スクリプト（ぜんぶ）
-// ひょうしは window.COVERS[id]() が SVG もじれつを かえす。
+// coverScripts: ひょうしの もとの えを つくる スクリプト。JPG を つくる ときだけ つかう（アプリは よまない）。
+//               window.COVERS[id]() が SVG もじれつを かえす。
 window.BOOKS=[
 {id:'momotaro',title:'ももたろう',color:'#f4849b',
  coverScripts:['svg/common.js','svg/page01.js','books/momotaro/cover.js'],
@@ -17,6 +18,7 @@ window.BOOKS=[
 {id:'omusubi',title:'おむすびころりん',color:'#e9c67f'},
 ].map(b=>{
   if(!b.coverScripts){b.coverScripts=['books/'+b.id+'/cover.js'];b.bookScripts=['books/'+b.id+'/book.js'];b.imgDir='books/'+b.id+'/images/';}
+  if(!b.coverImage){b.coverImage='books/'+b.id+'/cover.jpg';}
   if(!b.audioDir){b.audioDir='books/'+b.id+'/audio/';}
   return b;
 });
