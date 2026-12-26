@@ -110,13 +110,10 @@
   let lite=ql==='1'?true:ql==='0'?false:localStorage.getItem('ehon-lite')==='1';
   function applyLite(){
     window.EHON_LITE=lite;
-    if(window.SVGKit)SVGKit.lite=lite;
     if(window.Anim)Anim.low=lite;
   }
   applyLite();
   function svgFor(n){
-    const f=window.SVG_PAGES&&window.SVG_PAGES[n+1];
-    if(f)return f();
     const v=PAGES[n].svg;
     return typeof v==='function'?v():v;
   }
@@ -135,7 +132,26 @@
       stage.appendChild(ov);
     }
     bindTap();
-    if(window.Anim)Anim.play(n+1,svg);
+    // 塗った絵(WebP)の ページは、よみこみが おわってから 見せて うごかす（おそくても 5びょうで はじめる）
+    const imgs=PAGES[n].images;
+    if(!imgs){if(window.Anim)Anim.play(n+1,svg);return;}
+    stage.classList.add('loading');
+    const start=()=>{
+      if(!stage.isConnected||!stage.classList.contains('loading'))return;   // もう ほかの ページ
+      stage.classList.remove('loading');
+      if(window.Anim)Anim.play(n+1,svg);
+    };
+    loadImages(n).then(start);
+    setTimeout(start,5000);
+  }
+  // ページの 絵を さきに よみこむ（つぎの ページも めくる まえに）
+  const loaded={};
+  function loadImages(n){
+    if(!PAGES[n]||!PAGES[n].images)return Promise.resolve();
+    return loaded[n]||(loaded[n]=Promise.all(PAGES[n].images.map(src=>{
+      const im=new Image();im.src=src;
+      return im.decode().catch(()=>{delete loaded[n];});
+    })));
   }
   function drawArt(n){
     if(window.Anim)Anim.stop();
@@ -173,6 +189,7 @@
       art.animate([{opacity:0,transform:'translateX('+(d*6)+'%)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
     }
     preloadNext(i);
+    if(mode==='svg')loadImages(i).then(()=>loadImages(i+1));
     if(keepAuto&&auto)speakPage();
   }
   prev.onclick=()=>show(i-1,-1);

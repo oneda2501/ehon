@@ -1,6 +1,6 @@
 /* ももたろう えほん — さしえの アニメーション
  *
- * svg/common.js が つけた「うごきの めじるし」(class) を つかって、
+ * books/momotaro/src/ の 絵が もっている「うごきの めじるし」(class) を つかって、
  *   ① いつも ゆれている ちいさな うごき（まばたき・いきづかい・くも・はなびら など）
  *   ② おはなしに あわせた うごき（ももが ながれる／ぱかーん／いぬが はいってくる …）
  * を Web Animations API で うごかします。ライブラリは つかいません。
@@ -137,7 +137,7 @@
       loop(w, [{ transform: 'translate(' + (-a).toFixed(0) + 'px,0px)' }, { transform: 'translate(' + a.toFixed(0) + 'px,0px)' }], rnd(1800, 3400));
     });
     all('.e-ripples').forEach(function (r) {
-      loop(IN(r), [{ transform: 'scale(0.96,0.96)', opacity: 0.75 }, { transform: 'scale(1.06,1.1)', opacity: 1 }], 1900, { composite: 'replace' });
+      loop(IN(r), [{ transform: 'scale(0.98,0.97)' }, { transform: 'scale(1.03,1.06)' }], 1900);   // かさねる（ももと いっしょに ながれる うごきを けさない）
     });
     all('.e-boat').forEach(function (b) {
       loop(IN(b), [{ transform: 'rotate(-2deg) translate(0px,4px)' }, { transform: 'rotate(2deg) translate(0px,-4px)' }], 2400);
@@ -278,7 +278,7 @@
     var L = P(po, '.p-half-L > .in'), R = P(po, '.p-half-R > .in');
     // ひらく まえは とじた ももの かたち
     an(L, [{ transform: 'rotate(16deg) translate(150px,0px)' }, { transform: 'rotate(0deg) translate(0px,0px)' }], { duration: 900, delay: 700, easing: SPRING });
-    an(R, [{ transform: 'rotate(-16deg) translate(150px,0px)' }, { transform: 'rotate(0deg) translate(0px,0px)' }], { duration: 900, delay: 700, easing: SPRING });
+    an(R, [{ transform: 'rotate(16deg) translate(150px,0px)' }, { transform: 'rotate(0deg) translate(0px,0px)' }], { duration: 900, delay: 700, easing: SPRING });
     an(IN(po), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-1.5deg)', offset: 0.1 }, { transform: 'rotate(1.5deg)', offset: 0.2 }, { transform: 'rotate(-1.5deg)', offset: 0.3 }, { transform: 'rotate(0deg)', offset: 0.4 }, { transform: 'rotate(0deg)' }], { duration: 700, composite: 'add', fill: 'none' });
     // あかちゃん
     an(IN(baby), [{ transform: tr(baby, 0, 140, 0, 0.3), opacity: 0 }, { transform: tr(baby, 0, -110, 0, 1.12), opacity: 1, offset: 0.5, easing: 'ease-in' }, { transform: tr(baby, 0, 0, 0, 1) }], { duration: 1100, delay: 1150, easing: EASE_OUT });

@@ -54,7 +54,7 @@ function pageHtml(book) {
     .map(s => `<script src="${url(path.join(ROOT, s))}"></script>`).join('');
   // 静止画なので、絵の中の CSS アニメーションは すべて止めた姿で描く
   return `<!doctype html><meta charset="utf-8"><style>${faces}html,body{margin:0}#c svg{display:block}*{animation:none!important}</style>
-<div id="c"></div><script>window.EHON_LITE=false</script>${scripts}`;
+<div id="c"></div><script>window.EHON_LITE=false;window.ART_BASE=${JSON.stringify(url(ROOT) + '/')}</script>${scripts}`;
 }
 
 // Chromium を DevTools プロトコルで動かす

@@ -3,10 +3,10 @@
 3さいむけの HTMLえほん。トップページ `index.html` は えほんの ほんだな（ひょうしが みえる）です。
 
 - ほんだな: `index.html` / `shelf.js` / `shelf.css`。えほんの いちらんは `books/registry.js`
-  - ひょうしは うごかない JPG（`books/<id>/cover.jpg`）。`node tools/make-covers.js` で つくる（デザインは `tools/cover-designs.js`、しくみは `docs/svg-design.md` の 12）
+  - ひょうしは うごかない JPG（`books/<id>/cover.jpg`）。`node tools/make-covers.js` で つくる（デザインは `tools/cover-designs.js`、しくみは `docs/svg-design.md` の 9）
 - えほんを ひらく: `book.html?b=<id>`（よみこみ・さいせい・ページおくりは `app.js`）
 - えほん: ももたろう / うらしまたろう / かぐやひめ / つるのおんがえし / かさじぞう / はなさかじいさん / さるかにがっせん / きんたろう / おむすびころりん
-  - ももたろう: `story.js`, `svg/`, `anim.js`（しくみは `docs/svg-design.md`）
+  - ももたろう: `books/momotaro/book.js` と `books/momotaro/art/`（筆で塗った絵の WebP）, `anim.js`。絵を なおす ときは `books/momotaro/src/` を かえて `node books/momotaro/src/build.js`（しくみは `docs/svg-design.md`）
   - ほかの ほん: `books/<id>/book.js`（ぜんぶの ページ。1ページめの ひょうしは SVG で うごく）と `books/<id>/cover.js`（ほんだなの JPG を つくる ための もとの え。アプリは よまない）
 - よみあげ: Irodori-TTS v5 で音声合成した MP3（`books/<id>/audio/pageNN.mp3`）を さいせいします。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）。音声の再生成には `tools/generate-audio.py` と `tools/audio-scripts.json` を 使います
 - ひらがなのみ / 3さいむけ / Android(Chrome)

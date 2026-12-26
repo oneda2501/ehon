@@ -154,13 +154,13 @@
   // ---------------------------------------------------------------- 9さつの デザイン
   var D = {};
 
-  // 14/0/0/5 と 14/0/0/6 は ももの白い つや。マットな紙に見せるため はずす
-  D.momotaro = { ground: '#fcefd0', cloth: '#cf5866', hide: ['14/0/0/5', '14/0/0/6'], draw: function () {
+  // 4 が もも。4/0/0/0 の ひかり、4/0/0/1 の 足もとの かげ、4/0/0/3〜6 の きらきらは、切り絵の ふちどりが くずれるので はずす
+  D.momotaro = { ground: '#fcefd0', cloth: '#cf5866', hide: ['4/0/0/0', '4/0/0/1', '4/0/0/3', '4/0/0/4', '4/0/0/5', '4/0/0/6'], draw: function () {
     // 題名の まわりには ちらさない（花びらが「゛」と まぎれるため）
     var pe = function (x, y, r) { var k = 16 + r() * 10, a = r() * 360; return y > 78 && y < 370 ? '' : petal(x, y, k, a, '#f6c6b6'); };
     return scatter(5, 60, 82, pe) +
-      windowed(circle(CX, 758, 356), drop('momotaro', [14], { ax: 800, ay: 640, x: CX, y: 736, s: 0.68 }), '#e9a08f', 10) +
-      cutout(pick('momotaro', [14], { ax: 800, ay: 700, x: CX, y: 774, s: 1.08 })) +
+      windowed(circle(CX, 758, 356), drop('momotaro', [4], { ax: 800, ay: 640, x: CX, y: 736, s: 0.68 }), '#e9a08f', 10) +
+      cutout(pick('momotaro', [4], { ax: 800, ay: 710, x: CX, y: 774, s: 1.02 })) +
       letters('ももたろう', { x: CX, y: 212, size: 186, gap: 156, font: LIVELY, fill: '#d23f4d', shade: '#f3b9a6', rot: [-9, -4, 2, 5, 9], dy: [30, 2, -8, 2, 30] }) +
       series('#a8604f');
   } };
