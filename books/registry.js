@@ -3,10 +3,13 @@
 // bookScripts : ほんを ひらいた ときに よむ スクリプト（ぜんぶ）
 // coverScripts: ひょうしの もとの えを つくる スクリプト。JPG を つくる ときだけ つかう（アプリは よまない）。
 //               window.COVERS[id]() が SVG もじれつを かえす。
+// assets      : ページの なかで つかう がぞう（オフライン用に sw.js が ほぞんする）
 window.BOOKS=[
 {id:'momotaro',title:'ももたろう',color:'#f4849b',
- coverScripts:['svg/common.js','svg/page01.js','books/momotaro/cover.js'],
- bookScripts:['story.js','svg/common.js','svg/page01.js','svg/page02.js','svg/page03.js','svg/page04.js','svg/page05.js','svg/page06.js','svg/page07.js','svg/page08.js','svg/page09.js','svg/page10.js','svg/page11.js','svg/page12.js','svg/page13.js','anim.js'],
+ // ももたろうは 筆で塗った絵（art/ の WebP）を SVG に ならべて、anim.js で うごかす
+ coverScripts:['books/momotaro/cover.js'],
+ bookScripts:['books/momotaro/book.js','anim.js'],
+ assets:Array.from({length:13},(_,i)=>'books/momotaro/art/p'+String(i+1).padStart(2,'0')).flatMap(p=>[p+'-bg.webp',p+'-parts.webp']),
  imgDir:'images/'},
 {id:'urashima',title:'うらしまたろう',color:'#5fb2e0'},
 {id:'kaguya',title:'かぐやひめ',color:'#c9a6e8'},
