@@ -17,6 +17,7 @@ window.BOOKS=[
 {id:'omusubi',title:'おむすびころりん',color:'#e9c67f'},
 ].map(b=>{
   if(!b.coverScripts){b.coverScripts=['books/'+b.id+'/cover.js'];b.bookScripts=['books/'+b.id+'/book.js'];b.imgDir='books/'+b.id+'/images/';}
+  if(!b.audioDir){b.audioDir='books/'+b.id+'/audio/';}
   return b;
 });
 window.COVERS=window.COVERS||{};

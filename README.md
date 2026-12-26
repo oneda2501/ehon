@@ -7,7 +7,7 @@
 - えほん: ももたろう / うらしまたろう / かぐやひめ / つるのおんがえし / かさじぞう / はなさかじいさん / さるかにがっせん / きんたろう / おむすびころりん
   - ももたろう: `story.js`, `svg/`, `anim.js`（しくみは `docs/svg-design.md`）
   - ほかの ほん: `books/<id>/cover.js`（ひょうし）と `books/<id>/book.js`（ぜんぶの ページ）
-- よみあげ: ブラウザの音声合成(日本語)。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）
+- よみあげ: Irodori-TTS v5 で音声合成した MP3（`books/<id>/audio/pageNN.mp3`）を さいせいします。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）。音声の再生成には `tools/generate-audio.py` と `tools/audio-scripts.json` を 使います
 - ひらがなのみ / 3さいむけ / Android(Chrome)
 - オフライン: いちど ひらくと `sw.js` が ぜんぶの えほんを ほぞんするので、つうしんが なくても よめます。ファイルを かえたら `sw.js` の `VERSION` を あげてください
 - ホームがめんに ついか: `manifest.webmanifest` と `icons/`（アイコンは `node tools/make-icons.js` で つくる）

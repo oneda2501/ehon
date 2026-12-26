@@ -3,37 +3,55 @@
   const art=document.getElementById('art'),text=document.getElementById('text'),
     prev=document.getElementById('prev'),next=document.getElementById('next'),
     read=document.getElementById('read'),modeBtn=document.getElementById('mode'),no=document.getElementById('pageNo');
-  const synth=window.speechSynthesis;
   const params=new URLSearchParams(location.search);
-  let voice=null;
-  function pickVoice(){
-    if(!synth)return;
-    const vs=synth.getVoices();
-    voice=vs.find(v=>/^ja/i.test(v.lang))||null;
-  }
-  if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
 
   // ---------------------------------------------------------------- よみあげ と じどうで つぎのページへ
-  // 「🔊 さいせい」を おすと、このページを よみあげ、よみおわったら じどうで つぎの ページへ すすむ。
+  // 「🔊 さいせい」を おすと、このページの ごうせい おんせい(MP3)を さいせいし、
+  // おわったら じどうで つぎの ページへ すすむ。
   // さいごの ページを よみおわると とまる。「⏸ とめる」で いつでも とまる。
-  const RATE=0.8;             // よむ はやさ（ゆっくり）
   const GAP_MS=1600;          // よみおわってから つぎへ いくまでの ま
   const MIN_PAGE_MS=4500;     // どんなに みじかくても これだけは ページを みせる
-  let auto=false;             // じどう よみあげ中か
+  let auto=false;             // じどう さいせい中か
   let token=0;                // ページごとの ばんごう（ふるい コールバックを むしする）
   let timers=[];
   let shownAt=0;
+  // ひとつの Audio ようそを つかいまわす（モバイルの じどうさいせい せいげんを かいひするため）
+  const audio=new Audio();
+  audio.preload='auto';
+  const preloader=new Audio();
+  preloader.preload='auto';
+  function audioSrc(n){
+    if(PAGES[n]&&PAGES[n].audio)return PAGES[n].audio;
+    const dir=(window.BOOK&&window.BOOK.audioDir)||'books/momotaro/audio/';
+    return dir+'page'+String(n+1).padStart(2,'0')+'.mp3';
+  }
+  function preloadNext(n){
+    if(n+1<PAGES.length){
+      const nextSrc=audioSrc(n+1);
+      if(preloader.getAttribute('data-src')!==nextSrc){
+        preloader.setAttribute('data-src',nextSrc);
+        preloader.src=nextSrc;
+      }
+    }
+  }
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
   function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
-  function stopSpeech(){token++;clearTimers();if(synth)synth.cancel();}
+  function stopSpeech(){
+    token++;
+    clearTimers();
+    audio.onended=null;
+    audio.onerror=null;
+    audio.pause();
+    try{audio.currentTime=0;}catch(e){}
+  }
   function setReadLabel(){
     read.textContent=auto?'⏸ とめる':'🔊 さいせい';
     read.setAttribute('aria-pressed',auto?'true':'false');
     read.setAttribute('aria-label',auto?'よみあげを とめる':'さいせい（じどうで つぎへ）');
   }
   function stopAuto(){auto=false;stopSpeech();setReadLabel();}
-  // よみおわり、または よみあげが できない ときの かわりの じかん
-  function estimateMs(t){return Math.max(MIN_PAGE_MS,t.replace(/\s/g,'').length*260/RATE*0.8+1500);}
+  // おんせいが さいせい できない ときの かわりの じかん
+  function estimateMs(t){return Math.max(MIN_PAGE_MS,t.replace(/\s/g,'').length*260+1500);}
   function goNextAfterRead(my){
     if(my!==token||!auto)return;
     const wait=Math.max(GAP_MS,MIN_PAGE_MS-(Date.now()-shownAt));
@@ -46,30 +64,28 @@
   function speakPage(){
     stopSpeech();
     const my=token;
-    const txt=PAGES[i].text.replace(/\n/g,'、');
     const est=estimateMs(PAGES[i].text);
-    if(!synth){later(()=>goNextAfterRead(my),est);return;}
-    // cancel の すぐあとに speak すると とりこぼす たんまつが あるので すこし まつ
-    later(()=>{
-      if(my!==token)return;
-      let done=false,started=false;
-      const finish=()=>{if(done||my!==token)return;done=true;goNextAfterRead(my);};
-      const u=new SpeechSynthesisUtterance(txt);
-      u.lang='ja-JP';if(voice)u.voice=voice;
-      u.rate=RATE;u.pitch=1.1;
-      u.onstart=()=>{started=true;};
-      u.onend=finish;
-      u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(done||my!==token)return;done=true;later(()=>goNextAfterRead(my),est);};  // こえが ださない ときは じかんで すすむ
-      synth.speak(u);
-      // こえが ださない（おとが でない／ブロックされた）ときは じかんで すすむ
-      later(()=>{if(!started&&!done){synth.cancel();done=true;later(()=>goNextAfterRead(my),Math.max(0,est-3500));}},3500);
-      // onend が とどかない たんまつ へのそなえ（よんでいる あいだは まつ）
-      const guard=(n)=>later(()=>{
-        if(done||my!==token)return;
-        if(synth.speaking&&n<8)guard(n+1);else finish();
-      },est*1.8+2000);
-      guard(0);
-    },260);
+    const src=audioSrc(i);
+    let done=false;
+    const finish=()=>{if(done||my!==token)return;done=true;goNextAfterRead(my);};
+    const fallback=()=>{if(done||my!==token)return;done=true;later(()=>goNextAfterRead(my),est);};
+    audio.onended=finish;
+    audio.onerror=fallback;
+    audio.src=src;
+    try{audio.currentTime=0;}catch(e){}
+    const p=audio.play();
+    if(p&&typeof p.catch==='function'){
+      p.catch(()=>{
+        if(my!==token)return;
+        fallback();
+      });
+    }
+    // ended が とどかない たんまつ への そなえ（さいせい中は まつ）
+    const guard=(n)=>later(()=>{
+      if(done||my!==token)return;
+      if(!audio.paused&&!audio.ended&&n<8)guard(n+1);else finish();
+    },est*1.8+4000);
+    guard(0);
   }
   read.onclick=()=>{
     if(auto){stopAuto();return;}
@@ -82,7 +98,6 @@
     auto=true;setReadLabel();
     speakPage();
   });
-  if(!synth)read.title='こえは でませんが、じどうで ページが すすみます';
   // がめんが みえなく なったら とめる
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)stopAuto();});
 
@@ -157,6 +172,7 @@
     if(art.animate&&i!==prevI){
       art.animate([{opacity:0,transform:'translateX('+(d*6)+'%)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
     }
+    preloadNext(i);
     if(keepAuto&&auto)speakPage();
   }
   prev.onclick=()=>show(i-1,-1);
