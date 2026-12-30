@@ -6,6 +6,7 @@
 //
 // 絵の部品は pick() / drop() の番号で選ぶ。番号は SVG 直下の子要素の順（0から）で、
 // '2/90' は「2番目の子の、90番目の子」。books/<id>/cover.js の絵を作りなおしたら番号を見なおすこと。
+// '.e-kame' のように class でも えらべる（'.e-fish#2' は 3つめ）。塗った絵の本は こちらを使う。
 (function () {
   'use strict';
   var W = 900, H = 1200;       // 表紙の座標（3:4）
@@ -31,6 +32,7 @@
     return (arts[id] = svg);
   }
   function at(svg, path) {
+    if (String(path).charAt(0) === '.') { var q = path.split('#'), el = svg.querySelectorAll(q[0])[+q[1] || 0]; if (!el) throw new Error('表紙の部品が ありません: ' + path); return el; }
     return String(path).split('/').reduce(function (el, i) { return el.children[+i]; }, svg);
   }
   function defsOf(id) {
@@ -48,6 +50,7 @@
   }
   // 選んだ部品をのぞいた ぜんぶ（背景）
   function drop(id, list, o) {
+    list = [].concat.apply([], list.map(function (p) { return /\*$/.test(p) ? [].map.call(art(id).querySelectorAll(p.slice(0, -1)), function (_, i) { return p.slice(0, -1) + '#' + i; }) : [p]; }));   // '.x-bub*' は ぜんぶ
     var svg = art(id).cloneNode(true);
     list.map(function (p) { return at(svg, p); }).forEach(function (el) { el.remove(); });
     return '<g transform="' + put(o) + '">' + [].slice.call(svg.children).filter(function (el) {
@@ -168,10 +171,10 @@
   D.urashima = { ground: '#e3f1ea', cloth: '#234f7d', draw: function () {
     var wave = 'M0 470C60 408 140 408 200 462C262 408 340 408 400 462C462 408 540 408 600 462C662 408 740 408 800 462C840 420 880 412 920 430V1220H0Z';
     return seigaiha(56, '#e3f1ea', '#c3e0dc', 0, 520) +
-      windowed(wave, drop('urashima', ['2/88', '2/89', '2/90'], { ax: 800, ay: 1200, x: CX - 6, y: 1206, s: 0.72 }), '#fffaf0', 14) +
-      pick('urashima', ['2/88'], { ax: 1125, ay: 530, x: 770, y: 590, s: 0.95 }) +
-      cutout(pick('urashima', ['2/89'], { ax: 420, ay: 880, x: 176, y: 660, s: 0.8 })) +
-      cutout(pick('urashima', ['2/90'], { ax: 790, ay: 700, x: CX - 4, y: 770, s: 1.13 })) +
+      windowed(wave, drop('urashima', ['.e-kame', '.e-tai', '.e-fish*', '.x-bub*'], { ax: 800, ay: 1200, x: CX - 6, y: 1206, s: 0.72 }), '#fffaf0', 14) +
+      cutout(pick('urashima', ['.e-fish', '.e-fish#1'], { ax: 1300, ay: 360, x: 790, y: 560, s: 0.9 })) +
+      cutout(pick('urashima', ['.e-tai'], { ax: 300, ay: 720, x: 192, y: 604, s: 0.72 })) +
+      cutout(pick('urashima', ['.e-kame'], { ax: 790, ay: 700, x: CX - 4, y: 830, s: 0.8 })) +
       letters('うらしま', { x: CX, y: 122, size: 178, gap: 172, font: LIVELY, fill: '#1f5490', shade: '#a5d0d6', rot: [-6, 3, -3, 5], dy: [8, -4, 4, -2] }) +
       letters('たろう', { x: CX, y: 292, size: 178, gap: 172, font: LIVELY, fill: '#1f5490', shade: '#a5d0d6', rot: [4, -3, 5], dy: [-2, 6, -2] }) +
       series('#f4fbf4');
