@@ -191,9 +191,8 @@
 
   D.tsuru = { ground: '#bf4638', cloth: '#d9c7a6', draw: function () {
     return kikko(46, '#c95647', 3) +
-      windowed(circle(CX, 762, 352), drop('tsuru', [9, 10], { ax: 800, ay: 720, x: CX, y: 756, s: 0.78 }), '#f6e6cf', 10) +
-      pick('tsuru', [9], { ax: 800, ay: 1120, x: CX + 30, y: 1072, s: 0.9 }) +
-      cutout(pick('tsuru', [10], { ax: 800, ay: 500, x: CX, y: 662, s: 0.95 })) +
+      windowed(circle(CX, 762, 352), drop('tsuru', ['.e-tsuru', '.x-snow*', '.spk*'], { ax: 800, ay: 760, x: CX, y: 822, s: 0.74 }), '#f6e6cf', 10) +
+      cutout(pick('tsuru', ['.e-tsuru'], { ax: 762, ay: 480, x: CX, y: 712, s: 0.72 })) +
       letters('つるの', { x: CX - 156, y: 124, size: 164, gap: 156, font: GENTLE, fill: '#fff4dc', shade: '#8f2c25', weight: 6 }) +
       letters('おんがえし', { x: CX, y: 290, size: 164, gap: 156, font: GENTLE, fill: '#fff4dc', shade: '#8f2c25', weight: 6 }) +
       series('#f6dcc0');

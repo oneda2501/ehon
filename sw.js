@@ -1,6 +1,6 @@
 // オフラインでも読めるようにするサービスワーカー
 // ファイルを更新したら VERSION を上げてください。
-const VERSION = 'ehon-v8';
+const VERSION = 'ehon-v9';
 // 絵本の一覧は books/registry.js を共有する(window を参照しているので self を割り当てる)。
 // 絵本を追加すると、キャッシュ対象にも自動で加わる。
 self.window = self;
