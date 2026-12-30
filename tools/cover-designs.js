@@ -233,10 +233,10 @@
 
   D.kintaro = { ground: '#f6c544', cloth: '#b8342c', draw: function () {
     return hishi(52, 40, '#f8cf60') +
-      windowed(circle(CX, 742, 358), drop('kintaro', [31, 32, 33, 34, 35, 36, 37, 38, 46, 47], { ax: 960, ay: 720, x: CX, y: 760, s: 0.8 }), '#d9662f', 11) +
-      cutout(pick('kintaro', [34], { ax: 796, ay: 1010, x: CX, y: 1092, s: 1.22 })) +
-      cutout(pick('kintaro', [36], { ax: 470, ay: 1040, x: 170, y: 1112, s: 0.92 })) +
-      cutout(pick('kintaro', [38], { ax: 1156, ay: 1088, x: 812, y: 1116, s: 0.86 })) +
+      windowed(circle(CX, 762, 344), drop('kintaro', ['.e-kuma', '.e-saru', '.e-usagi', '.e-shika', '.x-fly*', '.spk*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 720, x: CX, y: 800, s: 0.8 }), '#d9662f', 11) +
+      cutout(pick('kintaro', ['.e-kuma'], { ax: 760, ay: 1130, x: CX - 4, y: 1100, s: 0.86 })) +
+      cutout(pick('kintaro', ['.e-saru'], { ax: 270, ay: 1140, x: 176, y: 1122, s: 0.76 })) +
+      cutout(pick('kintaro', ['.e-usagi'], { ax: 1300, ay: 1150, x: 812, y: 1126, s: 0.8 })) +
       letters('きんたろう', { x: CX, y: 206, size: 186, gap: 156, font: LIVELY, fill: '#c22e27', shade: '#fff0c0', rot: [-7, 5, -5, 5, -6], dy: [10, -8, 8, -8, 10] }) +
       series('#9a3a1c');
   } };
