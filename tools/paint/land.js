@@ -76,7 +76,7 @@ function baretree(seed = 5, o = {}) {
     const k = d < 1 ? 3 : 2; for (let i = 0; i < k; i++) grow(x1, y1, a + (i - (k - 1) / 2) * R.in(0.6, 0.86) + R.pm(0.14), l * R.in(0.62, 0.8), w * 0.6, d + 1); if (d > 1) tips.push([x1, y1]);
   };
   grow(0, 0, -1.57 + R.pm(0.08), 150, 44, 0);
-  s += solid('M-46 6C-26 -20 -22 -60 -20 -120L20 -120C22 -60 26 -20 48 6Q0 16 -46 6Z', c, { s: 12, in: strands(Array.from({ length: 9 }, () => { const x = R.pm(18), y = -R() * 90; return [[x, y], [x + R.pm(4), y + 22], [x * 1.2, y + 44]]; }), 4, dark(c, 0.5), 0.5) });
+  s += solid('M-46 6C-27 -18 -24 -60 -14 -152L14 -152C24 -60 27 -18 48 6Q0 16 -46 6Z', c, { s: 12, in: strands(Array.from({ length: 9 }, () => { const x = R.pm(18), y = -R() * 90; return [[x, y], [x + R.pm(4), y + 22], [x * 1.2, y + 44]]; }), 4, dark(c, 0.5), 0.5) });
   return { svg: s + tw + sn, tips };
 }
 // わらぶきの家に 雪を のせる。基準は S/T.houseArt と おなじ

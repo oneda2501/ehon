@@ -212,9 +212,8 @@
 
   D.hanasaka = { ground: '#f3b3c1', cloth: '#7a9a56', draw: function () {
     return scatter(3, 46, 104, function (x, y, r) { return sakura(x, y, 22 + r() * 14, r() * 72, '#f9ccd5', '#f3b3c1'); }) +
-      windowed(rrect(128, 436, 724, 680, 70), drop('hanasaka', [16, 17, 47], { ax: 800, ay: 1200, x: CX, y: 1170, s: 0.74 }), '#fff3e6', 12) +
-      cutout(pick('hanasaka', [16], { ax: 620, ay: 960, x: CX - 40, y: 1040, s: 0.9 })) +
-      cutout(pick('hanasaka', [17, 47], { ax: 880, ay: 1080, x: CX + 44, y: 1106, s: 1.16 })) +
+      windowed(rrect(128, 436, 724, 680, 70), drop('hanasaka', ['.e-jii', '.e-inu', '.x-float', '.spk*', '.pet*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 1200, x: CX, y: 1170, s: 0.74 }), '#fff3e6', 12) +
+      cutout(pick('hanasaka', ['.e-jii', '.e-inu'], { ax: 870, ay: 1130, x: CX - 6, y: 1096, s: 0.92 })) +
       letters('はなさか', { x: CX, y: 124, size: 166, gap: 160, font: GENTLE, fill: '#8a2543', shade: '#fbdfe3', weight: 7, rot: [-3, 3, -2, 3] }) +
       letters('じいさん', { x: CX, y: 290, size: 166, gap: 160, font: GENTLE, fill: '#8a2543', shade: '#fbdfe3', weight: 7, rot: [2, -3, 3, -2] }) +
       series('#8a2543');
