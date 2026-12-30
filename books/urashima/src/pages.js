@@ -11,7 +11,7 @@ const BEACH = [[-60, 800], [300, 770], [760, 800], [1200, 786], [1660, 760]];
 const reeds = (l, r) => grass(l, 1206, 1.3, { seed: 4, pal: ['#5a7a48', '#7f9a54', '#a4b464', '#d0cc84'] }) + grass(r, 1206, 1.3, { seed: 9, pal: ['#5a7a48', '#7f9a54', '#a4b464', '#d0cc84'] });
 // かめが すいすい およぐ
 const swim = (at = 0) => [['wave', 'kame', { part: '.p-finA', deg: 13, ms: 760, at }], ['wave', 'kame', { part: '.p-finB', deg: 11, ms: 760, at }], ['wave', 'kame', { part: '.p-finC', deg: -12, ms: 760, at }], ['rock', 'kame', { y: 12, r: 1.6, ms: 1500 }]];
-const seat = (o = {}) => at(-14, -176, 1, '') + `<g transform="translate(-16 -160)">${F.person('taro', 0, 0, 0.86, { build: 'man', robe: '#3566a4', pat: 'wave', patc: '#cfe2ee', gap: 48, trim: '#e9eef0', obi: '#d98a3c', hair: 'topknot', sit: true, shadow: false, pose: 'wave', front: false, expr: 'happy', ...o })}</g>`;
+const seat = (o = {}) => `<g transform="translate(-16 -160)">${F.person('taro', 0, 0, 0.86, { build: 'man', robe: '#3566a4', pat: 'wave', patc: '#cfe2ee', gap: 48, trim: '#e9eef0', obi: '#d98a3c', hair: 'topknot', sit: true, shadow: false, pose: 'wave', front: false, expr: 'happy', ...o })}</g>`;
 
 module.exports = { title: 'うらしまたろう', pages: [
   { label: 'かめの せなかに のって うみを およぐ うらしまたろう', text: 'うらしまたろう', draw() { // 1

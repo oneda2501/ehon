@@ -9,7 +9,6 @@ const mts = (seed, c, mist) => S.range([[-60, 650], [120, 570], [300, 480], [480
 const near = [[-60, 810], [400, 788], [900, 802], [1660, 790]];
 const front = (l, r, pal) => grass(l, 1206, 1.4, { seed: 4, pal }) + flower(l + 80, 1202, 1.1) + flower(l + 160, 1206, 0.9, { color: '#f6d678' }) + grass(r, 1206, 1.4, { seed: 7, pal }) + flower(r - 80, 1204, 1.1, { color: '#c6b0de' });
 const DRY = ['#6f6448', '#8f8058', '#ac9a6c', '#c9b88a'];
-const run = { h: 26, ms: 420 };
 
 module.exports = { title: 'はなさかじいさん', pages: [
   { label: 'まんかいの さくらの したで はいを まく おじいさんと しろ', text: 'はなさかじいさん', draw() { // 1

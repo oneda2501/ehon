@@ -7,8 +7,6 @@ const { n, mix, dark, light, smooth, ell, box, taper, blob, P, LN, op, bl, at, s
 const TARO = { build: 'man', robe: '#3566a4', pat: 'wave', patc: '#cfe2ee', gap: 48, trim: '#e9eef0', obi: '#d98a3c', legs: 'short', hair: 'topknot', barefoot: true };
 const taro = (x, y, s, o = {}) => F.person('taro', x, y, s, { ...TARO, ...o });
 const crown = () => { let g = ''; for (const u of [-1, -0.5, 0, 0.5, 1]) { const x = u * 48, h = 40 - Math.abs(u) * 14; g += solid(`M${x - 13} -96L${x} ${-100 - h}L${x + 13} -96Z`, '#e8b948', { s: 6, hi: '#fff2b0' }) + solid(ell(x, -102 - h, 6.5), u ? '#e8788a' : '#5fb8b0', { s: 4, hi: '#fff' }); } g += solid('M-66 -84Q0 -108 66 -84L62 -102Q0 -124 -62 -102Z', '#e8b948', { s: 6, hi: '#fff2b0' }); for (const k of [-1, 1]) g += [0, 1, 2].map(i => solid(ell(k * (74 + i * 3), -66 + i * 17, 6), ['#e8b948', '#e8788a', '#e8b948'][i], { s: 4 })).join(''); return g; };
-// はごろものような うすい ひれ
-const veil = '';
 const hime = (x, y, s, o = {}) => F.person('hime', x, y, s, { build: 'lady', robe: '#ea8fae', pat: 'sakura', patc: '#fdeaf0', gap: 66, trim: '#fff2ea', layers: ['#7fc4ae', '#f6dc9a', '#b9a0dc'], obi: '#e6b548', hair: 'hime', trail: true, wide: 1.4, cuff: '#a9dccb', crown: crown(), ...o });
 const KIDS = [{ robe: '#e0a43c', pat: 'dots', patc: '#fff4d8', hair: 'okappa', knot: '#d9483c' }, { robe: '#cf5a50', pat: 'kasuri', patc: '#ffe4d8', hair: 'topknot' }, { robe: '#5f9f6c', pat: 'plum', patc: '#eaf6e0', hair: 'okappa', bow: '#e8788a' }];
 const kid = (i, x, y, s, o = {}) => F.person('kid' + i, x, y, s, { build: 'child', legs: 'short', obi: '#8a5c3c', barefoot: true, ...KIDS[i - 1], ...o });
@@ -23,7 +21,7 @@ function kame(x, y, s, o = {}) {
   // うしろの ひれ・しっぽ
   g += pv('p-tail', -170, -44, skin('M-160 -58C-196 -56 -222 -40 -236 -22C-206 -20 -176 -24 -154 -34Z'));
   const back = o.swim ? 'M-120 -40C-160 -20 -206 18 -230 62C-190 70 -132 40 -92 -14Z' : 'M-140 -40C-168 -22 -176 -6 -168 4C-140 10 -104 4 -88 -14Z', frontF = o.swim ? 'M84 -44C62 6 14 74 -46 112C-14 132 70 98 126 26C142 0 140 -30 128 -48Z' : 'M88 -40C80 -20 84 -4 104 4C140 10 178 4 184 -8C168 -20 148 -34 136 -46Z';
-  g += pv('p-fin p-finC', 100, -40, `<g transform="translate(46 -8)">${solid(o.swim ? frontF : frontF, dark(SK, 0.22), { s: 11, lo: '#2f6654' })}</g>`);
+  g += pv('p-fin p-finC', 100, -40, `<g transform="translate(46 -8)">${solid(frontF, dark(SK, 0.22), { s: 11, lo: '#2f6654' })}</g>`);
   g += pv('p-fin p-finB', -110, -34, skin(back, { in: spots(-160, 0, 60, 40, 9) }));
   // あたま
   let h = skin('M100 -70C140 -96 168 -116 178 -150L250 -120C236 -76 190 -36 118 -24Z', { in: spots(170, -78, 50, 40, 6) + soft('M110 -30C170 -40 220 -70 246 -116L256 -90C230 -40 170 -14 110 -10Z', '#f3f0c4', 0.6, 5) });

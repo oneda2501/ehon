@@ -81,7 +81,7 @@ module.exports = { title: 'きんたろう', pages: [
   }, story: [['from', 'shika,usagi,saru', { x: -90, y: 11, ms: 9000, ease: 'linear' }], ['rock', 'shika', { y: 4, r: 1.2, ms: 700 }], ['rock', 'usagi', { y: 7, r: 4, ms: 620 }], ['rock', 'saru', { y: 6, r: 4, ms: 680 }], ...bothArms('usagi', { deg: 9, ms: 310 }), ...bothArms('saru', { deg: 9, ms: 340 }), ...bothArms('kintaro', { deg: 11, ms: 400 }), ['hop', 'kintaro', { n: 0, h: 24, ms: 800 }], ['wave', 'kuma', { deg: 12, ms: 500 }]] },
 
   { label: 'まるたから すべった うさぎに てを のばす きんたろう', text: 'あっ！ うさぎさんが すべって、\nかわに おちそう！\nきんたろうは さっと てを のばして、\nたすけました。', draw() { // 8
-    let g = L.sky('day', { seed: 24, sun: [1400, 150, 50] }) + mts(25) + S.woods(560, { seed: 7 }).replace(/$/, '') + S.water('M0 580H1600V1220H0Z', 580, 1220, { seed: 10, k: 1300 }) + S.vignette();
+    let g = L.sky('day', { seed: 24, sun: [1400, 150, 50] }) + mts(25) + S.woods(560, { seed: 7 }) + S.water('M0 580H1600V1220H0Z', 580, 1220, { seed: 10, k: 1300 }) + S.vignette();
     g += cloud(360, 150, 0.95, { seed: 6 }) + cloud(1020, 120, 0.7, { seed: 3 }) + S.glints(16, 60, 1540, 960, 1180, 8);
     g += `<g><g transform="translate(800 830) rotate(-6)">${soft(ell(0, 130, 900, 40), '#1f4a66', 0.45, 20)}${A.maruta(1900, 96)}</g></g>`;
     g += kintaro(640, 790, 1.7, { pose: 'reach', arms: [70, -64], expr: 'surprised', look: 4, tilt: 5, tap: true });

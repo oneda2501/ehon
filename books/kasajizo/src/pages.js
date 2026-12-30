@@ -33,7 +33,7 @@ module.exports = { title: 'かさじぞう', pages: [
   { label: 'いろりばたで かさを あむ おじいさんと おばあさん', text: 'もうすぐ おしょうがつ。でも おもちを\nかう おかねが ありません。\n「そうだ、かさを あんで まちで うろう」\nふたりは すげの かさを いつつ あみました。', draw() { // 3
     let g = L.room({ ...HOME, glow: [800, 940, 520] }) + L.windowBox(1090, 230, 260, 260, snowOut(), { wood: '#4a3428', bars: 3 }) + L.irori(800, 1070, 1.04) + A.kasaPile(3, 1470, 1150, 0.92) + L.gloom(800, 860, '#1a1022', 0.6);
     g += L.fire(800, 1064, 1.1) + L.pot(800, 900, 0.9);
-    const ami = r => at(0, -166, 0.84, kasa(0, 0, 1) + [[-90, 30], [-50, 44], [60, 42], [100, 26]].map((q, i) => P(taper([[q[0], q[1]], [q[0] * 1.14, q[1] + 24], [q[0] * 1.2, q[1] + 50]], 5), '#e6c884')).join(''));
+    const ami = () => at(0, -166, 0.84, kasa(0, 0, 1) + [[-90, 30], [-50, 44], [60, 42], [100, 26]].map((q, i) => P(taper([[q[0], q[1]], [q[0] * 1.14, q[1] + 24], [q[0] * 1.2, q[1] + 50]], 5), '#e6c884')).join(''));
     return g + jii(330, 1150, 1.36, { bare: true, sit: true, expr: 'smile', look: 2, frontProp: ami(), arms: [-30, 30], tap: true }) + baa(1190, 1150, 1.3, { sit: true, expr: 'gentle', frontProp: ami(), arms: [-30, 30], tap: true });
   }, story: [['wave', 'jii', { deg: 6, ms: 420 }], ['wave', 'jii', { part: '.p-armL', deg: -6, ms: 420 }], ['wave', 'baa', { deg: 6, ms: 460 }], ['wave', 'baa', { part: '.p-armL', deg: -6, ms: 460 }], ['nod', 'jii', { n: 0, ms: 1700, deg: 5 }], ['nod', 'baa', { n: 0, ms: 1900, deg: -5 }]] },
 

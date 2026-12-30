@@ -31,7 +31,7 @@ module.exports = { title: 'さるかにがっせん', pages: [
   { label: 'さるさんが かきの たねを みせる', text: 'そこへ さるさんが やってきて いいました。\n「かきの たねと、おにぎりを とりかえっこ しよう。\nたねを うえれば、かきが たくさん なるよ」', draw() { // 3
     let g = land(9, { sun: [240, 180, 54] }) + T.tree(120, 830, 1.0, { still: true, seed: 6 }) + S.meadow(near, { seed: 15, k: 3000 }) + S.specks(110, 0, 1600, 860, 1190, 9) + NOMURA() + S.vignette();
     g += cloud(620, 160, 1, { seed: 4 }) + cloud(1290, 140, 0.8, { seed: 9 });
-    g += kani(480, 1120, 1.4, { arms: [40, -40], expr: 'smile', look: 4, front: L.onigiri(0, -18, 0.86, { shadow: false }), tap: true }) + saru(1140, 1120, 1.66, { pose: 'offer', arms: 0, expr: 'smile', flip: true, look: 2, tap: true }) + e('tane', 928, 930, 1.35, {}, tane(0, 0, 1));
+    g += kani(480, 1120, 1.4, { arms: [40, -40], expr: 'smile', look: 4, front: L.onigiri(0, -18, 0.86, { shadow: false }), tap: true }) + saru(1140, 1120, 1.66, { pose: 'offer', expr: 'smile', flip: true, look: 2, tap: true }) + e('tane', 928, 930, 1.35, {}, tane(0, 0, 1));
     return g + front(60, 1550) + sparkles([[880, 860, 18], [990, 880, 16]]);
   }, story: [['from', 'saru', { x: 620, ms: 1800 }], ['from', 'tane', { x: 620, ms: 1800 }], ['hop', 'saru', { h: 24, ms: 360, n: 5 }], ['rock', 'tane', { y: 7, r: 6, ms: 520 }], ['wave', 'saru', { part: '.p-armR', deg: 6, ms: 520 }], ['nod', 'saru', { n: 5, at: 2000 }], ['nod', 'kani', { n: 4, at: 3000, deg: 5 }]] },
 
@@ -77,7 +77,7 @@ module.exports = { title: 'さるかにがっせん', pages: [
   }, story: [['path', 'aokaki', { ms: 1900, n: 0, at: 500, ease: 'linear', pts: [[0, 560, -330, 0, 0.8, 0], [0.12, 520, -330, -30, 0.9, 1], [0.55, -130, 40, -300, 1, 1], [0.62, -120, -30, -320, 1, 1], [0.8, -260, 170, -460, 1, 1], [1, -300, 260, -520, 1, 0]] }], ['path', 'hoshi', { ms: 1900, n: 0, at: 500, pts: [[0, 0, 0, 0, 0.3, 0], [0.54, 0, 0, 0, 0.3, 0], [0.64, 0, -10, 10, 1.15, 1], [0.85, 0, -20, -10, 1, 1], [1, 0, -30, 0, 0.8, 0]] }], ['wave', 'saru', { deg: 20, ms: 475 }], ['rock', 'kani', { y: 7, ms: 475 }], ['shake', 'kani', { deg: 1.4, n: 0, ms: 160, at: 1500 }]] },
 
   { label: 'けがを した かにさんの ところへ なかまが くる', text: 'ごつん！ かにさんは けがを して、\nえんえん なきました。\nそこへ うすさん、はちさん、くりさん、\nうしのふんさんが かけつけました。', draw() { // 9
-    let g = land(27, EVE) + S.meadow(near, { seed: 34, k: 3000, pal: 'eve' }) + T.tree(120, 830, 1.0, { still: true, seed: 6 }).replace(/#3f6a3a/g, '#6b6340') + A.kawa(12, 'eve') + S.vignette('#5a2f3a', 0.32);
+    let g = land(27, EVE) + S.meadow(near, { seed: 34, k: 3000, pal: 'eve' }) + T.tree(120, 830, 1.0, { still: true, seed: 6 }) + A.kawa(12, 'eve') + S.vignette('#5a2f3a', 0.32);
     const W = ['#ffe3bd', '#f2b7a0', '#a9789a']; g += cloud(300, 180, 0.95, { seed: 5, tint: W }) + cloud(900, 150, 0.85, { seed: 8, tint: W });
     g += kani(440, 1130, 1.36, { arms: [30, -30], expr: 'cry', bandage: true, tap: true });
     g += hachi(900, 640, 1.35, { expr: 'sad', tap: true }) + usuC(840, 1090, 1.16, { expr: 'sad', tap: true }) + kuri(1100, 1130, 1.25, { expr: 'sad', tap: true }) + fun(1340, 1150, 1.25, { expr: 'sad', tap: true });
