@@ -7,7 +7,8 @@
 - えほんを ひらく: `book.html?b=<id>`（よみこみ・さいせい・ページおくりは `app.js`）
 - えほん: ももたろう / うらしまたろう / かぐやひめ / つるのおんがえし / かさじぞう / はなさかじいさん / さるかにがっせん / きんたろう / おむすびころりん
   - ももたろう: `books/momotaro/book.js` と `books/momotaro/art/`（筆で塗った絵の WebP）, `anim.js`。絵を なおす ときは `books/momotaro/src/` を かえて `node books/momotaro/src/build.js`（しくみは `docs/svg-design.md`）
-  - ほかの ほん: `books/<id>/book.js`（ぜんぶの ページ。1ページめの ひょうしは SVG で うごく）と `books/<id>/cover.js`（ほんだなの JPG を つくる ための もとの え。アプリは よまない）
+  - `books/registry.js` に `painted:true` が ある ほん: ももたろうと おなじく 筆で塗った絵の WebP（`books/<id>/art/`）。なおす ときは `books/<id>/src/pages.js`・`art.js` を かえて `node tools/paint/build.js <id>`（しくみは `docs/svg-design.md` の 10）
+  - そのほかの ほん: `books/<id>/book.js`（ぜんぶの ページ。1ページめの ひょうしは SVG で うごく）と `books/<id>/cover.js`（ほんだなの JPG を つくる ための もとの え。アプリは よまない）
 - よみあげ: Irodori-TTS v5 で音声合成した MP3（`books/<id>/audio/pageNN.mp3`）を さいせいします。「🔊 さいせい」を おすと、よみおわるたびに じどうで つぎの ページへ すすみます（「⏸ とめる」で とまります）。音声の再生成には `tools/generate-audio.py` と `tools/audio-scripts.json` を 使います
 - ひらがなのみ / 3さいむけ / Android(Chrome)
 - オフライン: いちど ひらくと `sw.js` が ぜんぶの えほんを ほぞんするので、つうしんが なくても よめます。ファイルを かえたら `sw.js` の `VERSION` を あげてください

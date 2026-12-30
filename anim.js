@@ -10,9 +10,15 @@
  *   Anim.kenburns(imgようそ)                      … 画像版の ゆっくりした ズーム
  *   Anim.low = true                               … おもい たんまつ向け（かざりの うごきを へらす）
  *
+ * うごきの きめかた:
+ *   ・ももたろう … この ファイルの STORY[ページ]
+ *   ・ほかの 本  … book.js の window.EHON_STORY[ページ-1]（したの OPS の めいれいを ならべたもの）
+ *
  * めじるし（class）:
  *   .e-なまえ     … 部品ぜんたい（momotaro, inu, bigPeach, cloud …）。中に .in（うごかす ところ）
  *   .p-head .p-armL .p-armR .p-tail .p-wing .p-legA .p-legB .p-eyes .p-flag … キャラクターの ぶぶん
+ *   .c-live(いきづかい) .c-fly(はばたく) .c-fish(およぐ) … ほかの 本の キャラクターの しゅるい
+ *   .x-snow(ふる ゆき) .x-bub(あわ) .x-flame(ほのお) .x-sway(ゆれる くさ・ちょうちん) .x-float(ぷかぷか)
  *   .spk(きらきら) .pet(はなびら) .wv(なみ) .p-smoke(けむり) .p-rays .p-glow …  かざり
  */
 (function () {
@@ -75,7 +81,7 @@
         { duration: per, iterations: Infinity, delay: -rnd(0, per), easing: 'linear', composite: 'replace' });
     });
     // キャラクター：いきづかい・あたま・うで・しっぽ・つばさ
-    all('.e-momotaro,.e-ojiisan,.e-obaasan,.e-inu,.e-saru,.e-oniRed,.e-oniBlue').forEach(function (e) {
+    all('.e-momotaro,.e-ojiisan,.e-obaasan,.e-inu,.e-saru,.e-oniRed,.e-oniBlue,.c-live').forEach(function (e) {
       if (!LOW) loop(IN(e), [{ transform: 'scale(1,1)' }, { transform: 'scale(1.008,0.986)' }], rnd(1500, 2300));
     });
     all('.p-head').forEach(function (h) {
@@ -86,11 +92,12 @@
     });
     all('.p-tail').forEach(function (t) {
       var e = t.closest('.e'), cls = e ? e.getAttribute('class') : '';
-      if (/e-inu\b/.test(cls)) loop(t, [{ transform: rot(t, -16) }, { transform: rot(t, 16) }], 380);
+      if (/c-fish\b/.test(cls)) loop(t, [{ transform: 'scaleX(0.72)' }, { transform: 'scaleX(1.06)' }], rnd(260, 420), { composite: 'replace' });
+      else if (/e-inu\b/.test(cls)) loop(t, [{ transform: rot(t, -16) }, { transform: rot(t, 16) }], 380);
       else if (/e-saru\b/.test(cls)) loop(t, [{ transform: rot(t, -9) }, { transform: rot(t, 9) }], 1100);
       else loop(t, [{ transform: rot(t, -3) }, { transform: rot(t, 3) }], 1700);
     });
-    all('.e-kiji').forEach(function (e) {
+    all('.e-kiji,.c-fly').forEach(function (e) {
       if (e.querySelector('.p-wingB')) { // とんでいる
         all('.p-wing').forEach(function (w) {
           if (e.contains(w)) loop(w, [{ transform: rot(w, 16) }, { transform: rot(w, -20) }], 360, { delay: 0 });
@@ -148,6 +155,23 @@
       all('.e-grass').forEach(function (t) { loop(IN(t), [{ transform: 'rotate(-3.5deg)' }, { transform: 'rotate(3.5deg)' }], rnd(1800, 3000)); });
       all('.e-flower').forEach(function (t) { loop(IN(t), [{ transform: 'rotate(-5deg)' }, { transform: 'rotate(5deg)' }], rnd(1800, 3000)); });
     }
+    // ゆき・あわ・ほのお・ゆれる もの
+    all('.x-snow').forEach(function (p, k) {
+      if (LOW && k % 2) return;
+      var d = rnd(9000, 15000), w = rnd(20, 60);
+      an(p, [{ transform: 'translate(0px,-190px)', opacity: 0 }, { transform: 'translate(' + w.toFixed(0) + 'px,-60px)', opacity: 1, offset: 0.22 }, { transform: 'translate(' + (-w).toFixed(0) + 'px,170px)', opacity: 1, offset: 0.74 }, { transform: 'translate(0px,300px)', opacity: 0 }],
+        { duration: d, iterations: Infinity, delay: -rnd(0, d), easing: 'linear', composite: 'replace' });
+    });
+    all('.x-bub').forEach(function (p, k) {
+      if (LOW && k % 2) return;
+      var d = rnd(5000, 9000), w = rnd(10, 26);
+      an(p, [{ transform: 'translate(0px,120px) scale(0.6)', opacity: 0 }, { transform: 'translate(' + w.toFixed(0) + 'px,40px) scale(0.85)', opacity: 0.9, offset: 0.25 }, { transform: 'translate(' + (-w).toFixed(0) + 'px,-160px) scale(1)', opacity: 0.9, offset: 0.75 }, { transform: 'translate(0px,-280px) scale(1.1)', opacity: 0 }],
+        { duration: d, iterations: Infinity, delay: -rnd(0, d), easing: 'linear', composite: 'replace' });
+    });
+    all('.x-flame').forEach(function (f) { loop(f, [{ transform: 'scale(1.05,0.9) skewX(-3deg)' }, { transform: 'scale(0.95,1.1) skewX(3deg)' }], rnd(260, 460), { composite: 'replace' }); });
+    if (!LOW) all('.x-sway').forEach(function (f) { loop(f, [{ transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }], rnd(2200, 3600)); });
+    all('.x-float').forEach(function (f) { loop(f, [{ transform: 'translate(0px,-8px)' }, { transform: 'translate(0px,8px)' }], rnd(1500, 2400)); });
+    all('.c-fish').forEach(function (e) { loop(IN(e), [{ transform: 'translate(-7px,-6px)' }, { transform: 'translate(7px,6px)' }], rnd(1300, 2200)); });
     // とり・ほたる
     all('.x-bird').forEach(function (b, k) {
       var d = rnd(18000, 24000);
@@ -456,12 +480,61 @@
     circle(ki, 160, 36, 7000);
   };
 
+  // ---------------------------------------------------------------- ほかの 本の おはなし（book.js の EHON_STORY）
+  /* 1つの めいれい = [しゅるい, だれ, せってい]。
+   *   だれ: 'taro'（e-taro） / 'saru#1'（2ばんめ） / '.x-glow'（class） / 'taro,kame'（いっしょに）
+   *   せってい: at=はじまる とき(ms) ms=ながさ n=くりかえし（0 は ずっと） part=からだの ぶぶん
+   *            x,y=がめんの px  r=かたむき(ど)  s,sy=おおきさ  o=こさ  ease=きゅうかん */
+  var OPS = {
+    // はじめは ずれた ところに いて、もとの ばしょへ くる
+    from: function (e, q) { an(IN(e), [{ transform: tr(e, q.x, q.y, q.r, q.s, q.sy), opacity: q.o === undefined ? 1 : q.o }, { transform: tr(e, 0, 0, 0, 1), opacity: 1 }], { duration: q.ms || 1600, delay: q.at || 0, easing: q.ease || EASE_OUT }); },
+    // いまの ばしょから うごいていく
+    to: function (e, q) { an(IN(e), [{ transform: tr(e, 0, 0, 0, 1) }, { transform: tr(e, q.x, q.y, q.r, q.s, q.sy) }], { duration: q.ms || 1600, delay: q.at || 0, easing: q.ease || 'ease-in-out', composite: 'add' }); },
+    // とおる みち pts: [とき(0-1), x, y, かたむき, おおきさ, こさ]
+    path: function (e, q) {
+      an(IN(e), q.pts.map(function (p) { var k = { offset: p[0], transform: tr(e, p[1], p[2], p[3], p[4]) }; if (p[5] !== undefined) k.opacity = p[5]; if (q.each) k.easing = q.each; return k; }),
+        { duration: q.ms || 3000, delay: q.at || 0, easing: q.ease || 'linear', iterations: q.n === 0 ? Infinity : q.n || 1, composite: q.add ? 'add' : 'replace' });
+    },
+    fade: function (e, q) { an(q.self ? e : IN(e) || e, [{ opacity: q.a === undefined ? 0 : q.a }, { opacity: q.b === undefined ? 1 : q.b }], { duration: q.ms || 900, delay: q.at || 0 }); },
+    // ぽんっと でてくる
+    pop: function (e, q) { an(IN(e) || e, [{ transform: 'scale(0.05)', opacity: 0 }, { transform: 'scale(1.14)', opacity: 1, offset: 0.65 }, { transform: 'scale(1)', opacity: 1 }], { duration: q.ms || 700, delay: q.at || 0, easing: 'ease-out' }); },
+    hop: function (e, q) { hop(e, q.h || 36, q.ms || 640, q.at || 0, q.n === 0 ? Infinity : q.n || 1); },
+    walk: function (e, q) { later(function () { if (root) march(e, q.ms || 480); }, q.at || 0); },
+    // からだの ぶぶんを ふる
+    wave: function (e, q) { var a = P(e, q.part || '.p-armR'); wave(a, q.deg || 14, q.ms || 440, q.at || 0, q.n || 0); },
+    turn: function (e, q) { var a = P(e, q.part || '.p-armR'); an(a, [{ transform: 'rotate(0deg)' }, { transform: rot(a, q.deg || 40) }], { duration: q.ms || 900, delay: q.at || 0, easing: EASE_OUT, composite: 'add' }); },
+    nod: function (e, q) { nod(P(e, '.p-head'), q.deg || 7, q.ms || 1000, q.at || 0, q.n === 0 ? Infinity : q.n || 2); },
+    // おじぎ
+    bow: function (e, q) { var d = q.deg || 8, h = P(e, '.p-head'), o = { duration: q.ms || 2200, delay: q.at || 0, iterations: q.n === 0 ? Infinity : q.n || 1, composite: 'add', fill: 'none' }; an(IN(e), [{ transform: tr(e, 0, 0, 0) }, { transform: tr(e, 0, 0, d), offset: 0.3 }, { transform: tr(e, 0, 0, d), offset: 0.65 }, { transform: tr(e, 0, 0, 0) }], o); if (h) an(h, [{ transform: 'rotate(0deg)' }, { transform: rot(h, d), offset: 0.3 }, { transform: rot(h, d), offset: 0.65 }, { transform: 'rotate(0deg)' }], o); },
+    // ぶるぶる
+    shake: function (e, q) { var d = q.deg || 3; an(IN(e) || e, [{ transform: 'rotate(' + -d + 'deg)' }, { transform: 'rotate(' + d + 'deg)' }], { duration: q.ms || 110, delay: q.at || 0, iterations: q.n === 0 ? Infinity : q.n || 10, direction: 'alternate', composite: 'add', fill: 'none' }); },
+    // ゆらゆら（ずっと）
+    rock: function (e, q) { an(IN(e) || e, [{ transform: tr(e, -(q.x || 0), -(q.y || 0), -(q.r || 0)) }, { transform: tr(e, q.x || 0, q.y || 0, q.r || 0) }], { duration: q.ms || 1500, delay: q.at || 0, iterations: q.n || Infinity, direction: 'alternate', composite: 'add', fill: q.n ? 'none' : 'both' }); },
+    circle: function (e, q) { circle(e, q.x || 100, q.y || 40, q.ms || 5000, q.at || 0); }
+  };
+  function who(names) {
+    var out = [];
+    String(names).split(',').forEach(function (s) {
+      s = s.trim();
+      if (s.charAt(0) === '.') { out = out.concat(all(s)); return; }
+      var k = s.split('#'), e = E(k[0], +k[1] || 0);
+      if (e) out.push(e); else if (window.console) console.warn('anim: みつからない', s);
+    });
+    return out;
+  }
+  function tell(list2) {
+    (list2 || []).forEach(function (c) {
+      var q = c[2] || {};
+      who(c[1]).forEach(function (e, i) { OPS[c[0]](e, q.gap ? Object.assign({}, q, { at: (q.at || 0) + i * q.gap }) : q); });
+    });
+  }
+
   // ---------------------------------------------------------------- こうかい
   function play(pageNo, svgRoot) {
     stop();
     root = svgRoot;
     if (!root) return;
-    try { if (STORY[pageNo]) STORY[pageNo](); } catch (e) { if (window.console) console.warn('anim story', pageNo, e); }
+    try { if (window.EHON_STORY) tell(window.EHON_STORY[pageNo - 1]); else if (STORY[pageNo]) STORY[pageNo](); } catch (e) { if (window.console) console.warn('anim story', pageNo, e); }
     try { ambient(); } catch (e2) { if (window.console) console.warn('anim ambient', e2); }
   }
   function kenburns(img) {

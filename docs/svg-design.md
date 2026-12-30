@@ -1,4 +1,6 @@
-# ももたろう えほん — さしえ 設計書
+# えほんの さしえ 設計書
+
+1〜8 は ももたろう、9 は本棚の表紙、10 は **ももたろう いがいの本**（おなじ絵の具エンジンを使う）。
 
 ももたろうの絵は「下絵（SVG）→ 筆で塗る → WebP」の順に作る。アプリが読むのは塗りおわった絵だけ。
 
@@ -149,3 +151,39 @@ SVG は下絵が持っている **めじるし（class）** を使って `anim.j
 - **題名は書き文字**。1文字ずつ少し傾ける。にぎやかな話は `LIVELY`、しずかな話は `GENTLE`。ことばの途中で改行しない。題名の近くに点や花びらを置かない（濁点とまぎれる）。
 - 絵の部品は番号で選ぶ（`'2/90'` = 2番目の子の90番目の子、0から）。`cover.js` の絵の構成が変わったら番号を見なおす。
 - 本の厚み（右のページの束と裏表紙）は JPG に入れず、`shelf.css` の `box-shadow` で付ける。
+
+## 10. ももたろう いがいの 本（`tools/paint/`）
+
+作り方・画風のルールは ももたろうと同じ（下絵 → 筆で塗る → WebP）。道具だけを共通にしてある。
+
+| コマンド | すること |
+|---|---|
+| `node tools/paint/build.js urashima --draft` | 塗る前の下絵を `/tmp/ehon/urashima/` に出す（`sheet-draft.png` が一覧） |
+| `node tools/paint/build.js urashima 3` | 3ページだけ塗りなおして書き出す（番号なしで 全ページ。約2分半） |
+| `node tools/paint/build.js urashima --shot` | できあがりを `/tmp/ehon/urashima/` に出す |
+| `node tools/paint/build.js urashima --text` | 塗らずに、文章と うごきだけ `book.js` に反映する |
+
+| ファイル | 中身 |
+|---|---|
+| `tools/paint/base.js` | ももたろうの道具（`books/momotaro/src/`）を まとめて読み、夜・雪・秋などの色を たす |
+| `tools/paint/folk.js` | ひと。`person(名前, x, y, 大きさ, {build, robe, pat, hair, beard, pose, expr, sit …})` で 着せかえる |
+| `tools/paint/land.js` | 空（昼・朝・夕・夜・雪）、雪の野原と家、部屋、しょうじ、いろり、火、あかり、こもの。`night()` `dusk()` は 描いた物を 夜・夕方の色に そめる |
+| `books/<id>/src/art.js` | その本だけの どうぶつ・建物・道具 |
+| `books/<id>/src/pages.js` | 13ページの `{label, text, draw(), story}` |
+
+- 新しく塗った本は `books/registry.js` に `painted:true` を付ける（`anim.js` と `art/` の WebP が読まれ、オフライン保存にも入る）。
+- 本棚の表紙は `tools/cover-designs.js` で、部品を class（`'.e-kame'`、`'.e-fish#2'`、ぜんぶなら `'.e-fish*'`）で えらぶ。
+
+### うごき（`story`）
+
+`[しゅるい, だれ, せってい]` を ならべる。いつもの動き（まばたき・いきづかい・くも など）は 自動で付く。
+
+| しゅるい | うごき |
+|---|---|
+| `from` / `to` | ずれた所から もとの場所へ来る ／ いまの場所から うごいていく（`x` `y` `r` `s` `o`） |
+| `path` | `pts:[[とき, x, y, かたむき, おおきさ, こさ], …]` の とおりに うごく |
+| `hop` `bow` `nod` `shake` `rock` `circle` `walk` | ぴょん・おじぎ・うなずく・ぶるぶる・ゆらゆら・ぐるぐる・あるく |
+| `wave` / `turn` | からだの ぶぶん（`part`、なければ 右うで）を ふる ／ まわして止める |
+| `pop` / `fade` | ぽんっと 出てくる ／ すうっと あらわれる・きえる |
+
+共通の せってい: `at`（はじまる ms）、`ms`（ながさ）、`n`（回数。0 は ずっと）、`gap`（つぎの人との ずれ）。
