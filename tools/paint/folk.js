@@ -169,4 +169,6 @@ function person(name, x, y, s, o = {}) {
   g += `<g transform="translate(0 ${b.hy + dy + (o.headDy || 0)})${o.tilt ? ` rotate(${o.tilt})` : ''} scale(${b.hs * (o.hs || 1)})">${pv('p-head', 0, 74, head(o, bd))}</g>`;
   return e(name + ' c-live', x, y, s, o, g);
 }
-module.exports = { person, head, pattern, visage, closed, FACE, BUILD, SKIN, OLD, INK, GRAY, HB };
+// えぼし（crown に わたす）
+const eboshi = (c = '#2f2a36') => solid('M-58 -66C-60 -120 -46 -196 -2 -226C34 -232 60 -210 56 -186C44 -196 36 -190 38 -170C44 -130 56 -100 58 -66Q0 -92 -58 -66Z', c, { s: 13, hi: '#8a8298', in: strands([[[-40, -80], [-36, -140], [0, -214]], [[-12, -88], [-6, -150], [16, -214]], [[20, -88], [18, -140], [34, -200]]], 5, '#6a6478', 0.5) }) + solid('M-64 -58Q0 -88 64 -58L62 -74Q0 -104 -62 -74Z', c, { s: 5 }) + LN('M-70 -50C-72 10 -50 60 -14 84M70 -50C72 10 50 60 14 84', '#8a4a50', 3.4, op(0.7));
+module.exports = { person, eboshi, head, pattern, visage, closed, FACE, BUILD, SKIN, OLD, INK, GRAY, HB };

@@ -36,8 +36,8 @@ function sky(kind = 'day', o = {}) {
 // まんげつ（うっすら もよう）
 function moon(x, y, r, o = {}) {
   const R = rng(o.seed || 3), d = ell(x, y, r); let m = '';
-  [[-0.3, -0.24, 0.32, 0.24], [0.16, -0.36, 0.24, 0.17], [0.34, 0.06, 0.24, 0.3], [-0.1, 0.26, 0.36, 0.21], [-0.48, 0.16, 0.16, 0.2]].forEach(q => { m += soft(blob(x + q[0] * r, y + q[1] * r, q[2] * r, q[3] * r, R, 0.2), '#dcb964', 0.34, Math.max(3, r * 0.11)); });
-  return soft(ell(x, y, r * 2.7), '#ffeeb4', 0.26, 60) + soft(ell(x, y, r * 1.6), '#fff0c0', 0.42, 34) + solid(d, '#fdeeb8', { s: r * 0.26, hi: '#fffdf0', lo: '#e0b866', k: 0.45, e: 0.1, in: m + soft(ell(x - r * 0.25, y - r * 0.3, r * 0.5), '#fffdf0', 0.5, 20) });
+  [[-0.3, -0.24, 0.32, 0.24], [0.16, -0.36, 0.24, 0.17], [0.34, 0.06, 0.24, 0.3], [-0.1, 0.26, 0.36, 0.21], [-0.48, 0.16, 0.16, 0.2]].forEach(q => { m += soft(blob(x + q[0] * r, y + q[1] * r, q[2] * r, q[3] * r, R, 0.2), '#dcb964', 0.3, Math.max(3, r * 0.2)); });
+  return P(ell(x, y, r * 1.6 + 260), rg([[0, '#fff0c0', 0.85], [r / (r * 1.6 + 260), '#fff0c0', 0.62], [0.72, '#ffe9b0', 0.14], [1, '#ffe9b0', 0]])) + solid(d, '#fdeeb8', { s: r * 0.26, hi: '#fffdf0', lo: '#e0b866', k: 0.45, e: 0.1, in: m + soft(ell(x - r * 0.25, y - r * 0.3, r * 0.5), '#fffdf0', 0.5, 20) });
 }
 const twinkles = l => l.map(p => T.sparkle(p[0], p[1], p[2] || 13)).join('');
 

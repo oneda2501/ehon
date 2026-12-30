@@ -180,14 +180,12 @@
       series('#f4fbf4');
   } };
 
-  // 17/0/3/0/10 は 顔にかさなる 半透明の光。大きくすると 硝子のように見えるので はずす
-  D.kaguya = { ground: '#2b2f66', cloth: '#a98436', hide: ['17/0/3/0/10'], draw: function () {
+  D.kaguya = { ground: '#2b2f66', cloth: '#a98436', draw: function () {
+    var hime = ['.e-hime'], extra = ['.e-hime', '.x-sway*', '.spk*', '.x-glow'];
     return asanoha(120, '#3a3f7e', 3) +
-      pick('kaguya', [6, 7, 8], { ax: 800, ay: 560, x: 396, y: 480, s: 1.04 }) +
-      windowed('M0 -20H560V1240H0Z', pick('kaguya', [12], { ax: 387, ay: 600, x: 128, y: 600, s: 1.02 }), null) +
-      windowed('M640 860H920V1240H640Z', pick('kaguya', [15], { ax: 1250, ay: 1150, x: 806, y: 1170, s: 0.86 }), null) +
-      cutout(pick('kaguya', [17], { ax: 800, ay: 1160, x: 404, y: 1098, s: 1.38 })) +
-      letters('かぐやひめ', { v: true, x: 794, y: 128, size: 170, gap: 164, font: GENTLE, fill: '#ffe9a8', shade: '#171a42', weight: 5 }) +
+      windowed(circle(404, 560, 356), drop('kaguya', extra, { ax: 800, ay: 470, x: 404, y: 540, s: 1.12 }), '#c9a64e', 9) +
+      cutout(pick('kaguya', hime, { ax: 800, ay: 1130, x: 404, y: 1098, s: 1.0 })) +
+      letters('かぐやひめ', { v: true, x: 806, y: 128, size: 160, gap: 164, font: GENTLE, fill: '#ffe9a8', shade: '#171a42', weight: 5 }) +
       series('#d9c48a');
   } };
 

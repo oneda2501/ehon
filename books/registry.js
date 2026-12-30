@@ -13,7 +13,7 @@ window.BOOKS=[
  assets:Array.from({length:13},(_,i)=>'books/momotaro/art/p'+String(i+1).padStart(2,'0')).flatMap(p=>[p+'-bg.webp',p+'-parts.webp']),
  imgDir:'images/'},
 {id:'urashima',title:'うらしまたろう',color:'#5fb2e0',painted:true},
-{id:'kaguya',title:'かぐやひめ',color:'#c9a6e8'},
+{id:'kaguya',title:'かぐやひめ',color:'#c9a6e8',painted:true},
 {id:'tsuru',title:'つるの おんがえし',color:'#9cc6e8'},
 {id:'kasajizo',title:'かさじぞう',color:'#e8e3d6'},
 {id:'hanasaka',title:'はなさかじいさん',color:'#f6b6c8'},
