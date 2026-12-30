@@ -243,12 +243,11 @@
 
   D.omusubi = { ground: '#b7d089', cloth: '#7b5233', draw: function () {
     var onigiri = 'M' + CX + ' 402C590 402 640 470 700 590L846 880C910 1010 870 1112 740 1112H240C110 1112 84 1010 140 880L284 590C340 470 390 402 ' + CX + ' 402Z';
-    var hole = range(75, 78).map(function (i) { return '2/' + i; }), tree = range(55, 74).map(function (i) { return '2/' + i; });
     return uroko(74, '#c3d99b') +
-      windowed(onigiri, drop('omusubi', range(3, 19).concat(hole, tree), { ax: 800, ay: 1200, x: CX, y: 1180, s: 0.8 }), '#fffaf0', 14) +
-      cutout(pick('omusubi', [19], { ax: 580, ay: 990, x: 296, y: 950, s: 1.02 })) +
-      cutout(pick('omusubi', hole.concat(range(3, 13)), { ax: 1075, ay: 1120, x: 726, y: 1092, s: 1.06 })) +
-      '<g transform="rotate(16 480 980)">' + cutout(pick('omusubi', [15], { ax: 830, ay: 1060, x: 480, y: 1092, s: 0.86 })) + '</g>' +
+      windowed(onigiri, drop('omusubi', ['.e-omusubi', '.e-jii', '.e-nezumi', '.spk*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 1200, x: CX, y: 1180, s: 0.72 }), '#fffaf0', 14) +
+      cutout(pick('omusubi', ['.e-jii'], { ax: 330, ay: 1120, x: 292, y: 1100, s: 0.86 })) +
+      cutout(pick('omusubi', ['.e-nezumi'], { ax: 1180, ay: 1130, x: 762, y: 1100, s: 0.94 })) +
+      cutout(pick('omusubi', ['.e-omusubi'], { ax: 800, ay: 1010, x: 560, y: 1000, s: 0.86 })) +
       letters('おむすび', { x: CX, y: 124, size: 174, gap: 166, font: LIVELY, fill: '#6b3a20', shade: '#e6f0c8', rot: [-5, 4, -4, 5] }) +
       letters('ころりん', { x: CX, y: 286, size: 174, gap: 166, font: LIVELY, fill: '#6b3a20', shade: '#e6f0c8', rot: [-18, 14, -12, 18], dy: [-8, 6, 2, 14] }) +
       series('#6b3a20');

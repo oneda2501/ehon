@@ -19,7 +19,7 @@ window.BOOKS=[
 {id:'hanasaka',title:'はなさかじいさん',color:'#f6b6c8',painted:true},
 {id:'sarukani',title:'さるかにがっせん',color:'#e8a07a',painted:true},
 {id:'kintaro',title:'きんたろう',color:'#e8524f',painted:true},
-{id:'omusubi',title:'おむすびころりん',color:'#e9c67f'},
+{id:'omusubi',title:'おむすびころりん',color:'#e9c67f',painted:true},
 ].map(b=>{
   if(!b.coverScripts){b.coverScripts=['books/'+b.id+'/cover.js'];b.bookScripts=['books/'+b.id+'/book.js'];b.imgDir='books/'+b.id+'/images/';}
   if(b.painted){
