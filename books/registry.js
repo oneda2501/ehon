@@ -15,7 +15,7 @@ window.BOOKS=[
 {id:'urashima',title:'うらしまたろう',color:'#5fb2e0',painted:true},
 {id:'kaguya',title:'かぐやひめ',color:'#c9a6e8',painted:true},
 {id:'tsuru',title:'つるの おんがえし',color:'#9cc6e8',painted:true},
-{id:'kasajizo',title:'かさじぞう',color:'#e8e3d6'},
+{id:'kasajizo',title:'かさじぞう',color:'#e8e3d6',painted:true},
 {id:'hanasaka',title:'はなさかじいさん',color:'#f6b6c8'},
 {id:'sarukani',title:'さるかにがっせん',color:'#e8a07a'},
 {id:'kintaro',title:'きんたろう',color:'#e8524f'},

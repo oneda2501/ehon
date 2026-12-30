@@ -201,13 +201,11 @@
   D.kasajizo = { ground: '#4f628c', cloth: '#7e3b35', draw: function () {
     // 題名の まわりには 雪を ふらせない（点々が「゛」と まぎれるため）
     var snow = function (x, y, r) { var k = 6 + r() * 12; return y > 90 && y < 300 ? '' : '<circle cx="' + x + '" cy="' + y + '" r="' + k + '" fill="#f4f1ea"/>'; };
-    var small = function (x, y, s) { return pick('kasajizo', [12], { ax: 1101, ay: 990, x: x, y: y, s: s }); };
+    var small = function (x, y, s) { return pick('kasajizo', ['.e-jizo'], { ax: 1420, ay: 900, x: x, y: y, s: s }); };
     return scatter(11, 90, 62, snow) +
-      pick('kasajizo', range(5, 9).map(function (i) { return '9/' + i; }), { ax: 1390, ay: 880, x: 806, y: 690, s: 0.74 }) +
-      '<rect y="800" width="900" height="400" fill="#dfe2f0"/>' +
-      pick('kasajizo', [8], { ax: 800, ay: 728, x: CX, y: 560, s: 1.15 }) +
-      cutout(small(150, 606, 0.52) + small(256, 600, 0.52) + small(362, 604, 0.52)) +
-      cutout(pick('kasajizo', [15, 17], { ax: 713, ay: 1180, x: CX, y: 1118, s: 1.08 })) +
+      windowed('M0 640C160 590 300 600 480 626C640 648 780 610 920 590V1220H0Z', drop('kasajizo', ['.e-jizo*', '.e-jii', '.x-snow*', '.e-cloud*'], { ax: 800, ay: 1200, x: CX, y: 1210, s: 0.86 }), '#fffaf0', 10) +
+      cutout(small(180, 700, 0.8) + small(320, 690, 0.8) + small(460, 696, 0.8)) +
+      cutout(pick('kasajizo', ['.e-jizo#2', '.e-jii'], { ax: 790, ay: 1140, x: CX, y: 1108, s: 0.88 })) +
       letters('かさじぞう', { x: CX, y: 196, size: 172, gap: 158, font: GENTLE, fill: '#fffaf0', shade: '#2f3d63', weight: 7, dy: [6, -4, 6, -4, 6] }) +
       series('#53608a');
   } };
