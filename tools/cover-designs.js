@@ -221,11 +221,11 @@
 
   D.sarukani = { ground: '#2f7566', cloth: '#d98a35', draw: function () {
     return ichimatsu(52, '#36806d', 0, H) +
-      windowed(rrect(124, 440, 732, 676, 60), drop('sarukani', [22, 26, 27, 28, 29, 30, 31], { ax: 800, ay: 1200, x: CX, y: 1160, s: 0.76 }), '#fbe9c4', 12) +
-      cutout(pick('sarukani', [22, 29], { ax: 800, ay: 930, x: CX, y: 984, s: 0.8 })) +
-      cutout(pick('sarukani', [30], { ax: 975, ay: 1094, x: 716, y: 1096, s: 1.1 })) +
-      cutout(pick('sarukani', [31], { ax: 641, ay: 1131, x: 356, y: 1124, s: 1.06 })) +
-      cutout(pick('sarukani', [28], { ax: 1126, ay: 1116, x: 622, y: 1136, s: 0.86 })) +
+      windowed(rrect(124, 440, 732, 676, 60), drop('sarukani', ['.e-kani', '.e-saru', '.e-kuri', '.e-fun', '.e-usu', '.e-hachi', '.spk*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 1200, x: CX, y: 1160, s: 0.7 }), '#fbe9c4', 12) +
+      cutout(pick('sarukani', ['.e-hachi'], { ax: 330, ay: 520, x: 200, y: 560, s: 0.8 })) +
+      cutout(pick('sarukani', ['.e-saru'], { ax: 1090, ay: 1120, x: 700, y: 1060, s: 0.84 })) +
+      cutout(pick('sarukani', ['.e-kani'], { ax: 600, ay: 1130, x: 362, y: 1096, s: 0.86 })) +
+      cutout(pick('sarukani', ['.e-kuri'], { ax: 1340, ay: 1140, x: 806, y: 1126, s: 0.86 })) +
       letters('さるかに', { x: CX, y: 126, size: 174, gap: 166, font: LIVELY, fill: '#ffe08a', shade: '#174a40', rot: [-6, 4, -4, 6] }) +
       letters('がっせん', { x: CX, y: 294, size: 174, gap: 166, font: LIVELY, fill: '#ffe08a', shade: '#174a40', rot: [4, -4, 5, -5] }) +
       series('#fbe9c4');

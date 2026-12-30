@@ -1,231 +1,127 @@
-// ページ（ぶんしょう と え）
-function pg(id,label,seed,fn){return function(){var c=new Ctx(id,label,seed);baseAnims(c);return c.svg(fn(c));};}
-var WING='.@Pwing{animation:@Pwing .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}@keyframes @Pwing{to{transform:scaleY(.65)}}.@Phov{animation:@Phov 2.2s ease-in-out infinite}@keyframes @Phov{50%{transform:translateY(-14px)}}';
-var GRASS=['#6e9a3e','#87b04a','#5f8a34','#a6c45a','#b8c86a'];
+// さるかにがっせん — 13ページの 場面・文章・うごき（うごかない物を先に、うごく部品をあとに書く）
+'use strict';
+const B = require('../../../tools/paint/base'), L = require('../../../tools/paint/land'), F = require('../../../tools/paint/folk'), A = require('./art');
+const { P, LN, ell, box, taper, soft, op, bl, at, pv, rg, lg, solid, ground, S, T, e, rng, spot } = B;
+const { kani, saru, kakimi, kakinoki, tane, hachi, kuri, usuC, fun } = A;
+const { cloud, grass, flower, sparkles } = T;
+const FAR = [[-60, 706], [300, 690], [700, 714], [1100, 692], [1660, 708]], near = [[-60, 806], [400, 786], [900, 800], [1660, 790]];
+const mts = (seed, c, mist) => S.range([[-60, 640], [100, 580], [280, 540], [470, 610], [640, 560], [820, 480], [980, 540], [1180, 600], [1380, 520], [1660, 620]], 706, c || '#97a4c8', { seed, mist });
+const land = (seed, o = {}) => L.sky(o.sky || 'day', { sun: o.sun || [1380, 180, 54], seed, disc: o.disc }) + mts(seed + 1, o.mt, o.mist) + S.woods(694, { seed: seed + 4, pal: o.woods, mist: o.wm }) + S.meadow(FAR, { pal: o.far || 'far', k: 900 });
+const EVE = { sky: 'eve', sun: [1180, 520, 64], mt: '#a08ab0', mist: '#fbd9a8', woods: T.LEAF.eve, wm: '#fbe0ae', far: 'eve' }, EP = ['#5a5a36', '#85803f', '#b39d4e', '#dcc06c'];
+const front = (l, r, pal) => grass(l, 1206, 1.4, { seed: 4, pal }) + flower(l + 80, 1202, 1.0) + grass(r, 1206, 1.4, { seed: 7, pal }) + flower(r - 80, 1204, 1.0, { color: '#c6b0de' });
+const walkK = ms => ['walk', 'kani', { ms: ms || 260 }];
+const NOMURA = p => S.pathway([[760, 790], [660, 880], [500, 1000], [300, 1220]], [[850, 790], [900, 880], [980, 1000], [1100, 1220]], p);
 
-var P2=pg('p2','かにさんが みちで おにぎりを みつける',202,function(c){
-  c.anim('.@Pwalk{animation:@Pwalk 2.4s ease-out both}@keyframes @Pwalk{from{transform:translateX(-160px)}}'+
-    '.@Pon{animation:@Pon 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pon{50%{transform:translateY(-6px)}}');
-  var g=fieldScene(c,{sky:['#a9c6e2','#f6d6c0','#fdf0dc'],washes:['#ffffff','#f7cdb4','#fbe7b8','#c4d8ec'],sun:[260,420,58,'#fff0b8','#ffe6b8'],mtn:'#b0a8cc',clsh:'#d9a8b0'});
-  g+=O(960,1000,120,c.rg('ong',[[0,'#fffbe0',.7],[1,'#fffbe0',0]]));
-  g+=c.tap(c.A('on',onigiri(c,960,1000,1.05,-6)));
-  for(var i=0;i<4;i++)g+=sparkle(c,[880,1050,1010,900][i],[900,920,860,1040][i],.7,'#fffbe0',i*.6);
-  g+=c.tap(c.A('walk',c.A('br',kani(c,560,1100,.9,{ex:'surprise',arms:'down',look:[4,0]}))));
-  g+=blades(c,0,1600,1150,1210,24,GRASS,70,77);
-  return g;
-});
+module.exports = { title: 'さるかにがっせん', pages: [
+  { label: 'かきの きの したの かにさん さるさんと なかまたち', text: 'さるかにがっせん', draw() { // 1
+    let g = land(3, { sun: [1400, 190, 56] }) + S.meadow(near, { seed: 9, k: 3000 }) + S.specks(90, 0, 1600, 860, 1190, 4) + kakinoki(800, 1010, 1.42, { mi: 'red' }) + S.vignette();
+    g += cloud(230, 170, 0.95, { seed: 2 }) + cloud(1230, 120, 0.7, { seed: 7 });
+    g += usuC(300, 1010, 0.86, { expr: 'happy', tap: true }) + hachi(330, 520, 1.15, { expr: 'happy', tap: true });
+    g += kani(600, 1130, 1.36, { pose: 'cheer', expr: 'happy', tap: true }) + saru(1090, 1120, 1.5, { pose: 'wave', expr: 'happy', tap: true }) + at(1282, 806, 1.1, kakimi(0, 0, 40)) + kuri(1340, 1140, 1.0, { expr: 'smile', tap: true }) + fun(1500, 1156, 0.94, { expr: 'happy', tap: true });
+    return g + front(60, 1550) + sparkles([[460, 480, 18], [1180, 620, 18], [1060, 380, 16]]);
+  }, story: [['wave', 'kani', { deg: 12, ms: 380 }], ['wave', 'kani', { part: '.p-armL', deg: 12, ms: 380 }], ['hop', 'kani', { n: 3, at: 500, h: 26 }], ['wave', 'saru', { deg: 8, ms: 460 }], ['hop', 'saru', { n: 3, at: 900, h: 30 }], ['hop', 'kuri', { n: 0, h: 34, ms: 760 }], ['circle', 'hachi', { x: 90, y: 40, ms: 4200 }], ['hop', 'usu', { at: 1500, n: 3, h: 20 }], ['hop', 'fun', { at: 1900, n: 4, h: 22 }]] },
 
-var P3=pg('p3','さるさんが かきの たねを みせる',303,function(c){
-  c.anim('.@Pin{animation:@Pin 2.2s ease-out both}@keyframes @Pin{from{transform:translateX(220px)}}'+
-    '.@Psd{animation:@Psd 2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes @Psd{50%{transform:translateY(-8px) rotate(8deg)}}');
-  var g=fieldScene(c,{sky:['#8cc0e2','#d8eaf0','#fbefd8'],washes:['#ffffff','#a9d0ea','#fff1d8'],sun:[1450,260,52,'#fff3c0'],mtn:'#9fb0d0',seed:6});
-  g+=c.tap(c.A('br2',kani(c,520,1100,.88,{ex:'smile',arms:'hold',look:[5,0],hold:onigiri(c,0,-130,.75)})));
-  var sd='<g class="'+c.P+'sd">'+seed(c,-150,-260,1.3,20)+'</g>'+O(-150,-260,60,c.rg('sdg',[[0,'#fff6c8',.6],[1,'#fff6c8',0]]));
-  g+=c.tap(c.A('in',c.A('br',saru(c,1090,1090,.85,{ex:'grin',hl:[-150,-245],hr:[110,-150],look:[-5,0],hold:sd}))));
-  g+=sparkle(c,890,800,.8,'#fff6c8',0)+sparkle(c,980,740,.6,'#fff6c8',.8);
-  g+=blades(c,0,1600,1150,1210,24,GRASS,70,79);
-  return g;
-});
+  { label: 'かにさんが みちで おにぎりを みつける', text: 'むかしむかし、かにさんが のみちを あるいていると、\nおいしそうな おにぎりを みつけました。', draw() { // 2
+    let g = land(6, { sky: 'morning', sun: [280, 330, 56] }) + T.tree(1460, 820, 1.0, { still: true, seed: 9 }) + T.tree(1200, 760, 0.44, { still: true, seed: 5 }) + S.meadow(near, { seed: 12, k: 3000 }) + S.specks(110, 0, 1600, 860, 1190, 6) + NOMURA() + S.vignette();
+    g += cloud(640, 170, 0.95, { seed: 3, tint: ['#fff6e6', '#f6e4dc', '#c4b4cc'] }) + cloud(1200, 150, 0.8, { seed: 8, tint: ['#fff6e6', '#f6e4dc', '#c4b4cc'] });
+    g += kani(480, 1110, 1.46, { pose: 'wave', arms: [18, -26], expr: 'surprised', look: 4, tap: true }) + e('onigiri', 1060, 1120, 1.4, { tap: true }, L.onigiri(0, 0, 1));
+    return g + front(60, 1550) + sparkles([[930, 900, 24], [1200, 920, 24], [1060, 860, 18]]);
+  }, story: [['from', 'kani', { x: -640, ms: 2800, ease: 'ease-out' }], walkK(), ['hop', 'kani', { at: 3000, n: 2, h: 44 }], ['wave', 'kani', { at: 3000, deg: 12, ms: 380 }], ['wave', 'kani', { at: 3000, deg: 12, ms: 380, part: '.p-armL' }], ['rock', 'onigiri', { r: 2, ms: 900 }]] },
 
-var P4=pg('p4','さるさんは おにぎりを たべ、かにさんは たねを もって かえる',404,function(c){
-  c.anim('.@Pchew{animation:@Pchew .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pchew{to{transform:scale(1.02,.98)}}'+
-    '.@Pgo{animation:@Pgo 3s ease-in-out both}@keyframes @Pgo{from{transform:translateX(60px)}}');
-  var g=fieldScene(c,{sky:['#7fb6de','#d2e6ef','#f9efd8'],washes:['#ffffff','#a3cbe6','#fff1d8'],sun:[960,160,50,'#fff6c8'],seed:8});
-  // さるは みちばたで すわって たべる
-  var oni=onigiri(c,-92,-292,.46,-18);
-  g+=c.tap(c.A('chew',saru(c,1180,1040,.78,{ex:'eat',hl:[-96,-262],hr:[-70,-250],fl:[-80,-20],fr:[80,-20],armsFront:true,hold:oni})));
-  g+=E(1240,840,30,8,'#fff',op(0));
-  // かには たねを だいじに かかえて ひだりへ
-  g+=c.tap(c.A('go',c.A('br',kani(c,560,1110,.88,{ex:'happy',arms:'wave',hold:O(205,-345,60,c.rg('sdg',[[0,'#fff6c8',.7],[1,'#fff6c8',0]]))+seed(c,205,-345,1.4,10)}))));
-  g+=strokes(c,1060,1300,700,780,6,['#ffffff'],30,-1.2,81,5);
-  g+=blades(c,0,1600,1150,1210,24,GRASS,70,83);
-  return g;
-});
+  { label: 'さるさんが かきの たねを みせる', text: 'そこへ さるさんが やってきて いいました。\n「かきの たねと、おにぎりを とりかえっこ しよう。\nたねを うえれば、かきが たくさん なるよ」', draw() { // 3
+    let g = land(9, { sun: [240, 180, 54] }) + T.tree(120, 830, 1.0, { still: true, seed: 6 }) + S.meadow(near, { seed: 15, k: 3000 }) + S.specks(110, 0, 1600, 860, 1190, 9) + NOMURA() + S.vignette();
+    g += cloud(620, 160, 1, { seed: 4 }) + cloud(1290, 140, 0.8, { seed: 9 });
+    g += kani(480, 1120, 1.4, { arms: [40, -40], expr: 'smile', look: 4, front: L.onigiri(0, -18, 0.86, { shadow: false }), tap: true }) + saru(1140, 1120, 1.66, { pose: 'offer', arms: 0, expr: 'smile', flip: true, look: 2, tap: true }) + e('tane', 928, 930, 1.35, {}, tane(0, 0, 1));
+    return g + front(60, 1550) + sparkles([[880, 860, 18], [990, 880, 16]]);
+  }, story: [['from', 'saru', { x: 620, ms: 1800 }], ['from', 'tane', { x: 620, ms: 1800 }], ['hop', 'saru', { h: 24, ms: 360, n: 5 }], ['rock', 'tane', { y: 7, r: 6, ms: 520 }], ['wave', 'saru', { part: '.p-armR', deg: 6, ms: 520 }], ['nod', 'saru', { n: 5, at: 2000 }], ['nod', 'kani', { n: 4, at: 3000, deg: 5 }]] },
 
-var P5=pg('p5','かにさんが たねを うえて みずを やると めが でる',505,function(c){
-  c.anim('.@Psp{animation:@Psp 2.4s cubic-bezier(.3,1.6,.5,1) 1s both;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Psp{from{transform:scale(0)}}'+
-    '.@Pdrop{animation:@Pdrop 1.2s ease-in infinite}@keyframes @Pdrop{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(60px);opacity:0}}'+
-    '.@Pd2{animation-delay:-.4s}.@Pd3{animation-delay:-.8s}.@Pwv{animation:@Pcl 9s ease-in-out infinite}');
-  var g=gardenScene(c,{sky:['#9cc8e6','#e2eef0','#fbf0dc'],sun:[1050,150,54,'#fff4c8'],soilX:880,soilY:1010});
-  // め
-  var sp=Pth('M0 0C2 -30 0 -50 2 -70','none',SK('#5e8a34',9))+Pth('M2 -66C-30 -90 -66 -80 -76 -60C-50 -44 -20 -46 2 -66Z',c.lg('spl',[[0,'#bde07a'],[1,'#6ea03e']]))+Pth('M2 -70C26 -104 66 -104 80 -84C60 -62 26 -58 2 -70Z',c.lg('spl2',[[0,'#c8e682'],[1,'#74a640']]));
-  g+=O(930,960,90,c.rg('spg',[[0,'#fffbe0',.6],[1,'#fffbe0',0]]));
-  g+=Pth(blob(rng(3),930,968,64,13,8,.1),'#9a7048',op(.7));
-  g+=c.tap('<g transform="translate(930 968) scale(1.3)"><g class="'+c.P+'sp">'+G(sp,c.f('e'))+'</g></g>');
-  // かには ひしゃくで みずを
-  g+=c.tap(c.A('br',kani(c,560,1100,.85,{ex:'happy',arms:'wave',seed:31})));
-  var lad=Pth('M736 842L868 800','none',SK('#b88a52',9))+'<g transform="translate(892 800) rotate(40)">'+Pth('M-28 -6h56v22a28 14 0 0 1 -56 0Z',c.lg('hs',[[0,'#dcb078'],[1,'#94643a']]))+E(0,-6,28,7,'#6a4a2a')+'</g>';
-  var drops='';for(var i=0;i<3;i++)drops+='<g class="'+c.P+'drop '+c.P+'d'+(i+1)+'">'+tear(c,912+i*10,850,1)+'</g>';
-  g+=G(lad,c.f('e'))+drops;
-  g+=sparkle(c,900,850,.7,'#fff6c8',0)+sparkle(c,780,880,.5,'#fff6c8',.9);
-  g+=blades(c,0,1600,1150,1210,20,GRASS,70,85);
-  return g;
-});
+  { label: 'さるさんは おにぎりを たべ、かにさんは たねを もって かえる', text: 'さるさんは おにぎりを ぱくぱく。\nかにさんは かきの たねを だいじに もって、\nおうちへ かえりました。', draw() { // 4
+    let g = land(12, { sun: [1330, 180, 54] }) + T.tree(1500, 830, 1.0, { still: true, seed: 13 }) + S.meadow(near, { seed: 19, k: 3000 }) + S.specks(110, 0, 1600, 860, 1190, 12) + NOMURA() + S.vignette();
+    g += cloud(300, 160, 1, { seed: 6 }) + cloud(860, 130, 0.75, { seed: 3 });
+    g += saru(1210, 1120, 1.6, { pose: 'stand', expr: 'happy', tap: true }) + e('onigiri', 1210, 1000, 0.86, {}, L.onigiri(0, 0, 1, { shadow: false }));
+    g += kani(470, 1120, 1.4, { arms: [18, 14], expr: 'happy', held: tane(0, -8, 1.3), tap: true });
+    const R = rng(3); return g + front(60, 1550) + e('gohan', 1210, 1090, 1, {}, Array.from({ length: 14 }, () => solid(ell(R.pm(110), R.in(-30, 30), 6, 4), '#fbf8ee', { s: 2 })).join('')) + sparkles([[640, 740, 18], [560, 660, 16]]);
+  }, story: [['to', 'kani', { x: -230, ms: 9000, ease: 'linear', at: 600 }], walkK(300), ['wave', 'kani', { deg: 5, ms: 600 }], ['path', 'onigiri', { ms: 1300, n: 0, pts: [[0, 0, 0], [0.4, 0, -46], [0.55, 0, -46], [1, 0, 0]] }], ['nod', 'saru', { n: 0, deg: 7, ms: 650 }], ['wave', 'saru', { deg: 7, ms: 650 }], ['wave', 'saru', { part: '.p-armL', deg: 7, ms: 650 }]] },
 
-var P6=pg('p6','かきの きが おおきく なって あかい みが たくさん なる',606,function(c){
-  c.anim('.@Pkk{animation:@Pkk 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}@keyframes @Pkk{50%{transform:rotate(6deg)}}'+
-    '.@Pgrow{animation:@Pgrow 2.6s cubic-bezier(.3,1.3,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pgrow{from{transform:scale(.6)}}');
-  var g=gardenScene(c,{sky:['#6fa6d8','#cfe2ee','#fbe6c4'],washes:['#ffffff','#9cc4e4','#ffe2b8'],sun:[1380,130,50,'#fff0b0'],cl:[250,170,1430,330],soilX:800,soilY:1000,tl:['#b8904a','#a2a050','#c47a3a','#8a9a4a'],hill:['#c8c070','#b0ae58','#8c9442','#fff0b0','#5a5a2a']});
-  // あきの はっぱ（ちる）
-  g+=c.tap(c.A('grow',kakiTree(c,800,990,1.05,{fruit:22,seed:75,fruitCls:'kk',light:['#a8c45a','#c4cf66','#d8b85a','#e0a04a'],dark:['#4a6e34','#5e7a36','#6a7a30']})));
-  var lv='';var r=rng(66);for(var i=0;i<8;i++){var x=200+r()*1200,y=200+r()*500;lv+='<g class="'+c.P+'fall" style="animation-delay:'+n(-r()*8)+'s"><g transform="translate('+n(x)+' '+n(y)+') rotate('+n(r()*360)+')">'+Pth('M0 -14Q10 0 0 14Q-10 0 0 -14Z',['#e0a04a','#c86a2a','#d8b85a'][i%3])+'</g></g>';}
-  c.anim('.@Pfall{animation:@Pfall 8s linear infinite}@keyframes @Pfall{from{transform:translate(0,-80px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translate(-120px,420px);opacity:0}}');
-  g+=lv;
-  g+=c.tap(c.A('br',kani(c,370,1120,.8,{ex:'happy',arms:'up',look:[3,-4]})));
-  for(i=0;i<5;i++)g+=sparkle(c,[560,1060,700,980,840][i],[380,420,560,600,300][i],.7,'#fff6c8',i*.5);
-  g+=blades(c,0,1600,1150,1210,20,GRASS,70,87);
-  return g;
-});
+  { label: 'かにさんが たねを うえて みずを やると めが でる', text: 'かにさんは たねを うえて、\nまいにち みずを やりました。\n「はやく めを だせ、かきの たね」\nすると、ぴょこんと めが でました。', draw() { // 5
+    let g = land(15, { sun: [980, 160, 50] }) + T.tree(130, 810, 0.86, { still: true, seed: 9 }) + S.meadow(near, { seed: 22, k: 3000 }) + S.specks(90, 0, 1080, 860, 1190, 14) + A.kawa(4) + A.uneC(870, 1090, 1.25) + S.vignette();
+    g += cloud(420, 160, 0.95, { seed: 5 }) + cloud(1330, 180, 0.85, { seed: 8 }) + S.glints(6, 1330, 1540, 960, 1160, 5);
+    g += A.me(870, 1064, 1.45) + kani(420, 1130, 1.36, { arms: [18, 6], expr: 'happy', held: A.hishaku(), tap: true });
+    // みずの つぶ
+    g += e('mizu', 868, 800, 1, {}, [[-30, 0], [-6, 34], [20, 10], [-20, 70], [10, 84], [34, 56]].map(q => solid(`M${q[0]} ${q[1] - 18}C${q[0] + 13} ${q[1] + 4} ${q[0] + 9} ${q[1] + 16} ${q[0]} ${q[1] + 16}C${q[0] - 9} ${q[1] + 16} ${q[0] - 13} ${q[1] + 4} ${q[0]} ${q[1] - 18}Z`, '#8fcbe6', { s: 5, hi: '#fff' })).join(''));
+    return g + grass(60, 1206, 1.4, { seed: 4 }) + flower(150, 1204, 1.0) + grass(1000, 1212, 1.1, { seed: 9 }) + sparkles([[760, 900, 20], [1000, 890, 22], [880, 840, 16]]);
+  }, story: [['path', 'mizu', { ms: 1100, n: 0, pts: [[0, -20, -50, 0, 0.8, 0], [0.2, 0, 0, 0, 1, 1], [0.8, 10, 150, 0, 1, 1], [1, 10, 190, 0, 0.8, 0]] }], ['wave', 'kani', { deg: 8, ms: 550 }], ['pop', 'me', { at: 2400, ms: 1000 }], ['rock', 'me', { r: 4, ms: 900, at: 3400 }], ['hop', 'kani', { at: 3300, n: 3, h: 40 }]] },
 
-var P7=pg('p7','さるさんが きに のぼって かきを ひとりで たべる',707,function(c){
-  c.anim('.@Pchew{animation:@Pchew .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pchew{to{transform:scale(1.03,.97)}}'+
-    '.@Pkk{animation:@Pkk 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}@keyframes @Pkk{50%{transform:rotate(6deg)}}');
-  var g=gardenScene(c,{sky:['#76acd8','#d4e4ee','#fbe8c8'],washes:['#ffffff','#9cc4e4','#ffe2b8'],sun:[1400,130,46,'#fff0b0'],cl:[250,170,1430,330],soilX:800,soilY:1000,tl:['#b8904a','#a2a050','#c47a3a','#8a9a4a'],hill:['#c8c070','#b0ae58','#8c9442','#fff0b0','#5a5a2a']});
-  g+=kakiTree(c,800,990,1.05,{fruit:16,seed:77,fruitCls:'kk',branch:'M40 -400C90 -436 160 -458 250 -462',light:['#a8c45a','#c4cf66','#d8b85a','#e0a04a'],dark:['#4a6e34','#5e7a36','#6a7a30']});
-  // えだに すわる さる
-  var k=kaki(c,-70,-300,28,{rot:-10});
-  g+=c.tap(c.A('chew',saru(c,950,610,.7,{ex:'eat',fl:[-60,20],fr:[50,30],hl:[-62,-282],hr:[70,-200],armsFront:true,hold:k,tail:'M40 -110C100 -80 120 0 90 60C70 90 40 80 50 60'})));
-  // たべた かきの かわ
-  g+=E(860,1010,16,8,'#f08a30',op(.8))+E(700,1030,14,7,'#e87a28',op(.7));
-  g+=c.tap(c.A('br',kani(c,420,1120,.82,{ex:'worry',arms:'up',look:[6,-6]})));
-  g+=blades(c,0,1600,1150,1210,20,GRASS,70,89);
-  return g;
-});
+  { label: 'かきの きが おおきく なって あかい みが たくさん なる', text: '「はやく みが なれ、かきの き」\nかきの きは ぐんぐん おおきく なって、\nあかい みが たくさん なりました。', draw() { // 6
+    let g = land(18, { sun: [1430, 170, 52] }) + S.meadow(near, { seed: 25, k: 3000 }) + S.specks(90, 0, 1080, 860, 1190, 16) + A.kawa(6) + S.vignette();
+    g += cloud(240, 170, 0.95, { seed: 7 }) + cloud(1290, 290, 0.75, { seed: 4 }) + S.glints(6, 1330, 1540, 960, 1160, 6);
+    g += e('ki', 860, 1080, 1.55, {}, kakinoki(0, 0, 1, { mi: 'red', seed: 7 })) + kani(340, 1140, 1.4, { pose: 'cheer', expr: 'happy', tap: true });
+    return g + grass(60, 1206, 1.4, { seed: 4 }) + grass(1010, 1212, 1.1, { seed: 9 }) + flower(620, 1206, 1.0) + sparkles([[560, 420, 24], [1160, 440, 24], [860, 180, 22], [700, 640, 18], [1040, 680, 18]]);
+  }, story: [['from', 'ki', { s: 0.12, sy: 0.08, ms: 3400, ease: 'cubic-bezier(.3,.9,.4,1.08)' }], ['wave', 'kani', { deg: 12, ms: 380 }], ['wave', 'kani', { part: '.p-armL', deg: 12, ms: 380 }], ['hop', 'kani', { n: 0, h: 32, ms: 760, at: 1500 }], ['rock', 'ki', { r: 0.6, ms: 3000, at: 3600 }]] },
 
-var P8=pg('p8','さるさんが あおい かきを なげる',808,function(c){
-  c.anim('.@Pthrow{animation:@Pthrow 1.6s cubic-bezier(.5,0,.8,.6) .6s both}@keyframes @Pthrow{from{transform:translate(380px,-500px) rotate(-200deg);opacity:0}10%{opacity:1}}'+
-    '.@Pbump{animation:@Pbump .5s ease-out 2.2s both;transform-box:fill-box;transform-origin:50% 50%}@keyframes @Pbump{from{transform:scale(0);opacity:0}}'+
-    '.@Pspin{animation:@Pspin 3s linear 2.2s infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes @Pspin{to{transform:rotate(360deg)}}'+
-    '.@Pshk{animation:@Pshk .4s ease-in-out 2.2s 3 both;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pshk{30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}');
-  var g=gardenScene(c,{sky:['#8a96b0','#c8c8cc','#e8dcc8'],washes:['#ffffff','#a8acc4','#e0d2c0'],soilX:800,soilY:1000,clsh:'#8a8aa8',clcol:'#f0eef0',mtn:'#9aa0b8',tl:['#a08a4a','#8a8a48','#a86a3a'],hill:['#b8b070','#a0a058','#808442','#f0e8c0','#4a4a2a']});
-  g+=kakiTree(c,800,990,1.05,{fruit:12,seed:79,green:true,branch:'M40 -400C90 -436 160 -458 250 -462',light:['#a0b85a','#b4c066','#c8b05a','#d09a4a'],dark:['#46603a','#566a3a','#5e6a34']});
-  // かぜ
-  g+=strokes(c,100,1500,250,700,7,['#f4f4f8'],120,.05,99,3);
-  // さる（なげる）
-  g+=c.tap(saru(c,950,610,.7,{ex:'grin',fl:[-60,20],fr:[50,30],hl:[-170,-190],hr:[110,-370],look:[-6,4],tail:'M40 -110C100 -80 120 0 90 60C70 90 40 80 50 60'}));
-  // とぶ あおい かき と すじ
-  g+='<g transform="translate(450 860)"><g class="'+c.P+'throw">'+Pth('M40 -40L160 -170M10 -50L110 -190M50 -10L180 -130','none',SK('#ffffff',6,.7))+G(kaki(c,0,0,34,{green:true}),c.f('e'))+'</g></g>';
-  // ごつん（ほし）
-  var st='';for(var i=0;i<3;i++){var a=-1.2+i*.9;st+='<g transform="translate('+n(Math.cos(a)*80)+' '+n(Math.sin(a)*55)+') scale(1.4)">'+Pth('M0 -18L5 -6L18 -5L8 3L11 16L0 9L-11 16L-8 3L-18 -5L-5 -6Z','#ffe066')+'</g>';}
-  g+='<g transform="translate(450 830)"><g class="'+c.P+'bump"><g class="'+c.P+'spin">'+st+'</g></g></g>';
-  g+=c.tap(c.A('shk',kani(c,420,1120,.82,{ex:'surprise',arms:'hurt',look:[4,-4]})));
-  g+=blades(c,0,1600,1150,1210,20,GRASS,70,91);
-  return g;
-});
+  { label: 'さるさんが きに のぼって かきを ひとりで たべる', text: 'でも、かにさんは きに のぼれません。\nそこへ さるさんが きて、するする のぼると、\nあまい かきを ひとりで むしゃむしゃ。', draw() { // 7
+    let g = land(21, { sun: [240, 170, 52] }) + S.meadow(near, { seed: 28, k: 3000 }) + S.specks(90, 0, 1080, 860, 1190, 18) + A.kawa(8) + kakinoki(800, 1080, 1.55, { mi: 'red', seed: 7, branch: true, skip: [5, 9, 10, 14, 16] }) + S.vignette();
+    g += cloud(470, 130, 0.8, { seed: 8 }) + S.glints(6, 1330, 1540, 960, 1160, 7);
+    g += saru(1150, 590, 1.3, { pose: 'stand', expr: 'happy', tap: true, shadow: false }) + e('kaki', 1150, 486, 1, {}, kakimi(0, 0, 40)) + kani(350, 1140, 1.4, { pose: 'cheer', expr: 'sad', look: 4, tap: true });
+    g += e('heta', 1130, 1090, 1, {}, [[-60, 0], [10, 14], [70, -4]].map(q => at(q[0], q[1], 1, [-2.5, -0.9, 0.6, 2.2].map(a => P(taper([[0, 0], [Math.cos(a) * 10, Math.sin(a) * 6], [Math.cos(a) * 20, Math.sin(a) * 11]], 10, { a: 0.6, b: 0.1 }), '#6f8a3c')).join('') + solid(ell(0, 0, 6, 4), '#c8803c', { s: 2 }))).join(''));
+    return g + grass(60, 1206, 1.4, { seed: 4 }) + grass(1010, 1212, 1.1, { seed: 9 });
+  }, story: [['path', 'saru', { ms: 2600, pts: [[0, -230, 520, 0, 1], [0.6, -230, 120, 0, 1], [1, 0, 0, 0, 1]] }], ['path', 'kaki', { ms: 900, at: 2700, n: 0, pts: [[0, 0, 0], [0.45, 0, -44], [0.6, 0, -44], [1, 0, 0]] }], ['fade', 'kaki', { at: 2200, ms: 400 }], ['nod', 'saru', { n: 0, deg: 7, ms: 450, at: 2700 }], ['wave', 'kani', { deg: 9, ms: 520 }], ['wave', 'kani', { part: '.p-armL', deg: 9, ms: 520 }], ['hop', 'kani', { n: 0, h: 20, ms: 900, at: 2000 }]] },
 
-var P9=pg('p9','けがを した かにさんの ところへ なかまが くる',909,function(c){
-  c.anim(WING+'.@Pcome{animation:@Pcome 2.4s ease-out both}@keyframes @Pcome{from{transform:translateX(260px);opacity:0}}'+
-    '.@Ptear{animation:@Ptear 1.6s ease-in infinite}@keyframes @Ptear{from{transform:translateY(0);opacity:1}to{transform:translateY(40px);opacity:0}}');
-  var g=gardenScene(c,{sky:['#7d7fb8','#f0b8a0','#fbe0b8'],washes:['#ffd8c0','#b09ac8','#ffffff'],sun:[1250,560,60,'#ffc878','#ffd8a8'],mtn:'#8c7fa8',mtnB:'#e8b8a0',mist:'#ffd8c8',mtn2:'#7a8a70',mtn2B:'#c8a888',tl:['#7a7a4a','#8a6a3a','#6a7040'],hill:['#a8a060','#909050','#6e7a3e','#ffd8a0','#3e4a22'],soilX:500,soilY:1010,water:['#f0d0c0','#b0a8c8','#7a80b0'],clcol:'#ffe8dc',clsh:'#b08ab0'});
-  g+=c.tap(kani(c,430,1100,.85,{ex:'cry',arms:'eyes',bandage:true}));
-  var fr='';
-  fr+=c.tap(c.A('br2',usu(c,830,1060,.6,{ex:'worry'})));
-  fr+=c.tap((hachi(c,980,780,.8,{ex:'smile',flip:true})));
-  fr+=c.tap(c.A('br',kuri(c,1090,1080,.75,{ex:'smile'})));
-  fr+=c.tap(c.A('br2',fun(c,1250,1120,.7,{ex:'smile'})));
-  g+=c.A('come',fr);
-  g+=blades(c,0,1600,1150,1210,20,['#6a7a3e','#7a8a4a','#5a6a34','#96a05a'],70,93);
-  return g;
-});
+  { label: 'さるさんが あおい かきを なげる', text: '「わたしにも ちょうだい」と かにさんが いうと、\nさるさんは あおくて かたい かきを\nえいっと なげつけました。', draw() { // 8
+    let g = land(24, { sky: 'gray', sun: [240, 170, 50], disc: false, mt: '#8f98b0', mist: '#dcdcd4' }) + S.meadow(near, { seed: 31, k: 3000 }) + S.specks(50, 0, 1080, 860, 1190, 20) + A.kawa(10) + kakinoki(860, 1080, 1.55, { mi: 'mix', seed: 7, branch: true, skip: [5, 9, 10, 14, 16] }) + S.vignette('#3a3a44', 0.34);
+    const G = ['#e6e6e2', '#c4c8cc', '#98a0ac']; g += cloud(280, 170, 1, { seed: 6, tint: G }) + cloud(1400, 160, 0.8, { seed: 3, tint: G });
+    g += saru(1210, 590, 1.3, { pose: 'wave', expr: 'grumpy', flip: true, tap: true }) + kani(370, 1140, 1.4, { arms: [10, -10], expr: 'surprised', look: 4, tap: true });
+    g += e('aokaki', 560, 800, 1, {}, [0, 1, 2].map(i => P(taper([[60 + i * 8, -40 - i * 22 + 20], [120, -90 - i * 22 + 26], [200 - i * 20, -150 - i * 18 + 40]], 8), '#f6f3e4', op(0.75))).join('') + kakimi(0, 0, 46, { green: true, a: -20 }));
+    g += e('hoshi', 390, 780, 1, {}, A.hoshi(-90, 10, 26) + A.hoshi(0, -30, 32, 0.3) + A.hoshi(90, 6, 26, -0.2));
+    return g + grass(60, 1206, 1.4, { seed: 4 }) + grass(1010, 1212, 1.1, { seed: 9 });
+  }, story: [['path', 'aokaki', { ms: 1900, n: 0, at: 500, ease: 'linear', pts: [[0, 560, -330, 0, 0.8, 0], [0.12, 520, -330, -30, 0.9, 1], [0.55, -130, 40, -300, 1, 1], [0.62, -120, -30, -320, 1, 1], [0.8, -260, 170, -460, 1, 1], [1, -300, 260, -520, 1, 0]] }], ['path', 'hoshi', { ms: 1900, n: 0, at: 500, pts: [[0, 0, 0, 0, 0.3, 0], [0.54, 0, 0, 0, 0.3, 0], [0.64, 0, -10, 10, 1.15, 1], [0.85, 0, -20, -10, 1, 1], [1, 0, -30, 0, 0.8, 0]] }], ['wave', 'saru', { deg: 20, ms: 475 }], ['rock', 'kani', { y: 7, ms: 475 }], ['shake', 'kani', { deg: 1.4, n: 0, ms: 160, at: 1500 }]] },
 
-var P10=pg('p10','みんなが さるさんの いえで かくれて まつ',1010,function(c){
-  c.anim(WING+'.@Ppeek{animation:@Ppeek 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Ppeek{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-10px)}}');
-  var g=houseScene(c);
-  g+=house(c,900,1000,1.0,{seed:5});
-  // やねの うえに うす
-  g+=c.tap(c.A('peek',usu(c,1070,600,.42,{ex:'brave',rot:14})));
-  // まどから くり
-  g+=c.tap(c.A('peek',kuri(c,765,902,.4,{ex:'brave'})));
-  // とぐちの まえに ふん
-  g+=c.tap(c.A('peek',fun(c,1010,1040,.5,{ex:'smile'})));
-  // のきしたに はち
-  g+=c.tap(hachi(c,1210,780,.55,{ex:'brave',flip:true}));
-  // かに は しげみの かげ
-  var bb=new Bk(),rb=rng(12);
-  leafDabs(rb,bb,70,330,1010,170,90,0,1,26,function(px,py,i){return ['#4e6234','#5e7240','#3e5030','#6e7a46'][i%4];},.7);
-  g+=G(bb.fills(),c.f('e'));
-  g+=c.tap(kani(c,340,1060,.6,{ex:'smile',arms:'down',bandage:true,look:[6,0]}));
-  var bf=new Bk();leafDabs(rb,bf,50,300,1110,200,60,0,1,24,function(px,py,i){return ['#56693a','#667a44','#46583a'][i%3];},.75);
-  g+=G(bf.fills(),c.f('e'));
-  g+=blades(c,0,1600,1090,1210,40,['#5a6a34','#6e7a3e','#8a8a4a'],70,95);
-  for(var i=0;i<4;i++)g+=sparkle(c,[300,600,1200,1450][i],[200,120,260,140][i],.5,'#fff2d0',i*.6);
-  return g;
-});
+  { label: 'けがを した かにさんの ところへ なかまが くる', text: 'ごつん！ かにさんは けがを して、\nえんえん なきました。\nそこへ うすさん、はちさん、くりさん、\nうしのふんさんが かけつけました。', draw() { // 9
+    let g = land(27, EVE) + S.meadow(near, { seed: 34, k: 3000, pal: 'eve' }) + T.tree(120, 830, 1.0, { still: true, seed: 6 }).replace(/#3f6a3a/g, '#6b6340') + A.kawa(12, 'eve') + S.vignette('#5a2f3a', 0.32);
+    const W = ['#ffe3bd', '#f2b7a0', '#a9789a']; g += cloud(300, 180, 0.95, { seed: 5, tint: W }) + cloud(900, 150, 0.85, { seed: 8, tint: W });
+    g += kani(440, 1130, 1.36, { arms: [30, -30], expr: 'cry', bandage: true, tap: true });
+    g += hachi(900, 640, 1.35, { expr: 'sad', tap: true }) + usuC(840, 1090, 1.16, { expr: 'sad', tap: true }) + kuri(1100, 1130, 1.25, { expr: 'sad', tap: true }) + fun(1340, 1150, 1.25, { expr: 'sad', tap: true });
+    return g + grass(60, 1206, 1.4, { seed: 4, pal: EP }) + grass(660, 1212, 1.0, { seed: 9, pal: EP });
+  }, story: [['shake', 'kani', { deg: 1, n: 0, ms: 150 }], ['nod', 'kani', { n: 0, deg: 5, ms: 1200 }], ['from', 'usu', { x: 900, ms: 2400 }], ['hop', 'usu', { h: 34, ms: 400, n: 6 }], ['from', 'kuri', { x: 900, ms: 2700 }], ['hop', 'kuri', { h: 50, ms: 380, n: 7 }], ['from', 'fun', { x: 800, ms: 3000 }], ['hop', 'fun', { h: 26, ms: 420, n: 7 }], ['from', 'hachi', { x: 900, y: -260, ms: 2200 }], ['nod', 'usu,kuri,fun', { at: 3600, n: 4, gap: 200 }]] },
 
-var P11=pg('p11','くりが ぱちん はちが ちくっ',1111,function(c){
-  c.anim(WING+'.@Pfire{animation:@Pfire .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pfire{to{transform:scale(.9,1.08)}}'+
-    '.@Pstm{animation:@Pstm 4s ease-in-out infinite}@keyframes @Pstm{50%{transform:translateY(-12px);opacity:.5}}'+
-    '.@Ppop{animation:@Ppop 1.2s cubic-bezier(.3,1.5,.5,1) .5s both}@keyframes @Ppop{from{transform:translate(-200px,120px) scale(.4)}}'+
-    '.@Pjump{animation:@Pjump .5s ease-out 1.2s 2 alternate both}@keyframes @Pjump{to{transform:translateY(-30px)}}');
-  var g=roomScene(c,{irX:760,irY:930});
-  // さる（びっくり）
-  g+=c.tap(c.A('jump',saru(c,1110,1080,.92,{ex:'surprise',hl:[-150,-330],hr:[150,-330],fl:[-70,-10],fr:[60,-20],rot:-4})));
-  // ぱちん（くり が とびだす）
-  var burst='';for(var i=0;i<8;i++){var a=i/8*Math.PI*2;burst+=Pth('M'+n(Math.cos(a)*50)+' '+n(Math.sin(a)*50)+'L'+n(Math.cos(a)*85)+' '+n(Math.sin(a)*85),'none',SK('#ffe08a',7,.9));}
-  g+='<g transform="translate(930 700)"><g class="'+c.P+'pop">'+burst+c.tap(kuri(c,0,70,.6,{ex:'brave'}))+'</g></g>';
-  // はち
-  g+=c.tap((hachi(c,1240,620,.75,{ex:'brave',flip:true})));
-  g+=roomLight(c,760,820);
-  return g;
-});
+  { label: 'みんなが さるさんの いえで かくれて まつ', text: '「いじわるは だめだって、\nさるさんに わかって もらおう」\nみんなは さるさんの おうちで、そっと かくれました。', draw() { // 10
+    let g = land(30, { ...EVE, sky: 'dusk', mt: '#7a6c9c', mist: '#e8a8a4', woods: T.LEAF.duskfar, wm: '#d8a8b0', far: 'dusk', disc: false, sun: [300, 600, 40] }) + T.tree(1480, 850, 1.2, { still: true, seed: 6, kind: 'eve' }) + S.meadow(near, { seed: 37, k: 2800, pal: 'dusk' }) + S.vignette('#241c44', 0.42);
+    const W = ['#e8c8d0', '#b49ac0', '#7468a0']; g += cloud(300, 180, 0.95, { seed: 5, tint: W }) + cloud(1130, 150, 0.8, { seed: 8, tint: W });
+    g += `<g>${at(840, 1040, 1.4, L.dusk(T.houseArt({ evening: true, seed: 9 }), 0.4))}</g>`;
+    g += usuC(840, 372, 0.8, { expr: 'smile', tap: true }) + hachi(1290, 720, 1.0, { expr: 'smile', tap: true }) + kuri(826, 960, 0.62, { expr: 'smile', tap: true }) + fun(1090, 1130, 0.98, { expr: 'smile', tap: true });
+    g += kani(370, 1120, 1.24, { arms: [26, -26], expr: 'smile', bandage: true, look: 4, tap: true }) + `<g>${T.foliage([[180, 1140, 84], [310, 1166, 80], [440, 1150, 78], [90, 1180, 70], [540, 1190, 56]], ['#2f4640', '#42604a', '#5c7c50', '#80985c', '#a8b470'], 5, { size: 14 })}</g>`;
+    return g + grass(1540, 1206, 1.4, { seed: 7, pal: EP }) + L.twinkles([[520, 120, 12], [760, 220, 12], [1350, 260, 12]]);
+  }, story: [['rock', 'usu', { r: 2.4, ms: 1100 }], ['path', 'kani', { ms: 3400, n: 0, pts: [[0, 0, 80], [0.35, 0, 0], [0.7, 0, 0], [1, 0, 80]] }], ['shake', 'kuri', { deg: 2, n: 0, ms: 240 }], ['rock', 'hachi', { x: 24, y: 10, ms: 900 }], ['nod', 'fun', { n: 0, ms: 1400 }]] },
 
-var P12=pg('p12','さるさんが ふんで すべり うすが のって あやまる',1212,function(c){
-  c.anim('.@Pfire{animation:@Pfire .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pfire{to{transform:scale(.9,1.08)}}'+
-    '.@Pstm{animation:@Pstm 4s ease-in-out infinite}@keyframes @Pstm{50%{transform:translateY(-12px);opacity:.5}}'+
-    '.@Pdrop{animation:@Pdrop 1s cubic-bezier(.6,0,.9,.5) both}@keyframes @Pdrop{from{transform:translateY(-500px)}}'+
-    '.@Ppuff{animation:@Ppuff 1.4s ease-out .9s both}@keyframes @Ppuff{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.4)}}'+
-    '.@Pbow{animation:@Pbow 3s ease-in-out 1.6s infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes @Pbow{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-8deg)}}');
-  var g=roomScene(c,{irX:1220,irY:900,jar:false});
-  // ふん（すべった あと）
-  g+=c.tap(fun(c,520,1110,.6,{ex:'happy'}));
-  g+=Pth('M380 1120q60 -20 120 0','none',SK('#fff',5,.5));
-  // さる（すわって あやまる）
-  g+=c.tap(c.A('bow',saru(c,780,1150,.8,{ex:'sorry',fl:[-120,-92],fr:[120,-92],hl:[-22,-225],hr:[22,-225],armsFront:true,htilt:-6,tail:'M50 -110C140 -100 200 -100 230 -130C250 -150 240 -170 225 -160'})));
-  // うす（しっぽの うえに どすん）
-  var puff='';for(var i=0;i<6;i++){var a=Math.PI+i/5*Math.PI;puff+=O(Math.cos(a)*120,Math.sin(a)*30,26,'#e8dccb',op(.7));}
-  g+='<g transform="translate(1000 1110)"><g class="'+c.P+'puff">'+puff+'</g></g>';
-  g+=c.tap(c.A('drop',usu(c,1000,1110,.6,{ex:'smile'})));
-  // かにさん と はち・くり（みまもる）
-  g+=c.tap(kani(c,240,1000,.62,{ex:'smile',arms:'down',bandage:true,look:[6,2]}));
-  g+=c.tap((hachi(c,420,640,.6,{ex:'smile'})));
-  g+=c.tap(kuri(c,1340,1000,.5,{ex:'smile',flip:true}));
-  c.anim(WING);
-  g+=roomLight(c,900,860);
-  return g;
-});
+  { label: 'くりが ぱちん はちが ちくっ', text: 'さるさんが かえってきて、いろりに あたると、\nくりが ぱちん！ はちが ちくっ！\n「あちち、いたた！」', draw() { // 11
+    const out = L.sky('night', { seed: 4, stars: 50, moon: [800, 420, 170] });
+    let g = L.room({ wall: ['#5a4234', '#94704e', '#7f5e42'], floor: ['#4a3226', '#7a563c', '#604230'], wood: '#4a3428', glow: [620, 940, 500] }) + L.windowBox(250, 240, 280, 280, out, { wood: '#4a3428', bars: 3 }) + L.irori(620, 1070, 1.12);
+    // みずがめ
+    g += at(1410, 1000, 1.25, ground(110, 16) + solid('M-60 -230C-120 -190 -122 -70 -66 2Q0 18 66 2C122 -70 120 -190 60 -230Z', '#8a6250', { s: 24, hi: '#d8b098', in: B.fold([[-90, -110], [0, -94], [90, -110]], 8, '#5a3c34') }) + solid(ell(0, -230, 70, 17), '#5a3c34', { s: 7 }));
+    g += L.gloom(700, 860, '#1a1022', 0.56) + L.fire(620, 1062, 1.25) + L.pot(620, 890, 0.95);
+    g += saru(960, 1130, 1.8, { pose: 'cheer', expr: 'surprised', tap: true });
+    g += e('pachi', 730, 800, 1, {}, Array.from({ length: 10 }, (_, i) => { const a = i * 0.628; return P(taper([[Math.cos(a) * 96, Math.sin(a) * 96], [Math.cos(a) * 128, Math.sin(a) * 128], [Math.cos(a) * 160, Math.sin(a) * 160]], 15), i % 2 ? '#ffd860' : '#fff6cc'); }).join('')) + kuri(730, 850, 1.05, { expr: 'open', up: true, tap: true });
+    g += hachi(1230, 700, 1.3, { expr: 'smile', flip: true, tap: true }) + e('chiku', 1140, 800, 1, {}, A.hoshi(0, 0, 32) + A.hoshi(36, 46, 20, 0.4));
+    return g + sparkles([[830, 700, 18], [640, 700, 18]]);
+  }, story: [['path', 'kuri', { ms: 1500, n: 0, pts: [[0, -100, 180, 0, 0.5, 0], [0.3, 0, -60, 120, 1.1, 1], [0.6, 20, 0, 340, 1, 1], [0.85, 20, 0, 360, 1, 1], [1, -60, 160, 360, 0.6, 0]] }], ['path', 'pachi', { ms: 1500, n: 0, pts: [[0, 0, 0, 0, 0.2, 0], [0.22, 0, 0, 0, 0.3, 0], [0.4, 0, 0, 20, 1.1, 1], [0.75, 0, 0, 30, 1.2, 0.8], [1, 0, 0, 30, 1.3, 0]] }], ['path', 'hachi', { ms: 1500, at: 750, n: 0, pts: [[0, 130, -70], [0.4, 0, 0], [0.55, -30, 30], [0.7, 0, 0], [1, 130, -70]] }], ['path', 'chiku', { ms: 1500, at: 750, n: 0, pts: [[0, 0, 0, 0, 0.2, 0], [0.46, 0, 0, 0, 0.2, 0], [0.6, 0, 0, 20, 1.2, 1], [0.85, 0, -14, 30, 1, 0.8], [1, 0, -20, 30, 1, 0]] }], ['hop', 'saru', { n: 0, h: 58, ms: 750 }], ['wave', 'saru', { deg: 14, ms: 190 }], ['wave', 'saru', { part: '.p-armL', deg: 14, ms: 190 }]] },
 
-var P13=pg('p13','みんなで かきを わけあって なかよし',1313,function(c){
-  c.anim(WING+'.@Pkk{animation:@Pkk 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}@keyframes @Pkk{50%{transform:rotate(6deg)}}'+
-    '.@Pgive{animation:@Pgive 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes @Pgive{50%{transform:translateY(-12px)}}');
-  var g=gardenScene(c,{sky:['#b6a0c8','#f6c4a0','#fde8c8'],washes:['#ffe8c0','#f4b090','#ffffff','#c8b0d8'],sun:[1300,560,70,'#ffd070','#ffe0a8'],mtn:'#b08aa8',mtnB:'#f0c8a8',mist:'#ffe0c8',mtn2:'#9a9a70',mtn2B:'#e0c090',tl:['#a08a4a','#b07a3a','#8a8a48'],hill:['#d0b868','#c0a456','#a08842','#fff0b0','#5a4a22'],soilX:800,soilY:1000,water:['#fbe0c0','#e8b098','#b08aa0'],clcol:'#fff0e0',clsh:'#d89a9a'});
-  g+=kakiTree(c,800,980,1.05,{fruit:14,seed:81,fruitCls:'kk',branch:'M40 -400C90 -436 160 -458 250 -462',lightCol:'#ffe0a0',light:['#b8c45a','#d0c866','#e0b85a','#e8a04a'],dark:['#4a6234','#5e6a36','#6a6a30']});
-  // さるは きの うえから かきを わたす
-  g+=c.tap(saru(c,950,600,.7,{ex:'happy',fl:[-60,20],fr:[50,30],hl:[-120,-150],hr:[130,-120],hold:kaki(c,-120,-130,30),tail:'M40 -110C100 -80 120 0 90 60C70 90 40 80 50 60'}));
-  g+='<g class="'+c.P+'give">'+kaki(c,700,820,26)+'</g>';
-  // みんな かきを もって
-  g+=c.tap(c.A('br2',usu(c,300,1060,.55,{ex:'happy'})));
-  g+=c.tap(c.A('br',kani(c,560,1120,.8,{ex:'happy',arms:'hold',bandage:true,hold:kaki(c,0,-96,40)})));
-  g+=c.tap((hachi(c,1180,760,.65,{ex:'happy',flip:true})));
-  g+=c.tap(c.A('br2',kuri(c,1060,1090,.62,{ex:'happy'})));
-  g+=kaki(c,1120,1078,22);
-  g+=c.tap(c.A('br',fun(c,1260,1120,.6,{ex:'happy'})));
-  for(var i=0;i<7;i++)g+=sparkle(c,[200,420,680,940,1150,1400,820][i],[520,400,300,360,480,420,180][i],.7,'#fff2c8',i*.45);
-  g+=blades(c,0,1600,1150,1210,20,['#8a9a4a','#a0a456','#6e7a3e','#c0b060'],70,97);
-  return g;
-});
+  { label: 'さるさんが ふんで すべり うすが のって あやまる', text: 'にげようと したら、ふんで つるん！\nうすが どすん！\n「ごめんなさい。いじわるして わるかった」\nさるさんは かにさんに あやまりました。', draw() { // 12
+    const out = L.sky('night', { seed: 6, stars: 50, moon: [1000, 420, 150] }) + S.meadow([[-60, 900], [800, 880], [1660, 900]], { pal: 'night', k: 900 });
+    let g = L.room({ wall: ['#5a4234', '#94704e', '#7f5e42'], floor: ['#4a3226', '#7a563c', '#604230'], wood: '#4a3428', glow: [1330, 860, 420], posts: [120, 560, 1520] }) + clipDoor(out) + L.irori(1330, 960, 0.66) + soft('M200 780L500 780L640 1200L60 1200Z', '#c8d4f4', 0.22, 34) + L.gloom(900, 880, '#1a1022', 0.5);
+    g += L.fire(1330, 956, 0.8) + L.pot(1330, 850, 0.6);
+    g += saru(830, 1120, 1.6, { pose: 'stand', expr: 'sorry', flip: true, tap: true }) + kani(360, 1130, 1.24, { arms: [16, -16], expr: 'smile', bandage: true, look: 4, tap: true }) + usuC(1130, 1150, 1.16, { expr: 'happy', tap: true }) + fun(600, 1166, 0.96, { expr: 'happy', tap: true }) + kuri(1400, 1150, 1.05, { expr: 'happy', tap: true }) + hachi(1010, 540, 1.15, { expr: 'happy', tap: true });
+    return g;
+  }, story: [['path', 'saru', { ms: 2400, pts: [[0, 260, -30, -30, 1], [0.35, 60, -90, 70, 1], [0.6, 0, 20, 86, 1], [0.8, 0, 20, 86, 1], [1, 0, 0, 0, 1]] }], ['path', 'usu', { ms: 1700, at: 500, pts: [[0, -160, -900, 0, 1], [0.55, -160, -60, 0, 1.04], [0.72, -60, -90, 6, 1], [1, 0, 0, 0, 1]] }], ['bow', 'saru', { at: 3000, n: 0, deg: 11, ms: 2600 }], ['nod', 'kani', { at: 3800, n: 0, deg: 5, ms: 1700 }], ['hop', 'kuri', { n: 0, h: 26, ms: 800, at: 3000 }], ['circle', 'hachi', { x: 70, y: 30, ms: 3600 }], ['nod', 'usu', { at: 3400, n: 0, ms: 1500 }]] },
 
-window.PAGES=[
-  {text:'さるかにがっせん',svg:function(){return drawCover('p1');}},
-  {text:'むかしむかし、かにさんが のみちを あるいていると、\nおいしそうな おにぎりを みつけました。',svg:P2},
-  {text:'そこへ さるさんが やってきて いいました。\n「かきの たねと、おにぎりを とりかえっこ しよう。\nたねを うえれば、かきが たくさん なるよ」',svg:P3},
-  {text:'さるさんは おにぎりを ぱくぱく。\nかにさんは かきの たねを だいじに もって、\nおうちへ かえりました。',svg:P4},
-  {text:'かにさんは たねを うえて、\nまいにち みずを やりました。\n「はやく めを だせ、かきの たね」\nすると、ぴょこんと めが でました。',svg:P5},
-  {text:'「はやく みが なれ、かきの き」\nかきの きは ぐんぐん おおきく なって、\nあかい みが たくさん なりました。',svg:P6},
-  {text:'でも、かにさんは きに のぼれません。\nそこへ さるさんが きて、するする のぼると、\nあまい かきを ひとりで むしゃむしゃ。',svg:P7},
-  {text:'「わたしにも ちょうだい」と かにさんが いうと、\nさるさんは あおくて かたい かきを\nえいっと なげつけました。',svg:P8},
-  {text:'ごつん！ かにさんは けがを して、\nえんえん なきました。\nそこへ うすさん、はちさん、くりさん、\nうしのふんさんが かけつけました。',svg:P9},
-  {text:'「いじわるは だめだって、\nさるさんに わかって もらおう」\nみんなは さるさんの おうちで、そっと かくれました。',svg:P10},
-  {text:'さるさんが かえってきて、いろりに あたると、\nくりが ぱちん！ はちが ちくっ！\n「あちち、いたた！」',svg:P11},
-  {text:'にげようと したら、ふんで つるん！\nうすが どすん！\n「ごめんなさい。いじわるして わるかった」\nさるさんは かにさんに あやまりました。',svg:P12},
-  {text:'それから さるさんは きに のぼって、\nかきを みんなに わけて くれました。\nみんな なかよし。あまくて おいしいね。\nおしまい。',svg:P13}
-];
+  { label: 'みんなで かきを わけあって なかよし', text: 'それから さるさんは きに のぼって、\nかきを みんなに わけて くれました。\nみんな なかよし。あまくて おいしいね。\nおしまい。', draw() { // 13
+    let g = land(33, { ...EVE, sun: [1330, 500, 64] }) + S.meadow(near, { seed: 40, k: 3000, pal: 'eve' }) + S.specks(80, 0, 1600, 860, 1190, 22, ['#ffe3d0', '#f6b0a8', '#f7cf6e', '#e2a8c0']) + kakinoki(840, 1040, 1.5, { mi: 'red', seed: 7, branch: true, skip: [5, 10, 14, 16] }) + S.vignette('#5a2f3a', 0.3);
+    const W = ['#ffe3bd', '#f2b7a0', '#a9789a']; g += cloud(230, 180, 0.95, { seed: 5, tint: W }) + cloud(1390, 180, 0.8, { seed: 8, tint: W });
+    g += saru(1170, 560, 1.22, { pose: 'wave', expr: 'happy', flip: true, tap: true });
+    const have = (x, y, r = 36) => kakimi(x, y, r);
+    g += hachi(420, 600, 1.2, { expr: 'happy', tap: true }) + e('mi', 420, 720, 1, {}, have(0, 0, 30)) + usuC(250, 1090, 1.08, { expr: 'happy', tap: true }) + kani(640, 1140, 1.3, { arms: [10, 12], expr: 'happy', held: have(0, -4, 38), tap: true }) + kuri(1130, 1140, 1.2, { expr: 'happy', tap: true }) + fun(1390, 1150, 1.2, { expr: 'happy', tap: true });
+    g += e('kago', 910, 1160, 1, {}, ground(110, 14) + [[-54, -70], [0, -78], [54, -70], [-28, -104], [28, -104]].map(q => have(q[0], q[1], 32)).join('') + solid('M-98 -56L-74 2Q0 16 74 2L98 -56Q0 -34 -98 -56Z', '#c9a05e', { s: 12, in: [-34, -18, -2].map(v => P(taper([[-96, v - 8], [0, v + 6], [96, v - 8]], 5, { a: 1, b: 1 }), '#8f6832', op(0.6))).join('') })) + have(1240, 1160, 32) + have(1500, 1166, 32);
+    return g + grass(60, 1206, 1.4, { seed: 4, pal: EP }) + grass(1550, 1206, 1.4, { seed: 7, pal: EP }) + sparkles([[620, 760, 18], [900, 940, 20], [1260, 900, 18], [300, 740, 16]]);
+  }, story: [['wave', 'saru', { deg: 9, ms: 420 }], ['hop', 'kani', { n: 0, h: 26, ms: 820 }], ['wave', 'kani', { deg: 7, ms: 410 }], ['hop', 'kuri', { n: 0, h: 38, ms: 700 }], ['hop', 'fun', { n: 0, h: 22, ms: 760 }], ['hop', 'usu', { n: 0, h: 16, ms: 940 }], ['circle', 'hachi,mi', { x: 60, y: 30, ms: 4200 }], ['nod', 'saru', { n: 0, deg: 5, ms: 1100 }]] },
+] };
+// とぐち（よるの そと が みえる）
+function clipDoor(out) { return B.clip(box(200, 230, 290, 550), `<g transform="translate(345 505) scale(0.46) translate(-800 -600)">${out}</g>`) + L.beam(180, 214, 330, 20, '#4a3428') + L.beam(180, 220, 22, 562, '#4a3428') + L.beam(488, 220, 22, 562, '#4a3428'); }
