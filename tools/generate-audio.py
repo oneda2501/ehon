@@ -14,7 +14,7 @@
   --ref-dir /path/to/ref        かわりに、このフォルダの参照音声(ref_clip1〜3.wav)を使う（なければ作る）
   --only momotaro:03,tsuru:07   指定した絵本・ページのみ再生成
   --force                       既存 MP3 があっても上書き生成
-  --seed 100                    シード値を上書き
+  --seed 100                    シード値を上書き（聞き取りにくいページは --only と --force で別のシードを試す）
 """
 
 from __future__ import annotations
