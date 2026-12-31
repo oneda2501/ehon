@@ -8,7 +8,7 @@
 //   （--draft / --shot は ならべた一覧 sheet-….png も つくる）
 //   node tools/paint/build.js urashima --text       … 塗らずに 文章と うごきだけ book.js に反映する
 //
-// 入力: books/<id>/src/pages.js（{title, pages:[{label, text, draw(), story}]}）
+// 入力: books/<id>/src/pages.js（{title, grain, pages:[{label, text, draw(), story}]}。grain は 紙の目の 黒い つぶの こさ。なければ 1）
 // 出力: books/<id>/art/pNN-bg.webp・pNN-parts.webp, book.js, cover.js, src/layout/pNN.svg
 // 必要なもの: Node 22 以上と Chromium（環境変数 CHROME で場所を指定できる）
 'use strict';
@@ -27,8 +27,11 @@ if (!nums.length) nums = PAGES.map((_, i) => i + 1);
 const source = i => { K.begin(); const p = PAGES[i - 1]; return K.page(p.label, p.draw()); };
 
 // 紙の目（フィルターは1枚だけ。app.js が うごかない別レイヤーに移す。?lite=1 では外す）
+// a = 黒い つぶ（かげ）、b = 白い つぶ（ひかり）。GRAIN は a の こさ（0.16 で 見た目の 黒さが やく 80% へる）
+const GRAIN = BOOK.grain === undefined ? 1 : BOOK.grain, dim = v => +(v * GRAIN).toFixed(3);
 const PAPER = '<filter id="mp" x="0" y="0" width="1600" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="8" result="g"/><feDiffuseLighting in="g" surfaceScale="1.7" diffuseConstant="1" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>' +
-  '<feColorMatrix in="l" values="0 0 0 0 0.34  0 0 0 0 0.27  0 0 0 0 0.24  -1.7 0 0 0 1.2" result="a"/><feColorMatrix in="l" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.92  1.7 0 0 0 -1.44" result="b"/><feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>';
+  `<feColorMatrix in="l" values="0 0 0 0 0.34  0 0 0 0 0.27  0 0 0 0 0.24  ${dim(-1.7)} 0 0 0 ${dim(1.2)}" result="a"/>` +
+  '<feColorMatrix in="l" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.92  1.7 0 0 0 -1.44" result="b"/><feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>';
 const PAPER_RECT = '<rect width="1600" height="1200" fill="#fff" filter="url(#mp)" opacity="0.42" pointer-events="none"/>';
 
 async function bakePage(c, i) {

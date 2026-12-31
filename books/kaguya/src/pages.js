@@ -10,7 +10,7 @@ const mts = (seed, c, mist) => S.range([[-60, 640], [160, 540], [360, 460], [560
 const eaves = () => L.beam(-20, -30, 1640, 96, '#3f2e30', 7) + soft(box(0, 60, 1600, 60), '#10142c', 0.5, 12);
 const night3 = (l, r) => A.susukiN(l, 1210, 1.05, 4) + A.susukiN(r, 1210, 1.15, 9);
 
-module.exports = { title: 'かぐやひめ', pages: [
+module.exports = { title: 'かぐやひめ', grain: 0.16, pages: [
   { label: 'かぐやひめ — まんげつを せに たつ おひめさま', text: 'かぐやひめ', draw() { // 1
     let g = nightland({ seed: 3, moon: [800, 470, 260] }) + soft(box(0, 700, 1600, 200), '#8f9ad0', 0.35, 34) + culm(130, -30, 1090, 58, BC.night, 5, { ls: 1.25, lf: 0.8 }) + culm(330, -30, 960, 38, BC.night, 8, { ls: 0.9, lf: 0.7, tilt: 20 }) + culm(1480, -30, 1100, 60, BC.night, 11, { ls: 1.25, lf: 0.8 }) + culm(1270, -30, 960, 36, BC.night, 15, { ls: 0.9, lf: 0.7, tilt: -20 }) + S.vignette('#0c1034', 0.5);
     g += L.glow(800, 900, 420, ['#fff6cc', '#ffeeb0', '#ffe48a']) + A.susukiN(300, 1200, 1.2, 4) + A.susukiN(1310, 1200, 1.25, 9);
