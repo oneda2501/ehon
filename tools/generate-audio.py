@@ -4,12 +4,17 @@
 使い方（Irodori-TTS の uv 環境から実行）:
   PYTHONPATH=/path/to/Irodori-TTS uv run --directory /path/to/Irodori-TTS --no-sync \
     python /path/to/ehon/tools/generate-audio.py \
-    --ref-dir /path/to/narrator_ref
+    --device cpu
+
+声は、リポジトリにある ももたろう の音声（NARRATOR_PAGES）を参照音声にして全絵本でそろえる。
 
 オプション:
+  --device cpu                  推論デバイス (mps / cuda / cpu)。CPU 版は `uv sync --extra cpu` で用意する
+  --cpu-bf16                    CPU でモデル本体を bf16 で計算する（AMX / AVX512-BF16 対応 CPU で 2 倍ほど速い）
+  --ref-dir /path/to/ref        かわりに、このフォルダの参照音声(ref_clip1〜3.wav)を使う（なければ作る）
   --only momotaro:03,tsuru:07   指定した絵本・ページのみ再生成
   --force                       既存 MP3 があっても上書き生成
-  --seed 100                    シード値を上書き
+  --seed 100                    シード値を上書き（聞き取りにくいページは --only と --force で別のシードを試す）
 """
 
 from __future__ import annotations
@@ -31,6 +36,12 @@ from irodori_tts.inference_runtime import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_PATH = REPO_ROOT / "tools" / "audio-scripts.json"
+# 語り手の声の参照音声（約 30 秒。地の文・せりふ・おわりの語り）
+NARRATOR_PAGES = [("momotaro", 2), ("momotaro", 8), ("momotaro", 13)]
+
+
+def page_mp3(book_id: str, idx: int) -> Path:
+    return REPO_ROOT / "books" / book_id / "audio" / f"page{idx:02d}.mp3"
 
 
 def encode_mp3(wav_path: Path, mp3_path: Path) -> None:
@@ -57,6 +68,21 @@ def encode_mp3(wav_path: Path, mp3_path: Path) -> None:
         str(mp3_path),
     ]
     subprocess.run(cmd, check=True)
+
+
+def enable_cpu_bf16() -> None:
+    """拡散モデルの各ブロックだけを bf16 で計算させる（コーデックなどは fp32 のまま）。"""
+    import torch
+    from irodori_tts.model import DiffusionBlock
+
+    forward = DiffusionBlock.forward
+
+    def forward_bf16(self, *args, **kwargs):
+        with torch.autocast("cpu", dtype=torch.bfloat16):
+            out = forward(self, *args, **kwargs)
+        return out.float() if torch.is_tensor(out) else out
+
+    DiffusionBlock.forward = forward_bf16
 
 
 def ensure_narrator_refs(runtime: InferenceRuntime, ref_dir: Path, cfg: dict) -> list[str]:
@@ -144,8 +170,9 @@ def parse_only(raw: str | None) -> set[tuple[str, int]] | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate ehon narration MP3s with Irodori-TTS v5.")
-    parser.add_argument("--ref-dir", type=Path, required=True, help="参照音声(3クリップ)の保存・読み込みディレクトリ")
+    parser.add_argument("--ref-dir", type=Path, default=None, help="参照音声(3クリップ)の保存・読み込みディレクトリ（省略時はももたろうの音声を使う）")
     parser.add_argument("--device", default="mps", help="モデル推論デバイス (mps / cuda / cpu)")
+    parser.add_argument("--cpu-bf16", action="store_true", help="CPU でモデル本体を bf16 で計算する")
     parser.add_argument("--only", default=None, help="生成対象を限定 (例: momotaro:03,tsuru)")
     parser.add_argument("--force", action="store_true", help="既存 MP3 があっても上書き")
     parser.add_argument("--seed", type=int, default=None, help="シード値の上書き")
@@ -163,7 +190,7 @@ def main() -> None:
         for idx, text in enumerate(pages, start=1):
             if only_targets is not None and (book_id, idx) not in only_targets:
                 continue
-            mp3_path = REPO_ROOT / "books" / book_id / "audio" / f"page{idx:02d}.mp3"
+            mp3_path = page_mp3(book_id, idx)
             if mp3_path.exists() and not args.force:
                 continue
             jobs.append((book_id, idx, text, mp3_path))
@@ -173,6 +200,10 @@ def main() -> None:
         return
 
     print(f"生成対象: {len(jobs)} ページ", flush=True)
+    if args.cpu_bf16:
+        if args.device != "cpu":
+            parser.error("--cpu-bf16 は --device cpu のときだけ使えます")
+        enable_cpu_bf16()
     ckpt = download_hf_checkpoint("Aratako/Irodori-TTS-v5-Small")
     runtime = InferenceRuntime.from_key(
         RuntimeKey(
@@ -183,7 +214,10 @@ def main() -> None:
             codec_precision="fp32",
         )
     )
-    ref_wavs = ensure_narrator_refs(runtime, args.ref_dir, cfg)
+    if args.ref_dir is not None:
+        ref_wavs = ensure_narrator_refs(runtime, args.ref_dir, cfg)
+    else:
+        ref_wavs = [str(page_mp3(b, p)) for b, p in NARRATOR_PAGES]
 
     t_all = time.time()
     with tempfile.TemporaryDirectory() as tmpdir:
