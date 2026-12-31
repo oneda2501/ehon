@@ -13,7 +13,7 @@ const reeds = (l, r) => grass(l, 1206, 1.3, { seed: 4, pal: ['#5a7a48', '#7f9a54
 const swim = (at = 0) => [['wave', 'kame', { part: '.p-finA', deg: 13, ms: 760, at }], ['wave', 'kame', { part: '.p-finB', deg: 11, ms: 760, at }], ['wave', 'kame', { part: '.p-finC', deg: -12, ms: 760, at }], ['rock', 'kame', { y: 12, r: 1.6, ms: 1500 }]];
 const seat = (o = {}) => `<g transform="translate(-16 -160)">${F.person('taro', 0, 0, 0.86, { build: 'man', robe: '#3566a4', pat: 'wave', patc: '#cfe2ee', gap: 48, trim: '#e9eef0', obi: '#d98a3c', hair: 'topknot', sit: true, shadow: false, pose: 'wave', front: false, expr: 'happy', ...o })}</g>`;
 
-module.exports = { title: 'うらしまたろう', pages: [
+module.exports = { title: 'うらしまたろう', grain: 0.16, pages: [
   { label: 'かめの せなかに のって うみを およぐ うらしまたろう', text: 'うらしまたろう', draw() { // 1
     let g = A.deep({ seed: 3 }) + `<g opacity="0.34">${at(1240, 1080, 0.62, A.palace())}</g>` + soft(box(0, 700, 1600, 400), '#3f93b4', 0.32, 34) + A.seabed(1040, { seed: 4 }) + S.rock(120, 1150, 150, 100, 4, '#6f8f9c') + S.rock(1500, 1160, 170, 110, 7, '#6f8f9c') + coral(170, 1130, 1.1, '#ec7f72', 4) + coral(1330, 1130, 0.9, '#f2a45c', 7) + S.vignette('#143a5c', 0.34);
     g += weed(60, 1190, 1.1) + weed(1540, 1190, 1.15, undefined, 6) + weed(1440, 1200, 0.8, ['#3f8f8a', '#5fae9a', '#9cd4b0'], 9);
