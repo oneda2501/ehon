@@ -28,6 +28,7 @@ const PAT = {
   leaf: c => (x, y) => P(taper([[x - 8, y + 5], [x, y - 2], [x + 9, y - 6]], 7), c, op(0.8)),
   wave: c => (x, y) => LN(`M${x - 11} ${y + 3}q5.5 -9 11 0q5.5 -9 11 0`, c, 2.6, op(0.7)),
   stripe: c => (x, y) => P(taper([[x, y - 26], [x + 1, y], [x, y + 26]], 4), c, op(0.6)),
+  yuki: c => (x, y) => LN([0, 1, 2].map(i => { const a = i * 1.047 + 0.52, u = Math.cos(a), v = Math.sin(a); return `M${n(x - u * 10)} ${n(y - v * 10)}L${n(x + u * 10)} ${n(y + v * 10)}`; }).join(''), c, 2.6, op(0.9)) + P(ell(x, y, 3), c),
   none: () => () => '',
 };
 function pattern(kind, c, x0, x1, y0, y1, seed, gap = 42) {
@@ -82,6 +83,8 @@ const HAIR = {
   hime: { far: (o, H) => { const c = o.hairc || '#2c2230', w = 92; return solid(`M${-w} ${-H - 60}C${-w - 16} ${-H * 0.6} ${-w - 22} ${-H * 0.3} ${-w - 10} -34Q0 -12 ${w + 10} -34C${w + 22} ${-H * 0.3} ${w + 16} ${-H * 0.6} ${w} ${-H - 60}Z`, c, { s: 14, hi: '#6f5f7c', in: strands(Array.from({ length: 12 }, (_, i) => { const u = i / 11 * 2 - 1; return [[u * w * 0.9, -H - 40], [u * (w + 12), -H * 0.5], [u * (w + 2), -40]]; }), 6, '#6c5b78', 0.5) }); },
     back: o => solid('M-94 40C-108 -50 -66 -106 0 -106C66 -106 108 -50 94 40C92 62 84 78 62 86Q0 96 -62 86C-84 78 -92 62 -94 40Z', o.hairc || '#2c2230', { s: 14, hi: '#6f5f7c' }),
     front: o => { const c = o.hairc || '#2c2230'; let h = solid('M-88 -10C-94 -78 -50 -106 0 -106C50 -106 94 -78 88 -10C84 -22 78 -30 72 -34Q0 -26 -72 -34C-78 -30 -84 -22 -88 -10Z', c, { s: 13, hi: '#7a6888', in: strands(Array.from({ length: 13 }, (_, i) => { const u = i / 12 * 2 - 1; return [[u * 40, -102], [u * 74, -74], [u * 80, -30]]; }), 5, '#6c5b78', 0.5) + soft('M-70 -74Q0 -96 70 -74L72 -64Q0 -86 -72 -64Z', '#b8a4c4', 0.55, 4) }); for (const k of [-1, 1]) h += solid(`M${k * 66} -44C${k * 98} -40 ${k * 104} 24 ${k * 97} 84C${k * 95} 112 ${k * 86} 136 ${k * 74} 152C${k * 72} 124 ${k * 68} 104 ${k * 69} 80C${k * 74} 44 ${k * 74} 0 ${k * 66} -44Z`, c, { s: 9, hi: '#7a6888', in: strands([[[k * 76, -34], [k * 86, 30], [k * 78, 138]], [[k * 84, -20], [k * 94, 40], [k * 84, 124]]], 4, '#6c5b78', 0.55) }); return h; } },
+  // おぼうさん（そった あたま）
+  bozu: { front: () => clip('M-80 -6C-84 50 -48 80 0 80C48 80 84 50 80 -6C76 -98 -76 -98 -80 -6Z', soft('M-96 -10C-90 -110 90 -110 96 -10C76 -44 44 -58 0 -58C-44 -58 -76 -44 -96 -10Z', '#8fa6b8', 0.42, 8) + soft(ell(-26, -58, 24, 9), '#fffaf0', 0.7, 5)) },
   // うしろで ひとつに むすぶ（おかあさん・むすめ）
   tied: { far: (o, H) => { const c = o.hairc || HB; return solid(`M-54 ${-H - 60}C-70 ${-H * 0.7} -62 ${-H * 0.5} -44 ${-H * 0.34}Q0 ${-H * 0.22} 44 ${-H * 0.34}C62 ${-H * 0.5} 70 ${-H * 0.7} 54 ${-H - 60}Z`, c, { s: 12 }); },
     back: o => solid('M-90 14C-102 -60 -58 -100 0 -100C58 -100 102 -60 90 14C86 44 72 62 60 68L-60 68C-72 62 -86 44 -90 14Z', o.hairc || HB, { s: 13, hi: '#7d6058' }),
@@ -92,7 +95,7 @@ const HAIR = {
 };
 const WHO = { old: OLD, man: SKIN, lady: '#fbdcc4', child: SKIN };
 function head(o, bd) {
-  const c = o.skin || WHO[bd], H = HAIR[o.hair || (bd === 'old' ? 'tufts' : 'topknot')], old = bd === 'old', bald = /tufts|fluffy|chonmage/.test(o.hair || (old ? 'tufts' : '')), man = bd === 'man';
+  const c = o.skin || WHO[bd], H = HAIR[o.hair || (bd === 'old' ? 'tufts' : 'topknot')], old = bd === 'old', bald = /tufts|fluffy|chonmage|bozu/.test(o.hair || (old ? 'tufts' : '')), man = bd === 'man';
   let h = (H.back ? H.back(o) : '');
   if (o.view === 'back') { // うしろすがた
     if (bald) return ears(c) + solid(FACE, c, { s: 18, in: soft(ell(-20, -50, 34, 18), '#fff3dc', 0.6, 8) }) + solid('M-92 -20C-90 40 -50 76 0 76C50 76 90 40 92 -20C70 14 40 26 0 26C-40 26 -70 14 -92 -20Z', o.hairc || GRAY, { s: 12, lo: '#8f8a94', in: strands(Array.from({ length: 9 }, (_, i) => { const u = i / 8 * 2 - 1; return [[u * 78, 16 + (1 - Math.abs(u)) * 12], [u * 70, 40], [u * 50, 66]]; }), 5, '#a8a2a4', 0.6) });

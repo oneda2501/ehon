@@ -298,6 +298,9 @@
     function open(el) {
       var s = '<g';
       ['class', 'transform', 'style', 'opacity'].forEach(function (a) { if (el.hasAttribute(a)) s += ' ' + a + '="' + el.getAttribute(a) + '"'; });
+      // 切りぬきの中に うごく部品がある時は、切りぬきも そのまま持っていく（id は ページごとに変える）
+      var cp = /url\(["']?#([^"')]+)/.exec(el.getAttribute('clip-path') || ''), def = cp && svg.querySelector('clipPath[id="' + cp[1] + '"]');
+      if (def) return def.outerHTML.replace('id="' + cp[1] + '"', 'id="@SHEET@' + cp[1] + '"') + s + ' clip-path="url(#@SHEET@' + cp[1] + ')">';
       return s + '>';
     }
     async function walk(parent) {

@@ -137,7 +137,7 @@
     s += run('fill="' + o.fill + '" stroke="' + o.fill + '" stroke-width="' + (o.weight || 0) + '" stroke-linejoin="round"', 0, 0);
     return '<g filter="url(#cd-ink)">' + s + '</g>';
   }
-  // シリーズ名（9さつ とも おなじ場所）
+  // シリーズ名（どの 本も おなじ場所）
   function series(fill) {
     return '<text x="' + CX + '" y="1172" text-anchor="middle" font-family="' + GENTLE + '" font-size="33" letter-spacing="7" fill="' + fill + '">にほんの むかしばなし</text>';
   }
@@ -154,7 +154,7 @@
   function rrect(x, y, w, h, r) { return 'M' + (x + r) + ' ' + y + 'h' + (w - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'v' + (h - 2 * r) + 'q0 ' + r + ' ' + (-r) + ' ' + r + 'h' + (2 * r - w) + 'q' + (-r) + ' 0 ' + (-r) + ' ' + (-r) + 'v' + (2 * r - h) + 'q0 ' + (-r) + ' ' + r + ' ' + (-r) + 'Z'; }
   function cutout(inner) { return '<g filter="url(#cd-paper-edge)">' + inner + '</g>'; }
 
-  // ---------------------------------------------------------------- 9さつの デザイン
+  // ---------------------------------------------------------------- それぞれの 本の デザイン
   var D = {};
 
   // 4 が もも。4/0/0/0 の ひかり、4/0/0/1 の 足もとの かげ、4/0/0/3〜6 の きらきらは、切り絵の ふちどりが くずれるので はずす
@@ -251,6 +251,103 @@
       letters('おむすび', { x: CX, y: 124, size: 174, gap: 166, font: LIVELY, fill: '#6b3a20', shade: '#e6f0c8', rot: [-5, 4, -4, 5] }) +
       letters('ころりん', { x: CX, y: 286, size: 174, gap: 166, font: LIVELY, fill: '#6b3a20', shade: '#e6f0c8', rot: [-18, 14, -12, 18], dy: [-8, 6, 2, 14] }) +
       series('#6b3a20');
+  } };
+
+  D.issun = { ground: '#cfe8ea', cloth: '#a8302c', draw: function () {
+    var wave = 'M0 640C60 578 140 578 200 632C262 578 340 578 400 632C462 578 540 578 600 632C662 578 740 578 800 632C840 590 880 582 920 600V1220H0Z';
+    return seigaiha(56, '#cfe8ea', '#aed6dc', 0, 700) +
+      windowed(wave, drop('issun', ['.e-fune', '.e-nami', '.pet*', '.spk*', '.x-sway*', '.e-cloud*'], { ax: 800, ay: 1200, x: CX, y: 1206, s: 0.86 }), '#fffaf0', 14) +
+      cutout(pick('issun', ['.e-fune'], { ax: 800, ay: 1130, x: CX - 10, y: 1066, s: 1.0 })) +
+      letters('いっすん', { x: CX, y: 124, size: 174, gap: 166, font: LIVELY, fill: '#b02f34', shade: '#f6e3c0', rot: [-5, 4, -4, 5] }) +
+      letters('ぼうし', { x: CX, y: 292, size: 174, gap: 166, font: LIVELY, fill: '#b02f34', shade: '#f6e3c0', rot: [4, -4, 5] }) +
+      series('#f4fbf4');
+  } };
+
+  D.kachikachi = { ground: '#e8803a', cloth: '#5a3a2c', draw: function () {
+    return uroko(80, '#ee9450') +
+      windowed(circle(CX, 762, 350), drop('kachikachi', ['.e-tanuki', '.e-usagi', '.pet*', '.spk*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 760, x: CX, y: 800, s: 0.84 }), '#fbe6c0', 11) +
+      cutout(pick('kachikachi', ['.e-tanuki'], { ax: 1010, ay: 1140, x: 612, y: 1100, s: 0.98 })) +
+      cutout(pick('kachikachi', ['.e-usagi'], { ax: 460, ay: 1150, x: 262, y: 1112, s: 0.94 })) +
+      letters('かちかち', { x: CX, y: 126, size: 176, gap: 168, font: LIVELY, fill: '#fff4d0', shade: '#8f3a1c', rot: [-6, 5, -5, 6], dy: [6, -6, 6, -6] }) +
+      letters('やま', { x: CX, y: 294, size: 176, gap: 168, font: LIVELY, fill: '#fff4d0', shade: '#8f3a1c', rot: [4, -5] }) +
+      series('#fff4d0');
+  } };
+
+  D.shitakiri = { ground: '#dfe6b4', cloth: '#4f7a4c', draw: function () {
+    return asanoha(120, '#cbd696', 4) +
+      windowed(rrect(128, 440, 724, 676, 70), drop('shitakiri', ['.e-jii', '.e-suzume*', '.e-tobisuzume*', '.spk*', '.e-grass*'], { ax: 800, ay: 1200, x: CX, y: 1180, s: 0.8 }), '#fffaf0', 12) +
+      cutout(pick('shitakiri', ['.e-jii'], { ax: 640, ay: 1140, x: 366, y: 1096, s: 0.86 })) +
+      cutout(pick('shitakiri', ['.e-suzume'], { ax: 1010, ay: 802, x: 678, y: 806, s: 1.3 })) +
+      cutout(pick('shitakiri', ['.e-suzume#1'], { ax: 1210, ay: 1150, x: 716, y: 1112, s: 1.2 })) +
+      cutout(pick('shitakiri', ['.e-tobisuzume#1'], { ax: 1240, ay: 460, x: 762, y: 530, s: 0.94 })) +
+      letters('したきり', { x: CX, y: 124, size: 170, gap: 162, font: GENTLE, fill: '#7a3a24', shade: '#f6f4d8', weight: 7, rot: [-3, 3, -2, 3] }) +
+      letters('すずめ', { x: CX, y: 290, size: 170, gap: 162, font: GENTLE, fill: '#7a3a24', shade: '#f6f4d8', weight: 7, rot: [2, -3, 3] }) +
+      series('#5a6a2c');
+  } };
+
+  D.warashibe = { ground: '#f3d777', cloth: '#5f8a4c', draw: function () {
+    return kikko(48, '#efca5a', 4) +
+      windowed(circle(CX, 766, 346), drop('warashibe', ['.e-waka', '.spk*', '.x-fly*', '.e-grass*', '.e-flower*'], { ax: 800, ay: 760, x: CX, y: 800, s: 0.8 }), '#a8742c', 10) +
+      cutout(pick('warashibe', ['.e-waka'], { ax: 800, ay: 1150, x: 428, y: 1104, s: 0.76 })) +
+      letters('わらしべ', { x: CX, y: 124, size: 170, gap: 164, font: LIVELY, fill: '#8a4a1c', shade: '#fff6cc', rot: [-5, 4, -4, 5] }) +
+      letters('ちょうじゃ', { x: CX, y: 288, size: 160, gap: 148, font: LIVELY, fill: '#8a4a1c', shade: '#fff6cc', rot: [4, -4, 4, -4, 5] }) +
+      series('#7a4a1c');
+  } };
+
+  D.kobutori = { ground: '#363f7c', cloth: '#c8683c', draw: function () {
+    return ichimatsu(56, '#3e488a', 0, H) +
+      windowed(circle(CX, 766, 350), drop('kobutori', ['.e-jii', '.e-oni*', '.x-bub*', '.spk*', '.e-grass*', '.e-flower*', '.e-cloud*'], { ax: 800, ay: 720, x: CX, y: 780, s: 0.86 }), '#e6b548', 10) +
+      cutout(pick('kobutori', ['.e-oni'], { ax: 330, ay: 1080, x: 232, y: 1080, s: 0.84 })) +
+      cutout(pick('kobutori', ['.e-oni#1'], { ax: 1290, ay: 1080, x: 746, y: 1080, s: 0.84 })) +
+      cutout(pick('kobutori', ['.e-jii'], { ax: 800, ay: 1150, x: CX, y: 1118, s: 0.82 })) +
+      letters('こぶとり', { x: CX, y: 124, size: 172, gap: 164, font: LIVELY, fill: '#ffe08a', shade: '#1c2250', rot: [-6, 5, -5, 6] }) +
+      letters('じいさん', { x: CX, y: 290, size: 172, gap: 164, font: LIVELY, fill: '#ffe08a', shade: '#1c2250', rot: [5, -5, 5, -5] }) +
+      series('#f6dca0');
+  } };
+
+  D.bunbuku = { ground: '#d5504a', cloth: '#4a4a56', draw: function () {
+    return hishi(56, 44, '#dd635a') +
+      windowed(rrect(124, 440, 732, 676, 60), drop('bunbuku', ['.e-gama', '.e-kyaku*', '.pet*', '.spk*', '.e-cloud*'], { ax: 800, ay: 1200, x: CX, y: 1180, s: 0.76 }), '#fbe9c4', 12) +
+      cutout(pick('bunbuku', ['.e-gama'], { ax: 800, ay: 1052, x: CX - 26, y: 1072, s: 0.86 })) +
+      letters('ぶんぶく', { x: CX, y: 124, size: 174, gap: 166, font: LIVELY, fill: '#fff4d8', shade: '#8a2428', rot: [-6, 4, -4, 6] }) +
+      letters('ちゃがま', { x: CX, y: 290, size: 174, gap: 166, font: LIVELY, fill: '#fff4d8', shade: '#8a2428', rot: [5, -4, 4, -5] }) +
+      series('#fff4d8');
+  } };
+
+  D.ikkyu = { ground: '#f7dfb4', cloth: '#4a5a8c', draw: function () {
+    return seigaiha(60, '#f7dfb4', '#f0cd90', 0, H) +
+      windowed(circle(CX, 770, 348), drop('ikkyu', ['.e-ikkyu', '.x-glow', '.pet*', '.spk*', '.e-grass*', '.e-flower*', '.e-cloud*'], { ax: 800, ay: 760, x: CX, y: 760, s: 0.84 }), '#c8742c', 10) +
+      cutout(pick('ikkyu', ['.e-ikkyu'], { ax: 800, ay: 1150, x: CX, y: 1108, s: 0.96 })) +
+      letters('いっきゅう', { x: CX, y: 124, size: 160, gap: 150, font: LIVELY, fill: '#a8481c', shade: '#fffaf0', rot: [-5, 4, -4, 4, 5] }) +
+      letters('さん', { x: CX, y: 284, size: 170, gap: 164, font: LIVELY, fill: '#a8481c', shade: '#fffaf0', rot: [4, -5] }) +
+      series('#8a4a1c');
+  } };
+
+  D.yomeiri = { ground: '#fbe3e4', cloth: '#c8505f', draw: function () {
+    // 題名の まわりには ちらさない（花が「゛」と まぎれるため）
+    var fl = function (x, y, r) { return y > 60 && y < 390 ? '' : sakura(x, y, 24 + r() * 14, r() * 72, '#f6c4ce', '#fbe3e4'); };
+    return scatter(7, 60, 96, fl) +
+      windowed(circle(CX, 766, 350), drop('yomeiri', ['.e-muko', '.e-yome', '.pet*', '.spk*', '.e-grass*', '.e-flower*', '.e-cloud*'], { ax: 800, ay: 760, x: CX, y: 800, s: 0.84 }), '#e6b548', 10) +
+      cutout(pick('yomeiri', ['.e-muko'], { ax: 560, ay: 1130, x: 312, y: 1096, s: 0.8 })) +
+      cutout(pick('yomeiri', ['.e-yome'], { ax: 1030, ay: 1130, x: 664, y: 1100, s: 0.8 })) +
+      letters('ねずみの', { x: CX, y: 124, size: 168, gap: 160, font: GENTLE, fill: '#a82c48', shade: '#ffffff', weight: 7, rot: [-3, 3, -3, 3] }) +
+      letters('よめいり', { x: CX, y: 288, size: 168, gap: 160, font: GENTLE, fill: '#a82c48', shade: '#ffffff', weight: 7, rot: [3, -3, 3, -3] }) +
+      series('#a82c48');
+  } };
+
+  D.yukionna = { ground: '#5f7cc0', cloth: '#e4ecf8', draw: function () {
+    // ゆきの けっしょう（題名は たて書きなので、右がわには ちらさない）
+    var kes = function (x, y, r) {
+      if (x > 660 && y < 1010) return '';
+      var k = 16 + r() * 16, d = '';
+      for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3, u = Math.cos(a), v = Math.sin(a); d += 'M0 0L' + u * k + ' ' + v * k; [1, -1].forEach(function (m) { var b = a + m * 0.9; d += 'M' + u * k * 0.6 + ' ' + v * k * 0.6 + 'l' + Math.cos(b) * k * 0.32 + ' ' + Math.sin(b) * k * 0.32; }); }
+      return '<path transform="translate(' + x + ' ' + y + ') rotate(' + r() * 60 + ')" d="' + d + '" fill="none" stroke="#8fa8dc" stroke-width="3.4" stroke-linecap="round"/>';
+    };
+    return scatter(13, 70, 88, kes) +
+      windowed(circle(388, 600, 312), drop('yukionna', ['.e-yuki', '.x-snow*', '.spk*', '.x-glow'], { ax: 800, ay: 470, x: 388, y: 540, s: 0.96 }), '#eaf2ff', 9) +
+      cutout(pick('yukionna', ['.e-yuki'], { ax: 800, ay: 1150, x: 394, y: 1106, s: 0.92 })) +
+      letters('ゆきおんな', { v: true, x: 800, y: 132, size: 166, gap: 174, font: GENTLE, fill: '#ffffff', shade: '#2f4684', weight: 5 }) +
+      series('#e4ecfa');
   } };
 
   // ---------------------------------------------------------------- 本の表紙に しあげる
