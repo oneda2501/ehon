@@ -37,7 +37,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: --model claude-opus-5-6 --effort high
-          track_progress: true
+          show_full_output: true
 
 # This is an optional setting that allows Claude to read CI results on PRs
           additional_permissions: |
