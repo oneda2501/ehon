@@ -168,11 +168,14 @@ SVG は下絵が持っている **めじるし（class）** を使って `anim.j
 | `tools/paint/base.js` | ももたろうの道具（`books/momotaro/src/`）を まとめて読み、夜・雪・秋などの色を たす |
 | `tools/paint/folk.js` | ひと。`person(名前, x, y, 大きさ, {build, robe, pat, hair, beard, pose, expr, sit …})` で 着せかえる |
 | `tools/paint/land.js` | 空（昼・朝・夕・夜・雪）、雪の野原と家、部屋、しょうじ、いろり、火、あかり、こもの。`night()` `dusk()` は 描いた物を 夜・夕方の色に そめる |
+| `tools/paint/cast.js` | いくつもの本に出る なかま（たぬき・すずめ・色ちがいの おに・おぼうさん・むらびと・こども）と、`land(じかん, たね, {ridge, sun, moon …})` で ひとそろい描ける 野山（`day` `spring` `morning` `autumn` `eve` `dusk` `night`）。`held(うでの角度, 物)` は 手に持つ物を まっすぐ立てる |
+| `tools/paint/town.js` | まちや・五重の塔・お寺・おやしきの もん・とりい・おやしろ・はし・石どうろう・びょうぶ |
 | `books/<id>/src/art.js` | その本だけの どうぶつ・建物・道具 |
-| `books/<id>/src/pages.js` | 13ページの `{label, text, draw(), story}`。本ぜんたいの せってい `grain` は 紙の目の 黒い つぶの こさ（なければ 1。うらしまたろう・かぐやひめは 0.16 で、見た目の 黒さを 80% へらしてある） |
+| `books/<id>/src/pages.js` | 13ページの `{label, text, draw(), story}`。本ぜんたいの せってい `grain` は 紙の目の 黒い つぶの こさ（なければ 1。うらしまたろう・かぐやひめと、いっすんぼうし より あとの 9さつは 0.16 で、見た目の 黒さを 80% へらしてある） |
 
 - 顔や雲に 黒いしみが 目立つ時は `grain` を 下げて `--text` で 書き出す（塗りなおしは いらない）。
 - 新しく塗った本は `books/registry.js` に `painted:true` を付ける（`anim.js` と `art/` の WebP が読まれ、オフライン保存にも入る）。
+- 切りぬき（`clip()`）の 中に まばたきなどの うごく部品が あっても よい（切りぬきごと 書き出される）。
 - 本棚の表紙は `tools/cover-designs.js` で、部品を class（`'.e-kame'`、`'.e-fish#2'`、ぜんぶなら `'.e-fish*'`）で えらぶ。
 
 ### うごき（`story`）

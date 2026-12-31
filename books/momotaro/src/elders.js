@@ -86,7 +86,7 @@ function obaasan(x, y, s, o = {}) {
 // ---------------------------------------------------------------- おに（こわくない。まるくて やさしい目）
 const ON = { stand: [18, -18], bow: [-26, 26], wave: [18, -140], shake: [18, -78], peek: [18, -150], cheer: [140, -140], fists: [40, -40] };
 function oni(x, y, s, o) {
-  const blue = o.color === 'blue', C = blue ? '#5f93c9' : '#db6250', D = dark(C, 0.45), pose = o.pose || 'stand', A = ON[pose], ex = o.expr || 'smile', TG = '#edb945', bow = pose === 'bow';
+  const blue = o.color === 'blue', C = o.skin || (blue ? '#5f93c9' : '#db6250'), D = dark(C, 0.45), pose = o.pose || 'stand', A = o.arms || ON[pose], ex = o.expr || 'smile', TG = o.pants || '#edb945', bow = pose === 'bow';
   let g = ground(122);
   for (const k of [-1, 1]) g += solid(`M${k * 14} -92L${k * 16} -14L${k * 66} -14L${k * 70} -92Z`, C, { s: 13 }) + solid(`M${k * 8} -2C${k * 6} -22 ${k * 26} -28 ${k * 46} -27C${k * 68} -26 ${k * 80} -14 ${k * 78} -2Q${k * 42} 5 ${k * 8} -2Z`, C, { s: 9, in: [22, 38, 54].map(v => P(ell(k * v, -4, 6, 5), '#f5e6c4', op(0.9))).join('') });
   g += solid('M-78 -222C-114 -190 -112 -110 -92 -76Q0 -52 92 -76C112 -110 114 -190 78 -222Q0 -246 -78 -222Z', C, { s: 24, in: soft(ell(-4, -146, 62, 56), light(C, 0.62), 0.6, 12) + P(taper([[-6, -140], [0, -133], [7, -140]], 5), D) });
@@ -94,12 +94,12 @@ function oni(x, y, s, o) {
   g += solid(pants, TG, { s: 14, in: [[-86, -116, -78, -78], [-54, -108, -60, -72], [-20, -102, -14, -68], [16, -102, 10, -64], [50, -108, 56, -72], [84, -116, 78, -76]].map(q => P(taper([[q[0], q[1]], [(q[0] + q[2]) / 2 + 6, (q[1] + q[3]) / 2], [q[2], q[3]]], 13, { a: 0.7, b: 0.05 }), '#4b352a', op(0.9))).join('') });
   g += soft(ell(0, -118, 96, 8), '#5b3a28', 0.25, 3);
   const arm = (sx, a) => {
-    const L = Math.abs(a) > 100 ? 142 : 96, hd = `<g transform="translate(0 ${L})">${hand(29, C, pose === 'fists' || Math.abs(a) > 100)}</g>`;
+    const L = Math.abs(a) > 100 ? 142 : 96, hd = `<g transform="translate(0 ${L})">${hand(29, C, pose === 'fists' || Math.abs(a) > 100)}${(sx > 0 ? o.heldR : o.heldL) || ''}</g>`;
     return `<g transform="translate(${sx} ${-200 + (bow ? 10 : 0)}) rotate(${a})"><g class="p-arm ${sx < 0 ? 'p-armL' : 'p-armR'}">` + solid(`M-26 0C-32 ${L * 0.4} -27 ${L * 0.7} -22 ${L}L22 ${L}C27 ${L * 0.7} 32 ${L * 0.4} 26 0Q0 -22 -26 0Z`, C, { s: 13 }) + hd + '</g></g>';
   };
   g += arm(-90, A[0]) + arm(90, A[1]) + soft(ell(0, -196, 80, 20), D, 0.4, 8);
   let h = '';
-  const curls = [[-92, -30, 26], [-78, -66, 32], [-44, -90, 34], [-4, -98, 36], [40, -90, 34], [76, -66, 32], [92, -30, 26], [-58, -56, 26], [-20, -66, 26], [20, -66, 26], [56, -56, 26]], HR = blue ? '#5a4238' : '#543a2c';
+  const curls = [[-92, -30, 26], [-78, -66, 32], [-44, -90, 34], [-4, -98, 36], [40, -90, 34], [76, -66, 32], [92, -30, 26], [-58, -56, 26], [-20, -66, 26], [20, -66, 26], [56, -56, 26]], HR = o.hairc || (blue ? '#5a4238' : '#543a2c');
   for (const c of curls.slice(0, 7)) h += solid(ell(c[0], c[1], c[2] * 1.05), HR, { s: 13 });
   for (const k of [-1, 1]) h += solid(`M${k * 26} -96C${k * 34} -126 ${k * 48} -146 ${k * 64} -158C${k * 74} -132 ${k * 76} -106 ${k * 68} -78Z`, '#f3e2b8', { s: 11, lo: '#a9804e', in: [-134, -118, -102].map(v => P(taper([[k * 28, v + 6], [k * 52, v + 12], [k * 80, v + 2]], 4), '#b9935a', op(0.6))).join('') });
   for (const k of [-1, 1]) h += solid(`M${k * 98} -14C${k * 128} -34 ${k * 140} -4 ${k * 124} 14C${k * 116} 26 ${k * 104} 24 ${k * 98} 18Z`, C, { s: 9, in: soft(ell(k * 116, 0, 9, 12), D, 0.6, 3) });
@@ -110,6 +110,6 @@ function oni(x, y, s, o) {
   h += solid(ell(0, 33, 19, 15), light(C, 0.18), { s: 11, lo: D }) + soft(ell(-6, 27, 6, 4), '#fff3dc', 0.75, 1);
   if (['smile', 'grumpy', 'sorry'].includes(ex)) h += P(`M-20 ${ex === 'smile' ? 64 : 58}l6 -15l7 14Z`, '#fdf6e2');
   g += `<g transform="translate(0 ${-262 + (bow ? 26 : 0)})${bow ? ' rotate(8)' : ''}">${pv('p-head', 0, 90, h)}</g>`;
-  return e(blue ? 'oniBlue' : 'oniRed', x, y, s, o, g);
+  return e(o.name || (blue ? 'oniBlue' : 'oniRed'), x, y, s, o, g + (o.front || ''));
 }
-module.exports = { ojiisan, obaasan, oniRed: (x, y, s, o) => oni(x, y, s, { ...o, color: 'red' }), oniBlue: (x, y, s, o) => oni(x, y, s, { ...o, color: 'blue' }) };
+module.exports = { ojiisan, obaasan, oni, oniRed: (x, y, s, o) => oni(x, y, s, { ...o, color: 'red' }), oniBlue: (x, y, s, o) => oni(x, y, s, { ...o, color: 'blue' }) };

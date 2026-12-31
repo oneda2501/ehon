@@ -20,6 +20,15 @@ window.BOOKS=[
 {id:'sarukani',title:'さるかにがっせん',color:'#e8a07a',painted:true},
 {id:'kintaro',title:'きんたろう',color:'#e8524f',painted:true},
 {id:'omusubi',title:'おむすびころりん',color:'#e9c67f',painted:true},
+{id:'issun',title:'いっすんぼうし',color:'#5bb5c4',painted:true},
+{id:'kachikachi',title:'かちかちやま',color:'#e58a4a',painted:true},
+{id:'shitakiri',title:'したきりすずめ',color:'#a9c47c',painted:true},
+{id:'warashibe',title:'わらしべちょうじゃ',color:'#e8c65a',painted:true},
+{id:'kobutori',title:'こぶとりじいさん',color:'#5c6aa8',painted:true},
+{id:'bunbuku',title:'ぶんぶくちゃがま',color:'#d8605a',painted:true},
+{id:'ikkyu',title:'いっきゅうさん',color:'#efa04c',painted:true},
+{id:'yomeiri',title:'ねずみの よめいり',color:'#f3b0bf',painted:true},
+{id:'yukionna',title:'ゆきおんな',color:'#8fa8dc',painted:true},
 ].map(b=>{
   if(!b.coverScripts){b.coverScripts=['books/'+b.id+'/cover.js'];b.bookScripts=['books/'+b.id+'/book.js'];b.imgDir='books/'+b.id+'/images/';}
   if(b.painted){
